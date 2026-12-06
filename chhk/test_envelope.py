@@ -1,4 +1,5 @@
 """CHHK v1.1 envelope tests: header tamper, expiry, wrong key, round-trip."""
+import os
 import sys
 import time
 
@@ -68,3 +69,49 @@ def test_round_trip():
     assert result['verified'] is True
     assert result['version'] == VERSION
     assert result['sha256'] == __import__('hashlib').sha256(msg).hexdigest()
+
+
+# ---- Edge-case battery (added by first-ten-users redesign, hostile-tester persona) ----
+
+def test_empty_payload_roundtrip():
+    """Empty payload must survive the full sign/verify round-trip."""
+    priv, pub = _keys()
+    env = build(b"", priv, pub, b"\x22" * 32, int(time.time()) + 3600, os.urandom(16))
+    d = parse(env, priv.public_key())
+    assert d["verified"] is True and d["payload"] == b""
+
+
+def test_large_payload_roundtrip():
+    """100KB payload: hash-pinning + signature must hold at size."""
+    priv, pub = _keys()
+    msg = os.urandom(100_000)
+    env = build(msg, priv, pub, b"\x22" * 32, int(time.time()) + 3600, os.urandom(16))
+    d = parse(env, priv.public_key())
+    assert d["payload"] == msg
+
+
+def test_truncated_envelope_rejected():
+    """Every truncation of a valid envelope must raise, never parse partially."""
+    priv, pub = _keys()
+    env = build(b"payload", priv, pub, b"\x22" * 32, int(time.time()) + 3600, os.urandom(16))
+    for cut in range(1, min(len(env), 130)):
+        with pytest.raises(ValueError):
+            parse(env[:-cut], priv.public_key())
+
+
+def test_zero_nonce_accepted_consistently():
+    """All-zero nonce is structurally legal (build accepts it) — parse must agree."""
+    priv, pub = _keys()
+    env = build(b"m", priv, pub, b"\x22" * 32, int(time.time()) + 3600, b"\x00" * 16)
+    d = parse(env, priv.public_key())   # consistency is the contract
+    assert d["verified"] is True
+
+
+def test_payload_tamper_rejected():
+    """Flipping a payload byte must break the content hash -> signature input."""
+    priv, pub = _keys()
+    env = build(b"original", priv, pub, b"\x22" * 32, int(time.time()) + 3600, os.urandom(16))
+    bad = bytearray(env)
+    bad[-1] ^= 0x01
+    with pytest.raises(ValueError):
+        parse(bytes(bad), priv.public_key())

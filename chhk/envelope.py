@@ -6,7 +6,7 @@ Header layout (all signed except hop_count):
   94..95 hop_count u16 BE (mutable per hop, NOT signed)
   96..97 sig_len u16 BE | 98.. sig
   then payload bytes.
-Signature input = DOMAIN || version || flags || sender_key_id || recipient_key_hash || expiry || nonce.
+Signature input = DOMAIN || version || flags || sender_key_id || recipient_key_hash || expiry || nonce || payload_sha256.
 Dedup key = sha256(full signed envelope). verify is MANDATORY.
 """
 import hashlib, struct, time
@@ -25,8 +25,10 @@ def build(msg, priv_key, sender_pub, recipient_key_hash, expires_at, nonce, flag
     if expires_at <= int(time.time()):
         raise ValueError('expiry must be in the future')
     sender_key_id = hashlib.sha256(sender_pub).digest()
+    payload_digest = hashlib.sha256(msg).digest()
     sig_input = (DOMAIN + struct.pack('>B', VERSION) + struct.pack('>B', flags)
-                 + sender_key_id + recipient_key_hash + struct.pack('>Q', expires_at) + nonce)
+                 + sender_key_id + recipient_key_hash + struct.pack('>Q', expires_at)
+                 + nonce + payload_digest)
     sig = priv_key.sign(sig_input)
     header = (struct.pack('>4sB', MAGIC, VERSION) + struct.pack('>B', flags)
               + sender_key_id + recipient_key_hash + struct.pack('>Q', expires_at)
@@ -68,7 +70,8 @@ def parse(env, verify_key, now=None):
     payload = take(len(env) - o)
     digest = hashlib.sha256(payload).digest()
     sig_input = (DOMAIN + struct.pack('>B', version) + struct.pack('>B', flags)
-                 + sender_key_id + recipient_key_hash + struct.pack('>Q', expires_at) + nonce)
+                 + sender_key_id + recipient_key_hash + struct.pack('>Q', expires_at)
+                 + nonce + digest)
     Ed25519PrivateKey, Ed25519PublicKey, InvalidSignature = _signer()
     try:
         verify_key.verify(sig, sig_input)

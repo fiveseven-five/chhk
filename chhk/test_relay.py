@@ -3,7 +3,7 @@ signed envelope. Asserts delivery, duplicate suppression, and tamper rejection."
 import json, os, socket, sys, time, urllib.request
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
 from relay import Relay, status_server
-from envelope import MAGIC, VERSION, HEADER, build
+from envelope import MAGIC, VERSION, build
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
 

@@ -42,3 +42,31 @@ All parts are Amazon-sourced.
 ## Note on Hardware Validation
 
 Hardware validation is a future task — the loop cannot touch physical parts in this environment. The deliverable is the sketch + BOM compiling cleanly per syntax review.
+
+
+## What this does in one sentence
+
+A desk device that flashes and shows **"CHHK: N new"** when unread mesh mail is waiting
+at your CHHK node — that is its entire job.
+
+## What the display shows (sample output)
+
+```
++--------------------------+
+|  CHHK                    |
+|  3 new messages          |
++--------------------------+
+```
+
+No messages pending: `CHHK — 0 new` with no LED flash. Poll failure (node unreachable
+after 3 attempts): `CHHK: --` (the notifier never crashes; it retries next cycle).
+
+## Extension points (for advanced use)
+
+| To customize | Where | How |
+|---|---|---|
+| Poll interval | `POLL_INTERVAL_MS` | constant at top of `notify.ino` (default 60000 = 60 s) |
+| Message source | the JSON polled from `CONFIG_URL` | any endpoint returning `{"pending": N}`; point it at your relay's `status()` HTTP endpoint |
+| Display | `SSD1306` calls in `render()` | any I²C display with an Adafruit_GFX driver; 128x32 assumed |
+| Alert style | `flashLED()` | swap the LED blink for a buzzer on `LED_PIN`, or haptic |
+| Sleep behavior | `deepSleep()` call | remove for always-on polling (battery cost: significant) |

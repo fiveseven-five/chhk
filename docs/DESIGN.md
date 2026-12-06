@@ -36,3 +36,54 @@ key hash, absolute expiry, nonce, payload SHA-256). hop_count remains mutable pe
 Verification is mandatory: envelope.parse(env, verify_key) rejects missing/invalid
 signatures, expired envelopes, and hop-limit violations, and returns verified=true.
 Deduplication keys on the SHA-256 of the full signed envelope.
+
+
+> **How to read this document:** each section opens with a one-sentence takeaway in *italics*.
+
+## 0. Message journey (narrative walkthrough)
+
+*One message, start to finish, so the architecture below has a face.*
+
+1. **Alice writes** "storm coming, move the chickens" and runs `chhk send`.
+2. **The daemon seals an envelope** on her machine: the payload is hashed (SHA-256), the hash + sender key + recipient key + expiry + nonce are bound together and signed with Alice's Ed25519 key. Verification is mandatory downstream — a relay that can't verify *rejects*.
+3. **The envelope hops to Bob's neighbor.** Each relay checks the signature, decrements hop_count, and stores it if the recipient isn't local. Duplicates (same SHA-256) are dropped without re-processing.
+4. **Bob's node receives it**, verifies again, and writes the payload. Bob's ESP32 notifier — polling every 60 s — flashes: **CHHK: 1 new**.
+5. **No uplink anywhere?** The envelope sits, TTL-bounded, waiting for any node in the chain to reach an ETH calldata post office (Tier 2). The message arrives late, not never.
+
+## 9. Failure modes (what happens when it goes wrong)
+
+*The protocol degrades by design; here is each failure and the system's behavior.*
+
+| Failure | Behavior | Recovery |
+|---|---|---|
+| Relay crashes mid-store | envelope unacknowledged; sender retries on next discovery | at-least-once delivery; dedup makes retries idempotent |
+| Signature check fails at relay | envelope **rejected and dropped** (mandatory verify — no fail-open) | sender must re-sign; no quarantine loop |
+| Envelope expired in queue | dropped at next verification pass | sender resend with fresh TTL |
+| Relay unreachable (UDP loss) | hop chain stalls at last good node | TTL expiry is the deadline; reroute via a different neighbor |
+| Misconfigured notifier (wrong URL) | poll fails silently after 3 attempts; OLED shows `--` | fix `CONFIG_URL`; notifier never crashes |
+| Key loss (sender key destroyed) | past messages remain verifiable; no new sends | rotate keys; TOFU pins update on first new contact |
+| **Partial failure in ETH fallback** | calldata posted but recipient node offline | calldata is permanent; recipient picks it up when online — no retry needed |
+
+## 10. Configuration catalogue
+
+*Every knob, its default, and what it touches.*
+
+| Config | Default | Used by | Notes |
+|---|---|---|---|
+| `CHHK_BIND` | `127.0.0.1` (loopback-only) | relay | non-loopback bind is a deliberate, dangerous override |
+| `CHHK_PORT` | `7891` | relay | UDP |
+| `CHHK_PEERS` | *(empty)* | relay | `host:port` list, seeded by TOFU |
+| `CHHK_TTL_HOURS` | `72` | envelope | max queue lifetime |
+| `CHHK_MAX_HOPS` | `8` | envelope | hop_count ceiling |
+| `CHHK_POLL_MS` | `60000` | notifier | poll interval; deep-sleeps between |
+| `CONFIG_URL` | *(required)* | notifier | CHHK node status endpoint |
+| `CHHK_ETH_RPC` | *(none = Tier 2 disabled)* | daemon | private RPC required (public RPC rate-limits eth_getLogs) |
+
+## 11. Diagrams in text (accessibility alternates)
+
+*Tier diagram, described in words for screen readers and text-only readers.*
+
+The three tiers are a **latency ladder**: Tier 0 is direct node-to-node WiFi/LoRa (minutes),
+Tier 1 is store-and-forward through neighbor relays (hours to days), Tier 2 is Ethereum
+calldata as a global post office (days, but works across oceans with any single uplink).
+Each tier falls back to the next-slower one; nothing requires all three.

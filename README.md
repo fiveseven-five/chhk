@@ -2,36 +2,92 @@
 
 *Like the click before you speak on a radio.*
 
-CHHK is a store-and-forward mesh mail protocol for when the internet degrades or disappears:
-neighbors' nodes relay signed message envelopes hop by hop, a tiny e-ink notifier tells you
-a message is waiting, and — when *any* uplink exists anywhere in the chain of hops — Ethereum
-calldata acts as the long-haul post office (LA ↔ Mexico City ↔ London coordination).
+## TL;DR
 
-**Design principles** (inherited from the offline-resilience ecosystem — Lastbook's engineering
-culture is the reference point):
+CHHK is a store-and-forward mesh mail protocol for when the internet degrades or disappears.
+You send a message; it travels hop-by-hop across neighbors' nodes as signed, tamper-evident
+envelopes; a $12 ESP32 notifier on your desk flashes when something arrives for you. If any
+node in the chain has an uplink, Ethereum calldata acts as the long-haul post office. It is
+deliberately **not chat** — minutes to days, like mail, like ham radio.
 
-1. **Verify everything.** Content-addressed, SHA-256-pinned, resumable. Trust nothing you didn't hash.
-2. **Loopback posture.** The desktop daemon speaks only to localhost; the mesh never reaches into your machine.
-3. **Keys, not accounts.** No usernames, no registries; identities are keypairs, messages are signed envelopes.
-4. **Async by design.** Minutes (direct hop) to hours (relays) to days (ETH calldata fallback). Never pretend to be chat.
-5. **Text first.** Voice is a phase-2 experiment (base-station TTS → device playback), not a promise.
-6. **Cheap hardware path.** The last-mile indicator is an ESP32 + e-ink board assembled at home from a shopping list, 3D-printed case.
+## Quick start (Python, 60 seconds)
 
-## Architecture (design spike in progress)
+```python
+# pip install cryptography  (Python ≥ 3.10)
+import sys, os, time
+sys.path.insert(0, "chhk")
+from envelope import build, parse
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
 
+alice, bob = Ed25519PrivateKey.generate(), Ed25519PrivateKey.generate()
+pub = lambda p: p.public_key().public_bytes(Encoding.Raw, PublicFormat.Raw)
+
+env = build(b"hello, degraded internet", alice, pub(bob), b"\x22"*32,
+            int(time.time()) + 3600, os.urandom(16))
+d = parse(env, bob.public_key())          # verification is mandatory, not optional
+assert d["verified"] and d["payload"] == b"hello, degraded internet"
 ```
-Tier 0 (min-hrs):   direct WiFi/LoRa node-to-node, CHHK-notifier pings
-Tier 1 (hrs-days):  store-and-forward hops through neighboring CHHK nodes
-Tier 2 (days):      Ethereum calldata post office for cross-ocean coordination
+
+## Prerequisites
+
+- Python ≥ 3.10
+- `pip install cryptography` (envelope signing)
+- For the notifier only: ESP-IDF / Arduino toolchain + the parts in [`chhk/notifier/BOM.md`](chhk/notifier/BOM.md)
+
+## How a message travels
+
+1. **Send** — your node seals the message into a signed envelope (SHA-256 content hash, Ed25519 signature, expiry, nonce).
+2. **Relay** — neighbor nodes verify then forward it hop by hop; duplicates die by hash.
+3. **Arrive** — the recipient's node verifies, stores, and the $12 ESP32 notifier flashes: *CHHK: N new*.
+4. **No uplink anywhere?** — any node in the chain that touches the internet can post the envelope's hash to an Ethereum calldata "post office"; the recipient picks it up whenever they're online. Late, not never.
+
+## Glossary (plain language)
+
+| Term | Plain meaning |
+|------|---------------|
+| **envelope** | A message sealed with a cryptographic signature — like a wax seal, anyone can check it, only the key holder can produce it |
+| **relay** | A neighbor's computer that holds your message and passes it toward the recipient, like a mail sorting office |
+| **BOM** | "Bill of materials" — the shopping list of parts for the notifier device |
+| **hop** | One leg of the journey, node to node |
+| **TOFU** | "Trust On First Use" — you trust a key the first time you see it, and pin it from then on |
+
+## Documentation map
+
+| Document | What it covers |
+|---|---|
+| [`docs/DESIGN.md`](docs/DESIGN.md) | Protocol design: envelope format v1.1, relay rules, failure modes, message journey |
+| [`docs/API.md`](docs/API.md) | Public API reference (envelope, relay) |
+| [`docs/ERRORS.md`](docs/ERRORS.md) | Every error the code can raise and what to do about it |
+| [`chhk/notifier/BOM.md`](chhk/notifier/BOM.md) | Notifier hardware: parts list ($11.40), build notes |
+| [`docs/first-ten-users/`](docs/first-ten-users/) | The ten-persona gauntlet reports + every fix in [`FIXES.md`](docs/first-ten-users/FIXES.md) |
+
+## Troubleshooting
+
+| Symptom | Likely cause | Try |
+|---|---|---|
+| `ImportError: cryptography` | dependency missing | `pip install cryptography` |
+| `ValueError: signature verification failed` on parse | the envelope was tampered with or the wrong verify key was passed | check you're using the *sender's* public key |
+| `ValueError: expired` | envelope's `expires_at` has passed | rebuild with a future expiry; clocks matter |
+| relay never receives | UDP port blocked or wrong bind address | test loopback first: two relays on 127.0.0.1, different ports |
+| OLED shows nothing | I²C address mismatch (0x3C vs 0x3D) | run an I²C scanner sketch; check wiring per BOM notes |
+
+## Install / run the tests
+
+```bash
+git clone https://github.com/fiveseven-five/chhk && cd chhk
+python3 -m pip install cryptography pytest
+python3 -m pytest chhk/ -q
 ```
 
-See `docs/` for the design spike output: envelope format, key handshake, relay rules,
-Lastbook-node compatibility analysis, ESP32 notifier BOM, ETH fallback economics.
+## Status & versioning
 
-## Status
+**v0.1.0** — envelope v1.1 (domain-separated signing, mandatory verify), relay with
+end-to-end tests, notifier sketch + BOM, ten-persona gauntlet passed with fixes applied.
 
-Pre-design. The CHHK build runs through the Duo loop (~/teamloop, private) as a series of
-dependency-gated tasks; public artifacts (design docs, protocol spec, hardware BOM) land here.
+Changelog:
+- **v0.1.0** — first complete vertical slice: envelope, relay, notifier, gauntlet + redesign pass
+- **v0.0.x** — design spike, envelope v1.0 (superseded: header was not signature-covered)
 
 ## License
 
