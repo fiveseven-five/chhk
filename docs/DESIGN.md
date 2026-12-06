@@ -25,3 +25,14 @@ Rejected alternative: 2.13in e-paper ($12) - nicer display, pushes total past $3
 post() with 3x32B args ~ 164 calldata bytes ~ 26,240 gas (16 gas/nonzero-byte + 21000 base). At 20 gwei, ETH=$3000: ~$1.58/message. Batch 20 messages/tx: ~$0.08/msg. Keys: hot wallet holds gas float only; onchain stores commitments (hashes), payload stays offchain.
 Failure modes: gas spikes (queue locally, send later), censorship (relays are the fallback tier).
 Rejected alternative: payloads onchain - 10-100x cost, privacy loss.
+
+
+## Envelope v1.1 (implemented)
+
+The v1.0 layout is superseded: the signature now covers a domain-separated canonical
+representation of all immutable fields (magic, version, flags, sender key id, recipient
+key hash, absolute expiry, nonce, payload SHA-256). hop_count remains mutable per hop.
+
+Verification is mandatory: envelope.parse(env, verify_key) rejects missing/invalid
+signatures, expired envelopes, and hop-limit violations, and returns verified=true.
+Deduplication keys on the SHA-256 of the full signed envelope.
