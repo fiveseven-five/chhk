@@ -5,7 +5,7 @@
 CHHK is a store-and-forward mesh mail protocol for when the internet degrades or disappears:
 neighbors' nodes relay signed message envelopes hop by hop, a tiny e-ink notifier tells you
 a message is waiting, and — when *any* uplink exists anywhere in the chain of hops — Ethereum
-calldata acts as the long-haul post office (Denver ↔ Europe ↔ Canada coordination).
+calldata acts as the long-haul post office (LA ↔ Mexico City ↔ London coordination).
 
 **Design principles** (inherited from the offline-resilience ecosystem — Lastbook's engineering
 culture is the reference point):
