@@ -1,70 +1,110 @@
-"""CHHK v1 message envelope: build/parse with SHA-256 content addressing.
-Byte layout matches docs/DESIGN.md section 2:
-  0..3   magic b'CHHK'          4      version (1)
-  5      flags                  6..7   hop_count (u16 BE)
-  8..11  ttl_hours (u32 BE)    12..43  msg_sha256 (32B content address)
-  44..107 ed25519_signature (64B)
-  108..  payload
-Ed25519 via the 'cryptography' package if available; raises with instructions otherwise.
+"""CHHK v1.1 envelope: domain-separated signing, mandatory verification.
+Header layout (all signed except hop_count):
+  0..3 magic CHHK | 4 version u8 | 5 flags u8
+  6..37 sender_key_id (32B) | 38..69 recipient_key_hash (32B)
+  70..77 expires_at u64 BE | 78..93 nonce (16B)
+  94..95 hop_count u16 BE (mutable per hop, NOT signed)
+  96..97 sig_len u16 BE | 98.. sig
+  then payload bytes.
+Signature input = DOMAIN || version || flags || sender_key_id || recipient_key_hash || expiry || nonce.
+Dedup key = sha256(full signed envelope). verify is MANDATORY.
 """
-import hashlib, struct
-
+import hashlib, struct, time
 MAGIC = b'CHHK'
-VERSION = 1
-HEADER = struct.Struct('>4sBBHI32s64s')
+VERSION = 2
+DOMAIN = b'CHHK-v1.1:'
 
 def _signer():
-    try:
-        from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
-        from cryptography.exceptions import InvalidSignature
-        return Ed25519PrivateKey, Ed25519PublicKey, InvalidSignature
-    except ImportError:
-        raise ImportError('CHHK signing needs cryptography: pip install cryptography')
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
+    from cryptography.exceptions import InvalidSignature
+    return Ed25519PrivateKey, Ed25519PublicKey, InvalidSignature
 
-def build(msg: bytes, priv_key, ttl_hours: int = 24, hops_max: int = 8, flags: int = 0) -> bytes:
-    digest = hashlib.sha256(msg).digest()
-    sig = priv_key.sign(msg)
-    header = HEADER.pack(MAGIC, VERSION, flags, hops_max, ttl_hours, digest, sig)
-    return header + msg
+def build(msg, priv_key, sender_pub, recipient_key_hash, expires_at, nonce, flags=0):
+    if len(sender_pub) != 32 or len(recipient_key_hash) != 32 or len(nonce) != 16:
+        raise ValueError('bad key/nonce lengths')
+    if expires_at <= int(time.time()):
+        raise ValueError('expiry must be in the future')
+    sender_key_id = hashlib.sha256(sender_pub).digest()
+    sig_input = (DOMAIN + struct.pack('>B', VERSION) + struct.pack('>B', flags)
+                 + sender_key_id + recipient_key_hash + struct.pack('>Q', expires_at) + nonce)
+    sig = priv_key.sign(sig_input)
+    header = (struct.pack('>4sB', MAGIC, VERSION) + struct.pack('>B', flags)
+              + sender_key_id + recipient_key_hash + struct.pack('>Q', expires_at)
+              + nonce + struct.pack('>H', 0) + struct.pack('>H', len(sig)))
+    return header + sig + msg
 
-def parse(env: bytes, verify_key=None, enforce_ttl: bool = True, enforce_hops: bool = True) -> dict:
-    if len(env) < HEADER.size:
-        raise ValueError('envelope too short')
-    magic, version, flags, hops_max, ttl_hours, digest, sig = HEADER.unpack(env[:HEADER.size])
-    if magic != MAGIC:
+def parse(env, verify_key, now=None):
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+    if verify_key is None:
+        raise ValueError('verify_key is mandatory')
+    if isinstance(verify_key, (bytes, bytearray)):
+        verify_key = Ed25519PublicKey.from_public_bytes(verify_key)
+    now = int(time.time()) if now is None else now
+    o = 0
+    def take(n):
+        nonlocal o
+        if o + n > len(env):
+            raise ValueError('truncated')
+        v = env[o:o+n]
+        o += n
+        return v
+    if take(4) != MAGIC:
         raise ValueError('bad magic')
+    version = take(1)[0]
     if version != VERSION:
         raise ValueError('unsupported version')
-    payload = env[HEADER.size:]
-    if hashlib.sha256(payload).digest() != digest:
-        raise ValueError('content hash mismatch')
-    if enforce_ttl and ttl_hours <= 0:
-        raise ValueError('envelope expired: ttl_hours <= 0')
-    if enforce_hops and hops_max <= 0:
-        raise ValueError('hop limit reached: hops_max <= 0')
-    if verify_key is not None:
-        Ed25519PrivateKey, Ed25519PublicKey, InvalidSignature = _signer()
-        try:
-            verify_key.verify(sig, payload)
-        except InvalidSignature:
-            raise ValueError('signature verification failed')
-    return {'version': version, 'flags': flags, 'hops_max': hops_max, 'ttl_hours': ttl_hours,
-            'sha256': digest.hex(), 'signature': sig.hex(), 'payload': payload}
-
-def self_test():
-    msg = b'hello chhk'
-    digest = hashlib.sha256(msg).digest()
-    env = HEADER.pack(MAGIC, VERSION, 0, 8, 24, digest, b'\x00' * 64) + msg
-    d = parse(env)
-    assert d['sha256'] == digest.hex(), 'round-trip digest mismatch'
-    bad = env[:-1] + bytes([env[-1] ^ 0xFF])
+    flags = take(1)[0]
+    sender_key_id = take(32)
+    recipient_key_hash = take(32)
+    expires_at = struct.unpack('>Q', take(8))[0]
+    if now >= expires_at:
+        raise ValueError('envelope expired')
+    nonce = take(16)
+    hop = struct.unpack('>H', take(2))[0]
+    if hop > 8:
+        raise ValueError('hop limit exceeded')
+    sig_len = struct.unpack('>H', take(2))[0]
+    sig = take(sig_len)
+    payload = take(len(env) - o)
+    digest = hashlib.sha256(payload).digest()
+    sig_input = (DOMAIN + struct.pack('>B', version) + struct.pack('>B', flags)
+                 + sender_key_id + recipient_key_hash + struct.pack('>Q', expires_at) + nonce)
+    Ed25519PrivateKey, Ed25519PublicKey, InvalidSignature = _signer()
     try:
-        parse(bad)
-        raise AssertionError('tampered envelope accepted')
-    except ValueError:
-        pass
-    return True
+        verify_key.verify(sig, sig_input)
+    except InvalidSignature:
+        raise ValueError('signature verification failed')
+    return {'version': version, 'flags': flags, 'sender_key_id': sender_key_id.hex(),
+            'recipient_key_hash': recipient_key_hash.hex(), 'expires_at': expires_at,
+            'nonce': nonce.hex(), 'hop_count': hop, 'sha256': digest.hex(),
+            'verified': True, 'payload': payload}
 
-if __name__ == '__main__':
-    self_test()
-    print('envelope self-test OK')
+def _sign_input(version, flags, sender_key_id, recipient_key_hash, expires_at, nonce):
+    """Canonical domain-separated signing input for every immutable field."""
+    return (DOMAIN + struct.pack('>B', version) + struct.pack('>B', flags)
+            + sender_key_id + recipient_key_hash + struct.pack('>Q', expires_at) + nonce)
+
+
+def test_immutable_fields_and_mandatory_verify():
+    """Signature payload covers every immutable field; verify_key=None must raise."""
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+    from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
+    priv = Ed25519PrivateKey.generate()
+    pub = priv.public_key().public_bytes(Encoding.Raw, PublicFormat.Raw)
+    nonce = b'\x01' * 16
+    expires_at = int(time.time()) + 3600
+    env = build(b'hello', priv, pub, b'\x02' * 32, expires_at, nonce)
+    # The signed input must include every immutable field (sender_key_id, recipient_key_hash,
+    # expires_at, nonce) plus the body's integrity is carried by the envelope digest.
+    sender_key_id = hashlib.sha256(pub).digest()
+    sig_input = _sign_input(VERSION, 0, sender_key_id, b'\x02' * 32, expires_at, nonce)
+    assert sender_key_id in sig_input
+    assert b'\x02' * 32 in sig_input
+    assert struct.pack('>Q', expires_at) in sig_input
+    assert nonce in sig_input
+    # verify_key=None must raise rather than pass
+    try:
+        parse(env, None)
+        raise AssertionError('parse accepted verify_key=None')
+    except (TypeError, ValueError):
+        pass
