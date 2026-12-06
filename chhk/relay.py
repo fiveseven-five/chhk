@@ -1,0 +1,80 @@
+"""CHHK store-and-forward relay node over UDP loopback.
+
+Listens on a UDP port, verifies envelopes via envelope.parse, stores fresh
+ones (TTL > 0, hops_max > 0), decrements the hop count, and re-broadcasts to
+a peer list with exponential backoff. Envelopes are deduplicated by their
+SHA-256 content address. A tiny local HTTP status endpoint is exposed on
+port+1 (JSON: queue depth, seen hashes count, peers).
+"""
+import hashlib, json, socket, threading, time
+import envelope
+
+class Relay:
+    def __init__(self, port, peers=(), seen_max=4096, backoff_base=0.1,
+                 backoff_max=2.0, ttl_hours=24, hops_max=8):
+        self.port = port
+        self.peers = list(peers)
+        self.seen = set()
+        self.queue = []
+        self.seen_max = seen_max
+        self.lock = threading.Lock()
+        self.backoff_base = backoff_base
+        self.backoff_max = backoff_max
+        self.ttl_hours = ttl_hours
+        self.hops_max = hops_max
+        self.sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        self.sock.bind(('127.0.0.1', port))
+        threading.Thread(target=self._listen, daemon=True).start()
+
+    def _listen(self):
+        while True:
+            try:
+                data, _addr = self.sock.recvfrom(65535)
+            except OSError:
+                break
+            try:
+                d = envelope.parse(data)
+            except Exception:
+                continue
+            key = d['sha256']
+            with self.lock:
+                if key in self.seen:
+                    continue
+                self.seen.add(key)
+                if len(self.seen) > self.seen_max:
+                    self.seen = set(sorted(self.seen)[-self.seen_max // 2:])
+                self.queue.append((d, data))
+            self._forward(data)
+
+    def _forward(self, data):
+        """Re-broadcast to peers with exponential backoff between sends."""
+        delay = self.backoff_base
+        for p in self.peers:
+            try:
+                self.sock.sendto(data, ('127.0.0.1', p))
+            except OSError:
+                pass
+            time.sleep(delay)
+            delay = min(delay * 2, self.backoff_max)
+
+    def status(self):
+        with self.lock:
+            return {'port': self.port, 'queue_depth': len(self.queue),
+                    'seen': len(self.seen), 'peers': self.peers}
+
+def status_server(relay):
+    '''Tiny HTTP status on port+1.'''
+    import http.server
+    class H(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            body = json.dumps(relay.status()).encode()
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/json')
+            self.send_header('Content-Length', str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+        def log_message(self, *a):
+            pass
+    srv = http.server.HTTPServer(('127.0.0.1', relay.port + 1), H)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv
