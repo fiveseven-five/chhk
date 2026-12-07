@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHHK — mesh mail for when the internet degrades</title>
+<meta name="description" content="A store-and-forward mesh mail protocol: signed envelopes between neighbors' nodes, Ethereum as the long-haul post office, a $12 desk notifier. Like the click before you speak on a radio.">
+<style>
+  :root { --ink:#1a1a1a; --paper:#faf8f5; --accent:#0a6b5d; --muted:#6b6b6b; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font:16px/1.6 -apple-system, "Helvetica Neue", sans-serif; color:var(--ink);
+         background:var(--paper); max-width:880px; margin:0 auto; padding:48px 24px 96px; }
+  h1 { font-size:64px; letter-spacing:-0.03em; line-height:1; margin:16px 0 8px; }
+  .tag { font-style:italic; font-family:Georgia, serif; color:var(--muted); font-size:20px; }
+  .eyebrow { text-transform:uppercase; letter-spacing:0.12em; font-size:12px; color:var(--muted); }
+  p { margin:16px 0; max-width:62ch; }
+  .lede { font-size:20px; line-height:1.55; margin:24px 0; }
+  h2 { font-size:28px; letter-spacing:-0.01em; margin:48px 0 12px; }
+  .tiers { border-left:3px solid var(--accent); padding-left:20px; margin:24px 0; }
+  .tier { margin:20px 0; }
+  .tier b { display:block; }
+  .tier span { color:var(--muted); }
+  table { border-collapse:collapse; width:100%; margin:16px 0; font-size:14px; }
+  td, th { text-align:left; padding:8px 10px; border-bottom:1px solid #e5e0d8; }
+  th { color:var(--muted); font-weight:600; font-size:12px; text-transform:uppercase;
+       letter-spacing:0.06em; }
+  a { color:var(--accent); }
+  .cta { display:inline-block; margin:24px 16px 0 0; padding:12px 24px; border:1.5px solid var(--ink);
+         color:var(--ink); text-decoration:none; font-weight:600; }
+  .cta:hover { background:var(--ink); color:var(--paper); }
+  code { font:13px SFMono-Regular, Menlo, monospace; background:#efece6; padding:2px 6px; }
+  pre { background:#1a1a1a; color:#e8e4dc; padding:20px; overflow-x:auto; border-radius:6px; }
+  pre code { background:none; color:inherit; }
+  footer { margin-top:80px; padding-top:24px; border-top:1px solid #e5e0d8;
+           color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+  <div class="eyebrow">Builds</div>
+  <h1>CHHK</h1>
+  <div class="tag">Like the click before you speak on a radio.</div>
+
+  <p class="lede">A store-and-forward mesh mail protocol for when the internet degrades
+  or disappears. Signed, tamper-evident envelopes travel between neighbors' nodes.
+  A $12 device on your desk lights up when something is waiting. When any node in the
+  chain touches the internet, Ethereum becomes the long-haul post office.</p>
+
+  <h2>The three tiers</h2>
+  <div class="tiers">
+    <div class="tier"><b>Tier 0 — Direct <span>(minutes)</span></b>
+      Node-to-node over WiFi or LoRa. Sealed, hashed, signed.</div>
+    <div class="tier"><b>Tier 1 — The mesh <span>(hours to days)</span></b>
+      Store-and-forward through neighboring relays. Duplicates die by hash.</div>
+    <div class="tier"><b>Tier 2 — The long haul <span>(days)</span></b>
+      Ethereum calldata as a permanent, ownerless mailbox commitment.</div>
+  </div>
+
+  <h2>60 seconds to a sealed envelope</h2>
+  <pre><code>import sys, os, time
+sys.path.insert(0, "chhk")
+from envelope import build, parse
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
+
+alice, bob = Ed25519PrivateKey.generate(), Ed25519PrivateKey.generate()
+pub = lambda p: p.public_key().public_bytes(Encoding.Raw, PublicFormat.Raw)
+
+env = build(b"hello, degraded internet", alice, pub(bob), b"\x22"*32,
+            int(time.time()) + 3600, os.urandom(16))
+d = parse(env, bob.public_key())     # verification is mandatory, not optional
+assert d["verified"] and d["payload"] == b"hello, degraded internet"</code></pre>
+
+  <h2>Design principles</h2>
+  <table>
+    <tr><th>Principle</th><th>What it means</th></tr>
+    <tr><td>Verify everything</td><td>Content-addressed, SHA-256-pinned, mandatory signature verification with no fail-open path</td></tr>
+    <tr><td>Loopback posture</td><td>The reference relay speaks only to localhost; the mesh never reaches into your machine</td></tr>
+    <tr><td>Keys, not accounts</td><td>No usernames, no registries — identities are keypairs, announced self-certifyingly</td></tr>
+    <tr><td>Async by design</td><td>Minutes to days. Never pretend to be chat.</td></tr>
+    <tr><td>Cheap hardware</td><td>The last-mile notifier is a $11.40 ESP32 + OLED build from a public BOM</td></tr>
+  </table>
+
+  <a class="cta" href="https://github.com/fiveseven-five/chhk">See the code on GitHub</a>
+  <a class="cta" href="https://github.com/fiveseven-five/chhk/blob/main/docs/DESIGN.md">Read the design document</a>
+
+  <footer>
+    CHHK — built in the open: ten-persona gauntlet, adversarial audit, 122k-case fuzz
+    suite, and an end-to-end proof. MIT (planned).
+  </footer>
+</body>
+</html>
