@@ -56,9 +56,10 @@ def _get_priv():
     else:
         raw = Ed25519PrivateKey.generate().private_bytes(
             Encoding.Raw, PrivateFormat.Raw, NoEncryption())
-        with open(_KEYFILE, "w") as fh:
+        # open with 0600 from the start (no chmod race window)
+        fd = os.open(_KEYFILE, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        with os.fdopen(fd, "w") as fh:
             fh.write(raw.hex())
-        os.chmod(_KEYFILE, 0o600)
     return Ed25519PrivateKey.from_private_bytes(raw)
 
 
@@ -76,6 +77,10 @@ def _send_udp(data, relay_host, relay_port):
 
 
 def seal(msg: str, recipient_key_hash: str, ttl_hours: int = 72) -> str:
+    try:
+        ttl_hours = int(ttl_hours)
+    except (TypeError, ValueError):
+        return json.dumps({"error": "ttl_hours must be an integer"})
     if not (1 <= ttl_hours <= 24 * 365):
         return json.dumps({"error": "ttl_hours must be 1..8760"})
     priv = _get_priv()
@@ -122,9 +127,12 @@ def send(envelope_hex: str, relay_host: str, relay_port: int) -> str:
 
 def check_status(relay_host: str, relay_port: int) -> str:
     import urllib.request
-    with urllib.request.urlopen(f"http://{relay_host}:{int(relay_port) + 1}/status",
-                                timeout=5) as r:
-        return r.read().decode()
+    try:
+        with urllib.request.urlopen(f"http://{relay_host}:{int(relay_port) + 1}/status",
+                                    timeout=5) as r:
+            return r.read().decode()
+    except Exception as e:
+        return json.dumps({"error": f"relay unreachable: {e}"})
 
 
 def my_key_id() -> str:
