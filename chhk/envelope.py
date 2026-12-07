@@ -111,3 +111,32 @@ def test_immutable_fields_and_mandatory_verify():
         raise AssertionError('parse accepted verify_key=None')
     except (TypeError, ValueError):
         pass
+
+
+def parse_header(env):
+    """Structural parse WITHOUT verification (relay bootstrap): returns the header
+    fields incl. sender_key_id so a relay can TOFU-pin the key before full verification.
+    SECURITY: the returned dict is UNVERIFIED — relays must treat it as a key-claim,
+    not a fact. Full parse(env, verify_key) remains the mandatory-verify path."""
+    o = 0
+    def take(n, off):
+        if off + n > len(env):
+            raise ValueError('truncated')
+        return env[off:off + n]
+    if take(4, 0) != MAGIC:
+        raise ValueError('bad magic')
+    version = take(1, 4)[0]
+    if version != VERSION:
+        raise ValueError('unsupported version')
+    flags = take(1, 5)[0]
+    sender_key_id = take(32, 6)
+    recipient_key_hash = take(32, 38)
+    expires_at = int.from_bytes(take(8, 70), 'big')
+    nonce = take(16, 78)
+    hop = int.from_bytes(take(2, 94), 'big')
+    sig_len = int.from_bytes(take(2, 96), 'big')
+    if 98 + sig_len > len(env):
+        raise ValueError('truncated')
+    return {'version': version, 'flags': flags, 'sender_key_id': sender_key_id.hex(),
+            'recipient_key_hash': recipient_key_hash.hex(), 'expires_at': expires_at,
+            'hop_count': hop, 'sig_len': sig_len, 'size': len(env)}

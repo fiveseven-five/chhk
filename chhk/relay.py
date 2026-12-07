@@ -11,7 +11,7 @@ import envelope
 
 class Relay:
     def __init__(self, port, peers=(), seen_max=4096, backoff_base=0.1,
-                 backoff_max=2.0, ttl_hours=24, hops_max=8):
+                 backoff_max=2.0, ttl_hours=24, hops_max=8, keydir=None):
         self.port = port
         self.peers = list(peers)
         self.seen = set()
@@ -22,6 +22,8 @@ class Relay:
         self.backoff_max = backoff_max
         self.ttl_hours = ttl_hours
         self.hops_max = hops_max
+        self.keydir = dict(keydir or {})   # sender_key_id(hex) -> Ed25519PublicKey
+        self.dropped_unpinned = 0
         self.sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
         self.sock.bind(('127.0.0.1', port))
         threading.Thread(target=self._listen, daemon=True).start()
@@ -33,9 +35,21 @@ class Relay:
             except OSError:
                 break
             try:
-                d = envelope.parse(data)
+                hdr = envelope.parse_header(data)
             except Exception:
+                continue  # structurally invalid: not an envelope
+            # verify against the configured key directory (TOFU auto-pin is NOT done
+            # here — see docs/DESIGN.md TOFU gap; a relay only accepts envelopes from
+            # senders whose public key its operator has pinned).
+            vk = self.keydir.get(hdr['sender_key_id'])
+            if vk is None:
+                with self.lock:
+                    self.dropped_unpinned += 1
                 continue
+            try:
+                d = envelope.parse(data, vk)
+            except Exception:
+                continue  # failed mandatory verification: tampered or key mismatch
             key = d['sha256']
             with self.lock:
                 if key in self.seen:
@@ -60,7 +74,9 @@ class Relay:
     def status(self):
         with self.lock:
             return {'port': self.port, 'queue_depth': len(self.queue),
-                    'seen': len(self.seen), 'peers': self.peers}
+                    'pending': len(self.queue),   # notifier contract: notify.ino polls {"pending": N}
+                    'seen': len(self.seen), 'peers': self.peers,
+                    'dropped_unpinned': self.dropped_unpinned}
 
 def status_server(relay):
     '''Tiny HTTP status on port+1.'''
