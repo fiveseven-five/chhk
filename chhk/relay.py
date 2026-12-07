@@ -83,6 +83,8 @@ def status_server(relay):
     import http.server
     class H(http.server.BaseHTTPRequestHandler):
         def do_GET(self):
+            if self.path.rstrip("/") not in ("/status", ""):
+                self.send_response(404); self.end_headers(); return
             body = json.dumps(relay.status()).encode()
             self.send_response(200)
             self.send_header('Content-Type', 'application/json')

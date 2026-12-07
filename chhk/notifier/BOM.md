@@ -66,7 +66,7 @@ after 3 attempts): `CHHK: --` (the notifier never crashes; it retries next cycle
 | To customize | Where | How |
 |---|---|---|
 | Poll interval | `POLL_INTERVAL_MS` | constant at top of `notify.ino` (default 60000 = 60 s) |
-| Message source | the JSON polled from `CONFIG_URL` | any endpoint returning `{"pending": N}`; point it at your relay's `status()` HTTP endpoint |
+| Message source | the JSON polled from `CONFIG_URL` | point it at your relay's status endpoint: `http://<relay-host>:<relay-port+1>/status` (returns `{"pending": N}` — verified by `chhk/e2e_slice.py`) |
 | Display | `SSD1306` calls in `render()` | any I²C display with an Adafruit_GFX driver; 128x32 assumed |
 | Alert style | `flashLED()` | swap the LED blink for a buzzer on `LED_PIN`, or haptic |
 | Sleep behavior | `deepSleep()` call | remove for always-on polling (battery cost: significant) |
