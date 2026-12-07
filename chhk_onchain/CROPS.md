@@ -74,6 +74,12 @@ combination, not skipped by choice. Manual equivalent audit performed (per-findi
 | Timestamp dependence | DOCUMENTED | expiry compares block.timestamp — inherent to the design (mail expiry), low severity (no funds at stake) |
 | Shadowing/void-return/dead code | clean | manual read |
 
-Deployment-gate impact: when the operator approves deployment, slither-vs-vyper must be
-resolved first (pin vyper 0.3.x in an audit venv, or slither release with 0.4 support).
-NEVER deploy with a skipped scanner.
+Deployment-gate impact: DEFINITIVE toolchain verdict (2026-12-07): slither 0.11.6 is the
+latest release and its Vyper AST parser targets 0.3.x — vyper 0.4's AST diverged
+(KeyError 'keyword' in slither/vyper_parsing/ast/ast.py). Downgrading to vyper 0.3.10 for
+an audit copy would mean auditing a PORTED contract, not the shipped artifact (mirror
+antipattern). The deployment gate therefore requires a slither release with vyper-0.4
+AST support (or an equivalent second static analyzer). Until such a scanner runs clean:
+**the PostOffice cannot be deployed** — sim-only is not a preference, it is the gate.
+Local audit substitutes in force: vyper 0.4.3 compile diagnostics, 8/8 property tests,
+manual per-class audit above, fuzz suite (120 rounds of adversarial calldata).

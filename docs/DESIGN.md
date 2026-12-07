@@ -105,3 +105,23 @@ PostOffice's own guarantees rest on the property tests in `chhk_onchain/test_pos
 (8/8: round-trip, replay, expiry, identity-binding, gas envelope 20k-40k, no-authority
 surface) and a manual audit memo (CROPS.md) — slither 0.11.6 cannot yet parse Vyper 0.4.3
 output; the automated scan is a deployment-gate requirement, not a sim requirement.
+
+
+## Key exchange: self-certifying announcements (TOFU, implemented)
+
+Cross-audit finding #5 (TOFU/MITM window) is CLOSED with an explicit trust decision:
+any sender may announce its key by sending a **key announcement envelope** — payload =
+`CHKY` magic + the sender's 32-byte public key, signed by that same key. Only the key
+holder can produce a valid announcement, so a relay receiving one pins
+(`sender_key_id -> key`) and all later mail from that id verifies. Forged announcements
+(announcing someone else's key) fail signature verification and are dropped; operator
+pins always take precedence.
+
+**The residual trade-off is explicit**: a MITM present at FIRST contact can substitute
+their own announcement (the TOFU bargain every mesh protocol makes — SSH's
+`accept-new`, Noise's first-message trust). Mitigations at the protocol level: operator
+pins beat announcements; announcements are control traffic (never stored/forwarded as
+mail); key changes after pinning require operator action (no silent key rotation — a
+rotating id looks like a new unpinned sender and must re-announce through a channel the
+operator audits). Implemented in `envelope.build_key_announce` / `parse_key_announce`,
+relay pinning, and `chhk/test_tofu.py`.

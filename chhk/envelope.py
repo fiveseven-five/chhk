@@ -9,7 +9,7 @@ Header layout (all signed except hop_count):
 Signature input = DOMAIN || version || flags || sender_key_id || recipient_key_hash || expiry || nonce || payload_sha256.
 Dedup key = sha256(full signed envelope). verify is MANDATORY.
 """
-import hashlib, struct, time
+import hashlib, os, struct, time
 MAGIC = b'CHHK'
 VERSION = 2
 DOMAIN = b'CHHK-v1.1:'
@@ -140,3 +140,39 @@ def parse_header(env):
     return {'version': version, 'flags': flags, 'sender_key_id': sender_key_id.hex(),
             'recipient_key_hash': recipient_key_hash.hex(), 'expires_at': expires_at,
             'hop_count': hop, 'sig_len': sig_len, 'size': len(env)}
+
+
+KEY_ANNOUNCE_MAGIC = b'CHKY'  # payload prefix marking a self-certifying key announcement
+
+
+def build_key_announce(priv_key, sender_pub, nonce=None):
+    """A self-certifying key announcement: an envelope whose payload is the sender's
+    public key, signed by that same key. Only the key holder can produce it, so a relay
+    receiving a valid announcement can pin (sender_key_id -> pub) as TOFU trust root.
+    Wire format is a normal v1.1 envelope; the payload is KEY_ANNOUNCE_MAGIC + pub."""
+    if nonce is None:
+        nonce = os.urandom(16)
+    return build(KEY_ANNOUNCE_MAGIC + sender_pub, priv_key, sender_pub,
+                 b'\x00' * 32, int(time.time()) + 3600, nonce)
+
+
+def parse_key_announce(env):
+    """Parse + verify a key announcement. Returns the sender_pub on success.
+    Verifies the signature against the ANNOUNCED key (self-certifying): an attacker
+    cannot announce someone else's key, and cannot announce a key they don't hold."""
+    assert env[:4] == MAGIC
+    hdr = parse_header(env)
+    o = 98 + hdr['sig_len']
+    payload = env[o:]
+    if payload[:4] != KEY_ANNOUNCE_MAGIC:
+        raise ValueError('not a key announcement')
+    pub = payload[4:36]
+    if len(pub) != 32:
+        raise ValueError('bad announcement key length')
+    if hashlib.sha256(pub).hexdigest() != hdr['sender_key_id']:
+        raise ValueError('announced key does not match sender_key_id')
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+    d = parse(env, Ed25519PublicKey.from_public_bytes(pub))
+    if not d['verified']:
+        raise ValueError('announcement failed verification')
+    return pub

@@ -24,6 +24,7 @@ class Relay:
         self.hops_max = hops_max
         self.keydir = dict(keydir or {})   # sender_key_id(hex) -> Ed25519PublicKey
         self.dropped_unpinned = 0
+        self.tofu_pins = 0                 # keys pinned via self-certifying announcement
         self.sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
         # flood robustness (fuzz finding F-H3): the default UDP receive buffer dropped
         # datagrams during a 1500-packet storm; enlarge it so bursts don't lose mail.
@@ -49,13 +50,33 @@ class Relay:
             # senders whose public key its operator has pinned).
             vk = self.keydir.get(hdr['sender_key_id'])
             if vk is None:
-                with self.lock:
-                    self.dropped_unpinned += 1
-                continue
+                # TOFU: an unpinned sender may announce its key with a SELF-CERTIFYING
+                # announcement (payload = announced pub, signed BY that pub). Only the
+                # key holder can produce a valid announcement, so pinning on it is sound.
+                # Trade-off (cross-audit #5, now CLOSED): a MITM present at first contact
+                # can pin their own key — the same trust-on-first-use trade every mesh
+                # protocol makes; operator-pinned keys always take precedence.
+                try:
+                    announced = envelope.parse_key_announce(data)
+                except Exception:
+                    announced = None
+                if announced is not None:
+                    with self.lock:
+                        self.keydir[hdr['sender_key_id']] =                             __import__('cryptography.hazmat.primitives.asymmetric.ed25519',
+                                       fromlist=['Ed25519PublicKey']).Ed25519PublicKey.from_public_bytes(announced)
+                        self.tofu_pins += 1
+                    vk = self.keydir[hdr['sender_key_id']]
+                else:
+                    with self.lock:
+                        self.dropped_unpinned += 1
+                    continue
             try:
                 d = envelope.parse(data, vk)
             except Exception:
                 continue  # failed mandatory verification: tampered or key mismatch
+            # key announcements are control traffic: pin (above) but never store/forward
+            if d["payload"][:4] == envelope.KEY_ANNOUNCE_MAGIC:
+                continue
             key = d['sha256']
             with self.lock:
                 if key in self.seen:
@@ -82,7 +103,8 @@ class Relay:
             return {'port': self.port, 'queue_depth': len(self.queue),
                     'pending': len(self.queue),   # notifier contract: notify.ino polls {"pending": N}
                     'seen': len(self.seen), 'peers': self.peers,
-                    'dropped_unpinned': self.dropped_unpinned}
+                    'dropped_unpinned': self.dropped_unpinned,
+                    'tofu_pins': self.tofu_pins}
 
 def status_server(relay):
     '''Tiny HTTP status on port+1.'''
