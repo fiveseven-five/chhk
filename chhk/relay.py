@@ -25,6 +25,9 @@ class Relay:
         self.keydir = dict(keydir or {})   # sender_key_id(hex) -> Ed25519PublicKey
         self.dropped_unpinned = 0
         self.tofu_pins = 0                 # keys pinned via self-certifying announcement
+        self.rotations = {}                # old_id(hex) -> new_id(hex), old-key-signed
+        self.verify_failures = 0           # envelopes that failed mandatory verification
+        self.last_verify_error = ""
         self.sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
         # flood robustness (fuzz finding F-H3): the default UDP receive buffer dropped
         # datagrams during a 1500-packet storm; enlarge it so bursts don't lose mail.
@@ -72,11 +75,34 @@ class Relay:
                     continue
             try:
                 d = envelope.parse(data, vk)
-            except Exception:
+            except Exception as e:
+                with self.lock:  # operator-visible telemetry (fuzz lesson: silent
+                    # drops hid a real bug for a whole test cycle)
+                    self.verify_failures = getattr(self, "verify_failures", 0) + 1
+                    self.last_verify_error = f"{type(e).__name__}: {e}"
                 continue  # failed mandatory verification: tampered or key mismatch
             # key announcements are control traffic: pin (above) but never store/forward
             if d["payload"][:4] == envelope.KEY_ANNOUNCE_MAGIC:
                 continue
+            # key TRANSITIONS: the OLD pinned key announces its successor. Verify with
+            # the OLD key (must already be pinned — rotation is not for strangers),
+            # record old_id -> new_id so mail for the old identity follows the rotation.
+            if d["payload"][:4] == envelope.KEY_TRANSITION_MAGIC:
+                try:
+                    old_pub, new_pub = envelope.parse_key_transition(data)
+                except Exception:
+                    continue  # malformed/forge: drop
+                old_id = hashlib.sha256(old_pub).hexdigest()
+                new_id = hashlib.sha256(new_pub).hexdigest()
+                if old_id in self.keydir:  # only pinned keys can rotate
+                    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+                    with self.lock:
+                        self.rotations[old_id] = new_id
+                        # trust the NEW KEY (not a copy of the old vk object!): the
+                        # transition was signed by the old key, so the new pub is
+                        # operator-chain-of-custody verified.
+                        self.keydir[new_id] = Ed25519PublicKey.from_public_bytes(new_pub)
+                continue  # control traffic: never stored
             key = d['sha256']
             with self.lock:
                 if key in self.seen:
@@ -104,7 +130,8 @@ class Relay:
                     'pending': len(self.queue),   # notifier contract: notify.ino polls {"pending": N}
                     'seen': len(self.seen), 'peers': self.peers,
                     'dropped_unpinned': self.dropped_unpinned,
-                    'tofu_pins': self.tofu_pins}
+                    'tofu_pins': self.tofu_pins,
+                    'verify_failures': self.verify_failures}
 
 def status_server(relay):
     '''Tiny HTTP status on port+1.'''

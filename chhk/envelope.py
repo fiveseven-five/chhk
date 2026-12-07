@@ -176,3 +176,38 @@ def parse_key_announce(env):
     if not d['verified']:
         raise ValueError('announcement failed verification')
     return pub
+
+
+KEY_TRANSITION_MAGIC = b'CHKX'  # payload prefix: old-key-signed rotation announcement
+
+
+def build_key_transition(old_priv, old_pub, new_pub, nonce=None):
+    """A signed key rotation: the OLD key announces the NEW key. Payload =
+    KEY_TRANSITION_MAGIC + old_pub + new_pub, signed by the OLD key. Only the current
+    key holder can rotate; a stolen-old-key attacker rotates too (rotation is not
+    revocation — document that), but an attacker WITHOUT the old key cannot."""
+    if nonce is None:
+        nonce = os.urandom(16)
+    payload = KEY_TRANSITION_MAGIC + old_pub + new_pub
+    return build(payload, old_priv, old_pub, b'\x00' * 32,
+                 int(time.time()) + 3600, nonce)
+
+
+def parse_key_transition(env):
+    """Verify a rotation announcement. Returns (old_pub, new_pub). The signature must
+    verify against the OLD key (which the payload itself carries — self-certifying
+    chain: the relay must already have pinned old_id, or TOFU rules apply)."""
+    hdr = parse_header(env)
+    o = 98 + hdr['sig_len']
+    payload = env[o:]
+    if payload[:4] != KEY_TRANSITION_MAGIC:
+        raise ValueError('not a key transition')
+    old_pub = payload[4:36]
+    new_pub = payload[36:68]
+    if len(new_pub) != 32 or hashlib.sha256(old_pub).hexdigest() != hdr['sender_key_id']:
+        raise ValueError('transition does not match its own header')
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+    d = parse(env, Ed25519PublicKey.from_public_bytes(old_pub))
+    if not d['verified']:
+        raise ValueError('transition failed verification')
+    return old_pub, new_pub
