@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Smoke Signal — Round 1</title>
+<style>
+ :root { --ink:#1a1a1a; --paper:#faf8f5; --accent:#0a6b5d; --muted:#6b6b6b; --line:#e5e0d8; --amber:#ffb020; }
+ * { margin:0; padding:0; box-sizing:border-box; }
+ body { font:14px/1.55 -apple-system,sans-serif; color:var(--ink); background:var(--paper); max-width:1060px; margin:0 auto; padding:48px 28px 64px; }
+ h1 { font-size:32px; letter-spacing:-0.02em; margin:6px 0 4px; }
+ .kicker { font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); }
+ .muted { color:var(--muted); }
+ p { margin:8px 0; }
+ table { border-collapse:collapse; width:100%; font-size:12.5px; margin:12px 0; }
+ td,th { padding:6px 8px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+ th { font-size:10px; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); }
+ .pass { color:var(--accent); font-weight:700; } .revise { color:#a33c2f; font-weight:700; }
+ .render { margin:16px 0; border:1px solid var(--line); border-radius:10px; padding:14px; }
+ .render img { max-width:100%; height:auto; display:block; }
+ .render h3 { font-size:14px; margin-bottom:8px; }
+ .quote { border-left:3px solid var(--accent); padding:10px 16px; margin:14px 0; font-size:15px; font-style:italic; }
+ .note { border-left:3px solid var(--amber); padding:10px 16px; margin:14px 0; font-size:13px; }
+</style></head><body>
+<div class="kicker">Smoke Signal · Round 1 · Scored · 2026-12-07</div>
+<h1>Round 1 scoreboard</h1>
+<div class="quote">The internet as we know it is crumbling. Maybe that's a good thing. We came here to connect. Instead we have found ourselves being ruled. A little disconnection is a good thing. Lastbook was created as a tool to help in the worst case scenario, but we should use it as a tool to reconnect with our physical world.</div>
+<p class="muted">The operator's canonical paragraph is the register every artifact was scored against. Instrument: frozen rubric (5 gates incl. the doom-check + morse-contamination), calibrated juror, audit-precedence for deterministic axes.</p>
+<table>
+<tr><th>Lane</th><th>Total</th><th>Verdict</th><th>SIG</th><th>CRAFT</th><th>TYPE</th><th>MOT</th><th>REG</th><th>BADGE</th><th>SCALE</th><th>PAL</th><th>COMP</th><th>SWAG</th></tr>
+<tr><td><b>L3 Day plate</b><br><span class='muted'>Opus→venice</span></td><td><b>72.2</b></td><td class='pass'>ACCEPT</td><td>3.0</td><td>4.0</td><td>3.0</td><td>2.0</td><td>3.0</td><td>2.0</td><td>2.0</td><td>4.0</td><td>3.0</td><td>3.0</td></tr>
+<tr><td><b>Lane A ALL WELL</b><br><span class='muted'>Duo→Bonsai</span></td><td><b>71.0</b></td><td class='pass'>ACCEPT</td><td>4.0</td><td>4</td><td>3</td><td>2</td><td>3</td><td>3</td><td>2</td><td>4</td><td>–</td><td>–</td></tr>
+<tr><td><b>L4 Lockup</b><br><span class='muted'>Opus→venice</span></td><td><b>56.0</b></td><td class='pass'>ACCEPT</td><td>–</td><td>4</td><td>3</td><td>2</td><td>3</td><td>3</td><td>2</td><td>4</td><td>–</td><td>–</td></tr>
+<tr><td><b>Lane A BEACON</b><br><span class='muted'>Duo→Bonsai</span></td><td><b>52.2</b></td><td class='revise'>REVISE</td><td>–</td><td>3</td><td>3</td><td>2</td><td>3</td><td>3</td><td>2</td><td>4</td><td>–</td><td>–</td></tr>
+</table>
+<p class="muted">Both director paths produced ACCEPT-zone artifacts — the executor asymmetry from the CHHK round-2 benchmark did <b>not</b> repeat with register-correct briefs carrying the brand identity. Not produced: Opus L1 badge + L2 convection (4 attempts, reasoning starvation on the two densest lanes — lane-density-dependent failure). Duo lanes B/C/D queue next per its own execution order.</p>
+<h2>Evidence</h2>
+<div class="render"><h3>Opus L3 — the day plate (72.2, ACCEPT)</h3><img src="/site/smoke/r1-opus-l3.svg" style="max-height:340px"></div>
+<div class="render"><h3>Duo Lane A — ALL WELL badge (71.0, ACCEPT — the default state, smallest mark)</h3><img src="/site/smoke/r1-duo-allwell.svg" style="max-height:300px"></div>
+<div class="render"><h3>Opus L4 — lockup (56.0, ACCEPT)</h3><img src="/site/smoke/r1-opus-l4.svg" style="max-height:280px"></div>
+<div class="render"><h3>Duo Lane A — BEACON badge (52.2, revise-close; the one urgency state, amber on puff 1)</h3><img src="/site/smoke/r1-duo-beacon.svg" style="max-height:280px"></div>
+<div class="render"><h3>Duo Lane A — COME SEE (the sunset token)</h3><img src="/site/smoke/r1-duo-comeseesvg.svg" style="max-height:280px"></div>
+<p class="muted">Full trail: study/S1-S3 digests, PRINCIPLES.md, RUBRIC.md, calib/CALIBRATION.md, review/round1-juror.json in the project repo.</p>
+</body></html>
