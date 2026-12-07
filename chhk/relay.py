@@ -25,6 +25,12 @@ class Relay:
         self.keydir = dict(keydir or {})   # sender_key_id(hex) -> Ed25519PublicKey
         self.dropped_unpinned = 0
         self.sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        # flood robustness (fuzz finding F-H3): the default UDP receive buffer dropped
+        # datagrams during a 1500-packet storm; enlarge it so bursts don't lose mail.
+        try:
+            self.sock.setsockopt(socket.SOL_SOCKET, socket.SO_RCVBUF, 4 * 1024 * 1024)
+        except OSError:
+            pass  # platform refused; proceed with default (loopback dev use)
         self.sock.bind(('127.0.0.1', port))
         threading.Thread(target=self._listen, daemon=True).start()
 
