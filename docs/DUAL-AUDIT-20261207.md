@@ -40,3 +40,11 @@ Two loop runs (chhk10_dual_audit) parked: the no-think executor read all four fi
 never wrote the audit artifacts (monologue-free but writeless). Lesson recorded: audit
 tasks need write-first step scaffolding, or belong at the orchestrator layer. The
 cross-check value was preserved by crossing human-fuzz × Qwen4-reasoning instead.
+
+
+## Duo reviewer residual pass
+
+Duo's orchestrator reviewed the FIXED code for gaps the audit missed. Found 4 residual
+low-severity risks; 3 fixed + live-verified (ttl coercion, check_status guard, chmod
+race), 1 accepted (verify's error conflation — cosmetic, documented). The dual-audit
+loop closed: human fuzz → Qwen4 reasoning audit → fixes → Duo residual review → fixes.
