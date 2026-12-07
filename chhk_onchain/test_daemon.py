@@ -65,7 +65,7 @@ def test_checkpoint_resume(tmp_path):
     assert st["last_block"] == 7 and st["posted"][0]["digest"] == "ab" * 32
     with open(cp, "w") as fh:
         fh.write("{corrupt")
-    assert daemon.load_checkpoint(cp) == {"last_block": 0, "posted": []}
+    assert daemon.load_checkpoint(cp) == {"last_block": 0, "posted": [], "first_seen": {}}
 
 
 def test_replay_not_double_reported(po, acct):
