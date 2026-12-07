@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 1024 1024" shape-rendering="geometricPrecision">
+  <rect x="0" y="0" width="1024" height="1024" fill="#141414" data-role="field"/>
+  <circle cx="384" cy="614.4" r="64" fill="#F0EDE8" data-role="charge" data-cell="1" data-state="aw"/>
+  <circle cx="640" cy="614.4" r="64" fill="#F0EDE8" data-role="charge" data-cell="1" data-state="aw"/>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="160" viewBox="0 0 960 300" role="img" aria-label="CHHK THE DOT PAIR lockup" data-concept="c5" data-seed="1017" data-form="lockup" data-mark-h="160" data-cap="143.4" data-strip-dot="33.7" data-strip-width="559" data-tier="full">
+  <title>CHHK — THE DOT PAIR, lockup</title>
+  <rect width="960" height="300" fill="#FAF8F5"/>
+  <g transform="translate(98.99 70)">
+  <circle cx="58" cy="114.41" r="44.8" fill="#1A1A1A" class="dot"/>
+  <circle cx="115.16" cy="59.21" r="25.87" fill="#1A1A1A" class="dot"/>
+  </g>
+  <text x="298.01" y="221.7" font-family="Helvetica, Arial, sans-serif" font-weight="800" font-size="200" letter-spacing="-0.02em" textLength="559" lengthAdjust="spacingAndGlyphs" fill="#1A1A1A" data-tier="T1-mark" data-wordmark="helvetica-800-proxy">CHHK</text>
+  <rect x="298.01" y="243.7" width="39" height="33.7" fill="#1A1A1A" class="strip-mark"/>
+  <rect x="350.01" y="243.7" width="13" height="33.7" fill="#1A1A1A" class="strip-mark"/>
+  <rect x="376.01" y="243.7" width="39" height="33.7" fill="#1A1A1A" class="strip-mark"/>
+  <rect x="428.01" y="243.7" width="13" height="33.7" fill="#1A1A1A" class="strip-mark"/>
+  <rect x="480.01" y="243.7" width="13" height="33.7" fill="#1A1A1A" class="strip-mark"/>
+  <rect x="506.01" y="243.7" width="13" height="33.7" fill="#1A1A1A" class="strip-mark"/>
+  <rect x="532.01" y="243.7" width="13" height="33.7" fill="#1A1A1A" class="strip-mark"/>
+  <rect x="558.01" y="243.7" width="13" height="33.7" fill="#1A1A1A" class="strip-mark"/>
+  <rect x="610.01" y="243.7" width="13" height="33.7" fill="#1A1A1A" class="strip-mark"/>
+  <rect x="636.01" y="243.7" width="13" height="33.7" fill="#1A1A1A" class="strip-mark"/>
+  <rect x="662.01" y="243.7" width="13" height="33.7" fill="#1A1A1A" class="strip-mark"/>
+  <rect x="688.01" y="243.7" width="13" height="33.7" fill="#1A1A1A" class="strip-mark"/>
+  <rect x="740.01" y="243.7" width="39" height="33.7" fill="#1A1A1A" class="strip-mark"/>
+  <rect x="792.01" y="243.7" width="13" height="33.7" fill="#1A1A1A" class="strip-mark"/>
+  <rect x="818.01" y="243.7" width="39" height="33.7" fill="#1A1A1A" class="strip-mark"/>
+</svg>

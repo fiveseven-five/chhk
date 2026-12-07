@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 100 100" role="img" data-role="mark" data-concept="c5" data-name="THE MORNING PLATE" data-seed="20261207" data-size="16" data-variant="light" data-state="DAY PLATE" data-code-elements="2">
+  <title>Smoke Signal — The Morning Plate (Day Plate)</title>
+  <rect x="0.00" y="0.00" width="100.00" height="100.00" fill="#FAF4EA" data-role="field" />
+  <rect x="0.00" y="0.00" width="20.00" height="100.00" fill="#1A1A1A" data-role="hoist" />
+  <rect x="26.75" y="16.75" width="9.50" height="9.50" rx="4.75" fill="#8A8988" data-role="plate-dot" data-cells="1" data-gap-after="1" />
+  <rect x="45.75" y="16.75" width="9.50" height="9.50" rx="4.75" fill="#8A8988" data-role="plate-dot" data-cells="1" data-gap-after="1" />
+  <rect x="64.75" y="16.75" width="9.50" height="9.50" rx="4.75" fill="#8A8988" data-role="plate-dot" data-cells="1" data-gap-after="1" />
+  <rect x="83.75" y="16.75" width="9.50" height="9.50" rx="4.75" fill="#8A8988" data-role="plate-dot" data-cells="1" />
+  <rect x="26.75" y="35.75" width="9.50" height="9.50" rx="4.75" fill="#8A8988" data-role="plate-dot" data-cells="1" data-gap-after="1" />
+  <rect x="45.75" y="35.75" width="9.50" height="9.50" rx="4.75" fill="#8A8988" data-role="plate-dot" data-cells="1" data-gap-after="1" />
+  <rect x="64.75" y="35.75" width="9.50" height="9.50" rx="4.75" fill="#8A8988" data-role="plate-dot" data-cells="1" data-gap-after="1" />
+  <rect x="83.75" y="35.75" width="9.50" height="9.50" rx="4.75" fill="#8A8988" data-role="plate-dot" data-cells="1" />
+  <rect x="26.75" y="54.75" width="9.50" height="9.50" rx="4.75" fill="#8A8988" data-role="plate-dot" data-cells="1" data-gap-after="1" />
+  <rect x="45.75" y="54.75" width="9.50" height="9.50" rx="4.75" fill="#8A8988" data-role="plate-dot" data-cells="1" data-gap-after="1" />
+  <rect x="64.75" y="54.75" width="9.50" height="9.50" rx="4.75" fill="#8A8988" data-role="plate-dot" data-cells="1" data-gap-after="1" />
+  <rect x="83.75" y="54.75" width="9.50" height="9.50" rx="4.75" fill="#8A8988" data-role="plate-dot" data-cells="1" />
+  <rect x="26.75" y="73.75" width="9.50" height="9.50" rx="4.75" fill="#8A8988" data-role="plate-dot" data-cells="1" data-gap-after="1" />
+  <rect x="45.75" y="73.75" width="9.50" height="9.50" rx="4.75" fill="#1A1A1A" data-role="plate-dot-filled" data-cells="1" data-gap-after="1" />
+  <rect x="64.75" y="73.75" width="9.50" height="9.50" rx="4.75" fill="#1A1A1A" data-role="plate-dot-filled" data-cells="1" data-gap-after="1" />
+  <rect x="83.75" y="73.75" width="9.50" height="9.50" rx="4.75" fill="#8A8988" data-role="plate-dot" data-cells="1" />
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="CHHK — RIM TRANSMITS, 1024px" data-concept="c1" data-seed="1017" data-tier="full" data-units="50" data-unit-px="59.73" data-perimeter="2986.55" data-hw="407.68" data-r="160.12" data-stroke="80.64" data-gap-12h="7" data-ink-units="23" data-size="1024">
+  <title>CHHK — RIM TRANSMITS, 1024px</title>
+  <rect width="1024" height="1024" fill="#FAF8F5"/>
+  <g fill="none" stroke="#1A1A1A" stroke-width="80.64" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="2">
+    <path d="M 721.06 104.32 L 759.56 104.32 A 160.12 160.12 0 0 1 882.84 162.25" class="rim-mark" data-sym="-"/>
+    <path d="M 911.6 214.21 A 160.12 160.12 0 0 1 919.68 264.44 L 919.68 273.08" class="rim-mark" data-sym="."/>
+    <path d="M 919.68 332.81 L 919.68 512" class="rim-mark" data-sym="-"/>
+    <path d="M 919.68 571.73 L 919.68 631.46" class="rim-mark" data-sym="."/>
+    <path d="M 911.6 809.79 A 160.12 160.12 0 0 1 882.84 861.75" class="rim-mark" data-sym="."/>
+    <path d="M 837.12 899.65 A 160.12 160.12 0 0 1 780.73 918.28" class="rim-mark" data-sym="."/>
+    <path d="M 721.06 919.68 L 661.33 919.68" class="rim-mark" data-sym="."/>
+    <path d="M 601.6 919.68 L 541.87 919.68" class="rim-mark" data-sym="."/>
+    <path d="M 362.67 919.68 L 302.94 919.68" class="rim-mark" data-sym="."/>
+    <path d="M 243.27 918.28 A 160.12 160.12 0 0 1 186.88 899.65" class="rim-mark" data-sym="."/>
+    <path d="M 141.16 861.75 A 160.12 160.12 0 0 1 112.4 809.79" class="rim-mark" data-sym="."/>
+    <path d="M 104.32 750.92 L 104.32 691.19" class="rim-mark" data-sym="."/>
+    <path d="M 104.32 512 L 104.32 332.81" class="rim-mark" data-sym="-"/>
+    <path d="M 104.32 273.08 L 104.32 264.44 A 160.12 160.12 0 0 1 112.4 214.21" class="rim-mark" data-sym="."/>
+    <path d="M 141.16 162.25 A 160.12 160.12 0 0 1 264.44 104.32 L 302.94 104.32" class="rim-mark" data-sym="-"/>
+  </g>
+</svg>

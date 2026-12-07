@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 1024 1024" shape-rendering="geometricPrecision">
+  <rect x="0" y="0" width="1024" height="1024" fill="#141414" data-role="field"/>
+  <rect x="256" y="0" width="128" height="1024" fill="#F0EDE8" data-role="hoist" data-cell="3" data-state="gate"/>
+  <rect x="640" y="0" width="128" height="1024" fill="#F0EDE8" data-role="hoist" data-cell="3" data-state="gate"/>
+  <rect x="358.4" y="471.04" width="307.2" height="71.68" fill="#F0EDE8" data-role="gate" data-cell="1" data-state="gate"/>
+</svg>

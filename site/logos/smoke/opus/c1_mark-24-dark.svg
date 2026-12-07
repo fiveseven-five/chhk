@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 120 120" role="img" data-role="mark" data-concept="c1" data-name="THE RISING COLUMN" data-seed="20261207" data-size="24" data-variant="dark" data-state="PASSING" data-code-elements="1">
+  <title>Smoke Signal — The Rising Column (Passing)</title>
+  <path d="M0 0H120V120H0Z" fill="#3A3A3A" data-role="surround"/>
+  <rect x="10.00" y="10.00" width="100.00" height="100.00" fill="#FAF4EA" data-role="field" />
+  <rect x="10.00" y="10.00" width="20.00" height="100.00" fill="#1A1A1A" data-role="hoist" />
+  <rect x="42.00" y="52.00" width="16.00" height="48.00" rx="8.00" fill="#1A1A1A" data-role="column" data-cells="3" />
+</svg>

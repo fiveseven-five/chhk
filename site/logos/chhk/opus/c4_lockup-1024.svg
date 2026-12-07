@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="320" viewBox="0 0 960 300" role="img" aria-label="CHHK THE GATE NOTCH lockup" data-concept="c4" data-seed="1017" data-form="lockup" data-mark-h="176.75" data-cap="143.4" data-strip-dot="33.7" data-strip-width="559" data-tier="full">
+  <title>CHHK — THE GATE NOTCH, lockup</title>
+  <rect width="960" height="300" fill="#FAF8F5"/>
+  <g transform="translate(90.62 61.63)">
+  <path d="M 160.82 111.35 A 76 76 0 1 1 160.82 65.4 L 138.54 65.4 L 138.54 111.35 Z" fill="#1A1A1A" transform="rotate(0 88.37 88.37)" class="gate"/>
+  </g>
+  <text x="298.01" y="221.7" font-family="Helvetica, Arial, sans-serif" font-weight="800" font-size="200" letter-spacing="-0.02em" textLength="559" lengthAdjust="spacingAndGlyphs" fill="#1A1A1A" data-tier="T1-mark" data-wordmark="helvetica-800-proxy">CHHK</text>
+  <rect x="298.01" y="243.7" width="39" height="33.7" fill="#1A1A1A" class="strip-mark"/>
+  <rect x="350.01" y="243.7" width="13" height="33.7" fill="#1A1A1A" class="strip-mark"/>
+  <rect x="376.01" y="243.7" width="39" height="33.7" fill="#1A1A1A" class="strip-mark"/>
+  <rect x="428.01" y="243.7" width="13" height="33.7" fill="#1A1A1A" class="strip-mark"/>
+  <rect x="480.01" y="243.7" width="13" height="33.7" fill="#1A1A1A" class="strip-mark"/>
+  <rect x="506.01" y="243.7" width="13" height="33.7" fill="#1A1A1A" class="strip-mark"/>
+  <rect x="532.01" y="243.7" width="13" height="33.7" fill="#1A1A1A" class="strip-mark"/>
+  <rect x="558.01" y="243.7" width="13" height="33.7" fill="#1A1A1A" class="strip-mark"/>
+  <rect x="610.01" y="243.7" width="13" height="33.7" fill="#1A1A1A" class="strip-mark"/>
+  <rect x="636.01" y="243.7" width="13" height="33.7" fill="#1A1A1A" class="strip-mark"/>
+  <rect x="662.01" y="243.7" width="13" height="33.7" fill="#1A1A1A" class="strip-mark"/>
+  <rect x="688.01" y="243.7" width="13" height="33.7" fill="#1A1A1A" class="strip-mark"/>
+  <rect x="740.01" y="243.7" width="39" height="33.7" fill="#1A1A1A" class="strip-mark"/>
+  <rect x="792.01" y="243.7" width="13" height="33.7" fill="#1A1A1A" class="strip-mark"/>
+  <rect x="818.01" y="243.7" width="39" height="33.7" fill="#1A1A1A" class="strip-mark"/>
+</svg>

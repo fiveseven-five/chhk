@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="248" viewBox="0 0 800 248" role="img" data-role="contact-sheet" data-seed="20261207" data-count="5">
+  <title>Smoke Signal — five marks at 128 px</title>
+  <rect x="0" y="0" width="800" height="248" fill="#FAF8F5" data-role="sheet"/>
+  <text x="32" y="26" font-family="Geist Mono, ui-monospace, monospace" font-size="10" letter-spacing="1.6" fill="#525251" data-role="caption">SMOKE SIGNAL — THE MARK, FIVE CONCEPTS · 128 PX</text>
+  <g transform="translate(32,44) scale(1.28)" data-role="mark" data-concept="c1" data-px="128">
+    <rect x="0.00" y="0.00" width="100.00" height="100.00" fill="#FAF4EA" data-role="field" />
+    <rect x="0.00" y="0.00" width="20.00" height="100.00" fill="#1A1A1A" data-role="hoist" />
+    <rect x="32.00" y="42.00" width="16.00" height="48.00" rx="8.00" fill="#1A1A1A" data-role="column" data-cells="3" />
+  </g>
+  <text x="32" y="196" font-family="Geist Mono, ui-monospace, monospace" font-size="9" letter-spacing="1.2" fill="#1A1A1A" data-role="label">THE RISING COLUMN</text>
+  <text x="32" y="210" font-family="Geist Mono, ui-monospace, monospace" font-size="8" letter-spacing="1.2" fill="#8A8988" data-role="state-label">PASSING</text>
+  <g transform="translate(184,44) scale(1.28)" data-role="mark" data-concept="c2" data-px="128">
+    <rect x="0.00" y="0.00" width="100.00" height="100.00" fill="#FAF4EA" data-role="field" />
+    <rect x="0.00" y="0.00" width="20.00" height="100.00" fill="#1A1A1A" data-role="hoist" />
+    <rect x="36.00" y="66.00" width="16.00" height="16.00" rx="8.00" fill="#1A1A1A" data-role="puff" data-cells="1" data-gap-after="1" />
+    <rect x="68.00" y="66.00" width="16.00" height="16.00" rx="8.00" fill="#1A1A1A" data-role="puff" data-cells="1" />
+  </g>
+  <text x="184" y="196" font-family="Geist Mono, ui-monospace, monospace" font-size="9" letter-spacing="1.2" fill="#1A1A1A" data-role="label">THE ALL WELL PAIR</text>
+  <text x="184" y="210" font-family="Geist Mono, ui-monospace, monospace" font-size="8" letter-spacing="1.2" fill="#8A8988" data-role="state-label">ALL WELL</text>
+  <g transform="translate(336,44) scale(1.28)" data-role="mark" data-concept="c3" data-px="128">
+    <rect x="0.00" y="0.00" width="100.00" height="100.00" fill="#FAF4EA" data-role="field" />
+    <rect x="0.00" y="0.00" width="20.00" height="37.00" fill="#1A1A1A" data-role="hoist-upper" />
+    <rect x="0.00" y="63.00" width="20.00" height="37.00" fill="#1A1A1A" data-role="hoist-lower" />
+    <rect x="20.00" y="63.00" width="26.00" height="12.00" fill="#1A1A1A" data-role="threshold" />
+  </g>
+  <text x="336" y="196" font-family="Geist Mono, ui-monospace, monospace" font-size="9" letter-spacing="1.2" fill="#1A1A1A" data-role="label">THE HOIST GATE</text>
+  <text x="336" y="210" font-family="Geist Mono, ui-monospace, monospace" font-size="8" letter-spacing="1.2" fill="#8A8988" data-role="state-label">GATE (no smoke)</text>
+  <g transform="translate(488,44) scale(1.28)" data-role="mark" data-concept="c4" data-px="128">
+    <rect x="0.00" y="0.00" width="100.00" height="100.00" fill="#FAF4EA" data-role="field" />
+    <rect x="0.00" y="0.00" width="20.00" height="100.00" fill="#1A1A1A" data-role="hoist" />
+    <rect x="34.20" y="64.00" width="14.00" height="14.00" rx="7.00" fill="#1A1A1A" data-role="puff" data-cells="1" data-gap-after="1" />
+    <rect x="48.26" y="36.00" width="14.00" height="14.00" rx="7.00" fill="#1A1A1A" data-role="puff" data-cells="1" data-gap-after="1" />
+    <rect x="62.87" y="8.00" width="14.00" height="14.00" rx="7.00" fill="#1A1A1A" data-role="puff" data-cells="1" />
+  </g>
+  <text x="488" y="196" font-family="Geist Mono, ui-monospace, monospace" font-size="9" letter-spacing="1.2" fill="#1A1A1A" data-role="label">THE PUFF CLUSTER</text>
+  <text x="488" y="210" font-family="Geist Mono, ui-monospace, monospace" font-size="8" letter-spacing="1.2" fill="#8A8988" data-role="state-label">TOGETHER</text>
+  <g transform="translate(640,44) scale(1.28)" data-role="mark" data-concept="c5" data-px="128">
+    <rect x="0.00" y="0.00" width="100.00" height="100.00" fill="#FAF4EA" data-role="field" />
+    <rect x="0.00" y="0.00" width="20.00" height="100.00" fill="#1A1A1A" data-role="hoist" />
+    <rect x="26.75" y="16.75" width="9.50" height="9.50" rx="4.75" fill="#8A8988" data-role="plate-dot" data-cells="1" data-gap-after="1" />
+    <rect x="45.75" y="16.75" width="9.50" height="9.50" rx="4.75" fill="#8A8988" data-role="plate-dot" data-cells="1" data-gap-after="1" />
+    <rect x="64.75" y="16.75" width="9.50" height="9.50" rx="4.75" fill="#8A8988" data-role="plate-dot" data-cells="1" data-gap-after="1" />
+    <rect x="83.75" y="16.75" width="9.50" height="9.50" rx="4.75" fill="#8A8988" data-role="plate-dot" data-cells="1" />
+    <rect x="26.75" y="35.75" width="9.50" height="9.50" rx="4.75" fill="#8A8988" data-role="plate-dot" data-cells="1" data-gap-after="1" />
+    <rect x="45.75" y="35.75" width="9.50" height="9.50" rx="4.75" fill="#8A8988" data-role="plate-dot" data-cells="1" data-gap-after="1" />
+    <rect x="64.75" y="35.75" width="9.50" height="9.50" rx="4.75" fill="#8A8988" data-role="plate-dot" data-cells="1" data-gap-after="1" />
+    <rect x="83.75" y="35.75" width="9.50" height="9.50" rx="4.75" fill="#8A8988" data-role="plate-dot" data-cells="1" />
+    <rect x="26.75" y="54.75" width="9.50" height="9.50" rx="4.75" fill="#8A8988" data-role="plate-dot" data-cells="1" data-gap-after="1" />
+    <rect x="45.75" y="54.75" width="9.50" height="9.50" rx="4.75" fill="#8A8988" data-role="plate-dot" data-cells="1" data-gap-after="1" />
+    <rect x="64.75" y="54.75" width="9.50" height="9.50" rx="4.75" fill="#8A8988" data-role="plate-dot" data-cells="1" data-gap-after="1" />
+    <rect x="83.75" y="54.75" width="9.50" height="9.50" rx="4.75" fill="#8A8988" data-role="plate-dot" data-cells="1" />
+    <rect x="26.75" y="73.75" width="9.50" height="9.50" rx="4.75" fill="#8A8988" data-role="plate-dot" data-cells="1" data-gap-after="1" />
+    <rect x="45.75" y="73.75" width="9.50" height="9.50" rx="4.75" fill="#1A1A1A" data-role="plate-dot-filled" data-cells="1" data-gap-after="1" />
+    <rect x="64.75" y="73.75" width="9.50" height="9.50" rx="4.75" fill="#1A1A1A" data-role="plate-dot-filled" data-cells="1" data-gap-after="1" />
+    <rect x="83.75" y="73.75" width="9.50" height="9.50" rx="4.75" fill="#8A8988" data-role="plate-dot" data-cells="1" />
+  </g>
+  <text x="640" y="196" font-family="Geist Mono, ui-monospace, monospace" font-size="9" letter-spacing="1.2" fill="#1A1A1A" data-role="label">THE MORNING PLATE</text>
+  <text x="640" y="210" font-family="Geist Mono, ui-monospace, monospace" font-size="8" letter-spacing="1.2" fill="#8A8988" data-role="state-label">DAY PLATE</text>
+  <text x="32" y="236" font-family="Geist Mono, ui-monospace, monospace" font-size="8" letter-spacing="1.2" fill="#C2C1BE" data-role="footnote">HOIST 0.20W · ONE RADIUS CLASS PER MARK · AMBER 0 · SEED 20261207</text>
+</svg>

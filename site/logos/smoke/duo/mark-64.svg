@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="t-64 d-64" data-brand="smoke-signal" data-mark="rising-column" data-variant="passing" data-state="passing" data-seed="1017">
+  <title id="t-64">Smoke Signal — PASSING</title>
+  <desc id="d-64">One 3-cell column rising on a 0.20W hoist band with a 0.22W gate; the gate sill is the column top. 64 px square.</desc>
+  <rect id="field" data-role="field" x="0" y="0" width="64" height="64" fill="#FAF4EA"/>
+  <rect id="hoist-top" data-role="hoist" data-segment="top" x="0" y="0" width="12.8" height="25.92" fill="#1A1A1A"/>
+  <rect id="hoist-bottom" data-role="hoist" data-segment="bottom" x="0" y="40" width="12.8" height="24" fill="#1A1A1A"/>
+  <path id="charge" data-role="charge" data-cell="3" data-state="passing" data-gap-before="0" data-order="0" data-box="24 40 8 24" data-r="4" data-foot="flat" d="M24,64L24,44A4,4 0 0 1 32,44L32,64Z" fill="#1A1A1A"/>
+</svg>

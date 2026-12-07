@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" role="img" aria-label="CHHK — THE GATE NOTCH, 16px" data-concept="c4" data-seed="1017" data-tier="full" data-units="13" data-unit-px="0.32" data-slot-px="4.16" data-rot="0" data-size="16">
+  <title>CHHK — THE GATE NOTCH, 16px</title>
+  <rect width="16" height="16" fill="#FAF8F5"/>
+  <path d="M 14.56 10.08 A 6.88 6.88 0 1 1 14.56 5.92 L 12.54 5.92 L 12.54 10.08 Z" fill="#1A1A1A" transform="rotate(0 8 8)" class="gate"/>
+</svg>

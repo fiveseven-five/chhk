@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 120 120" role="img" data-role="mark" data-concept="c4" data-name="THE PUFF CLUSTER" data-seed="20261207" data-size="512" data-variant="dark" data-state="TOGETHER" data-code-elements="3">
+  <title>Smoke Signal — The Puff Cluster (Together)</title>
+  <path d="M0 0H120V120H0Z" fill="#3A3A3A" data-role="surround"/>
+  <rect x="10.00" y="10.00" width="100.00" height="100.00" fill="#FAF4EA" data-role="field" />
+  <rect x="10.00" y="10.00" width="20.00" height="100.00" fill="#1A1A1A" data-role="hoist" />
+  <rect x="44.20" y="74.00" width="14.00" height="14.00" rx="7.00" fill="#1A1A1A" data-role="puff" data-cells="1" data-gap-after="1" />
+  <rect x="58.26" y="46.00" width="14.00" height="14.00" rx="7.00" fill="#1A1A1A" data-role="puff" data-cells="1" data-gap-after="1" />
+  <rect x="72.87" y="18.00" width="14.00" height="14.00" rx="7.00" fill="#1A1A1A" data-role="puff" data-cells="1" />
+</svg>

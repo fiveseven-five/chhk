@@ -1,0 +1,71 @@
+<!doctype html><html><head><meta charset="utf-8"><title>CHHK — Brand Work to Date</title>
+<style>
+ :root { --ink:#1a1a1a; --paper:#faf8f5; --accent:#0a6b5d; --muted:#6b6b6b; --line:#e5e0d8; --amber:#ffb020; }
+ * { margin:0; padding:0; box-sizing:border-box; }
+ body { font:15px/1.6 -apple-system,sans-serif; color:var(--ink); background:var(--paper); max-width:980px; margin:0 auto; padding:48px 28px 64px; }
+ h1 { font-size:40px; letter-spacing:-0.03em; margin:8px 0 4px; }
+ h2 { font-size:20px; margin:36px 0 8px; padding-top:20px; border-top:1px solid var(--line); }
+ .kicker { font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); }
+ .muted { color:var(--muted); }
+ p { margin:8px 0; max-width:66ch; }
+ .strip { height:14px; }
+ .plate { border:1px solid var(--line); border-radius:10px; padding:24px 28px; margin:12px 0; }
+ .swatches { display:flex; gap:12px; margin:10px 0; }
+ .sw { flex:1; } .sw .chip { height:52px; border-radius:8px; border:1px solid rgba(0,0,0,.08); }
+ .sw b { font-size:12.5px; display:block; margin-top:4px; } .sw span { font-size:11.5px; color:var(--muted); }
+ .render { border:1px solid var(--line); border-radius:10px; padding:12px; margin:10px 0; }
+ .render img { max-width:100%; height:auto; display:block; }
+ a { color:var(--accent); }
+</style></head><body>
+<div class="kicker">CHHK brand work · everything to date · 2026-12-07</div>
+<h1>Brand work to date</h1>
+<p class="muted">The system v1.0 (frozen), the one-pager, the device v2, and the OLED rail — all built, all scored, all committed.</p>
+
+<h2>1 · The mark — the Morse transmission of C·H·H·K</h2>
+<div class="plate">
+ <div style="font-weight:800;font-size:72px;letter-spacing:-0.03em;line-height:1">CHHK</div>
+ <svg class="strip" xmlns="http://www.w3.org/2000/svg" width="688" height="28" viewBox="0 0 344 14">
+  <rect x="0" y="0" width="24" height="14" rx="3" fill="#1a1a1a"/><rect x="32" y="0" width="8" height="14" rx="3" fill="#1a1a1a"/><rect x="48" y="0" width="24" height="14" rx="3" fill="#1a1a1a"/><rect x="80" y="0" width="8" height="14" rx="3" fill="#1a1a1a"/>
+  <rect x="104" y="0" width="8" height="14" rx="3" fill="#1a1a1a"/><rect x="120" y="0" width="8" height="14" rx="3" fill="#1a1a1a"/><rect x="136" y="0" width="8" height="14" rx="3" fill="#1a1a1a"/><rect x="152" y="0" width="8" height="14" rx="3" fill="#1a1a1a"/>
+  <rect x="176" y="0" width="8" height="14" rx="3" fill="#1a1a1a"/><rect x="192" y="0" width="8" height="14" rx="3" fill="#1a1a1a"/><rect x="208" y="0" width="8" height="14" rx="3" fill="#1a1a1a"/><rect x="224" y="0" width="8" height="14" rx="3" fill="#1a1a1a"/>
+  <rect x="248" y="0" width="24" height="14" rx="3" fill="#1a1a1a"/><rect x="280" y="0" width="8" height="14" rx="3" fill="#1a1a1a"/><rect x="296" y="0" width="24" height="14" rx="3" fill="#1a1a1a"/>
+ </svg>
+ <p class="muted" style="margin-top:10px">C −·−· · H ···· · H ···· · K −·− — 43 units, geometry not lettering, scales losslessly. Dot diameter = 0.235 × cap height (Switzer's own period glyph). Strip locked to the 2.795em ink width.</p>
+</div>
+
+<h2>2 · Palette</h2>
+<div class="swatches">
+ <div class="sw"><div class="chip" style="background:#faf8f5"></div><b>#FAF8F5 Paper</b><span>default surface</span></div>
+ <div class="sw"><div class="chip" style="background:#1a1a1a"></div><b>#1A1A1A Ink</b><span>text, wordmark</span></div>
+ <div class="sw"><div class="chip" style="background:#0a6b5d"></div><b>#0A6B5D Accent</b><span>links, strips, states</span></div>
+ <div class="sw"><div class="chip" style="background:#ffb020"></div><b>#FFB020 Beacon</b><span>waiting-mail event only</span></div>
+</div>
+
+<h2>3 · The full brand system sheet</h2>
+<div class="render"><img src="/site/brand-full.png" alt="brand system sheet" style="max-height:520px"></div>
+<p><a href="/site/brand.html">Open the live brand system sheet</a> — mark lockups at 3 scales, dark mode, voice rules, applications (phone, app icons, notifier OLED face), the handshake motion demo, do/don't rules.</p>
+
+<h2>4 · The one-pager (site index)</h2>
+<div class="render"><img src="/site/onepager.png" alt="one-pager" style="max-height:420px"></div>
+<p><a href="/site/index.html">Open the one-pager</a> — three tiers, 60-second quick-start, design principles, CTAs. Ready for Cloudflare Pages.</p>
+
+<h2>5 · The device — round-2 screen-led handheld</h2>
+<div class="render"><img src="/site/findings/strand-d-device-v2.svg" alt="device v2" style="max-height:400px"></div>
+<p class="muted">52×88×15mm portrait · 128×64 OLED at 42% of face (the lead) · one 18mm PTT (35%W, MIL gloved minimum) with amber LED in the rim · voice demoted to 3 edge slots + 2 mic holes · battery door with engraved labels · parametric via device_v2.py.</p>
+
+<h2>6 · The OLED rail (on-device morse, 2px units)</h2>
+<div class="render"><img src="/site/findings/strand-d-oled.svg" alt="oled rail" style="max-height:120px"></div>
+
+<h2>Next brand steps</h2>
+<p class="muted">PyPI packaging · Cloudflare Pages deploy (needs your CF go-ahead) · external baseline benchmark for Duo · then the lastbook PRs.</p>
+</body></html>
+
+## OPERATOR NOTE (verbatim, 2026-12-07): these need to be logos
+
+> i need to make the same note as before. these need to be logos. R2 rim transmits
+> could work. Nothing else is a logo and word mark. dispatch these teams as well
+
+Interpretation: round-2's deliverables (keeper hero, day plate, badge systems) are
+compositions, not LOGOS. The rim-transmits mark (Opus R2 3b) is the one direction that
+reads as a logo. Round 3 = the LOGO round: rim-transmits leads, plus distinct variants,
+each delivered as logo + wordmark pair, at thumbnail/app-icon scale.

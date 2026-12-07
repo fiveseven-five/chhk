@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 1024 1024" shape-rendering="geometricPrecision">
+  <rect x="0" y="0" width="1024" height="1024" fill="#141414" data-role="field"/>
+  <rect x="0" y="0" width="204.8" height="450.56" fill="#F0EDE8" data-role="hoist" data-cell="3" data-state="passing"/>
+  <rect x="0" y="675.84" width="204.8" height="348.16" fill="#F0EDE8" data-role="hoist" data-cell="3" data-state="passing"/>
+  <rect x="532.48" y="256" width="128" height="384" rx="64" fill="#F0EDE8" data-role="charge" data-cell="3" data-state="passing"/>
+</svg>

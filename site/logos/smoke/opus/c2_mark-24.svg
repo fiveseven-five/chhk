@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 100 100" role="img" data-role="mark" data-concept="c2" data-name="THE ALL WELL PAIR" data-seed="20261207" data-size="24" data-variant="light" data-state="ALL WELL" data-code-elements="2">
+  <title>Smoke Signal — The All Well Pair (All Well)</title>
+  <rect x="0.00" y="0.00" width="100.00" height="100.00" fill="#FAF4EA" data-role="field" />
+  <rect x="0.00" y="0.00" width="20.00" height="100.00" fill="#1A1A1A" data-role="hoist" />
+  <rect x="36.00" y="66.00" width="16.00" height="16.00" rx="8.00" fill="#1A1A1A" data-role="puff" data-cells="1" data-gap-after="1" />
+  <rect x="68.00" y="66.00" width="16.00" height="16.00" rx="8.00" fill="#1A1A1A" data-role="puff" data-cells="1" />
+</svg>

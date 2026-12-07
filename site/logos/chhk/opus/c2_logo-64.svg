@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="CHHK — THE STRIP MONOGRAM, 64px" data-concept="c2" data-seed="1017" data-tier="full" data-units="43" data-unit-px="1.19" data-cols="43" data-ink-units="23" data-size="64">
+  <title>CHHK — THE STRIP MONOGRAM, 64px</title>
+  <rect width="64" height="64" fill="#FAF8F5"/>
+  <g fill="#1A1A1A">
+    <rect x="6.41" y="12.8" width="3.57" height="38.4" class="strip-mark" data-sym="-"/>
+    <rect x="11.17" y="12.8" width="1.19" height="38.4" class="strip-mark" data-sym="."/>
+    <rect x="13.55" y="12.8" width="3.57" height="38.4" class="strip-mark" data-sym="-"/>
+    <rect x="18.31" y="12.8" width="1.19" height="38.4" class="strip-mark" data-sym="."/>
+    <rect x="23.07" y="12.8" width="1.19" height="38.4" class="strip-mark" data-sym="."/>
+    <rect x="25.45" y="12.8" width="1.19" height="38.4" class="strip-mark" data-sym="."/>
+    <rect x="27.83" y="12.8" width="1.19" height="38.4" class="strip-mark" data-sym="."/>
+    <rect x="30.21" y="12.8" width="1.19" height="38.4" class="strip-mark" data-sym="."/>
+    <rect x="34.98" y="12.8" width="1.19" height="38.4" class="strip-mark" data-sym="."/>
+    <rect x="37.36" y="12.8" width="1.19" height="38.4" class="strip-mark" data-sym="."/>
+    <rect x="39.74" y="12.8" width="1.19" height="38.4" class="strip-mark" data-sym="."/>
+    <rect x="42.12" y="12.8" width="1.19" height="38.4" class="strip-mark" data-sym="."/>
+    <rect x="46.88" y="12.8" width="3.57" height="38.4" class="strip-mark" data-sym="-"/>
+    <rect x="51.64" y="12.8" width="1.19" height="38.4" class="strip-mark" data-sym="."/>
+    <rect x="54.02" y="12.8" width="3.57" height="38.4" class="strip-mark" data-sym="-"/>
+  </g>
+</svg>

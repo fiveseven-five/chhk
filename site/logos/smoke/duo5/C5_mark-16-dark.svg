@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 1024 1024" shape-rendering="geometricPrecision">
+  <rect x="0" y="0" width="1024" height="1024" fill="#141414" data-role="field"/>
+  <circle cx="128" cy="128" r="21.33" fill="#6E6E6E" data-role="log" data-cell="1" data-state="rest"/>
+  <circle cx="512" cy="128" r="21.33" fill="#6E6E6E" data-role="log" data-cell="1" data-state="rest"/>
+  <circle cx="704" cy="128" r="21.33" fill="#6E6E6E" data-role="log" data-cell="1" data-state="rest"/>
+  <circle cx="896" cy="128" r="21.33" fill="#6E6E6E" data-role="log" data-cell="1" data-state="rest"/>
+  <circle cx="128" cy="320" r="21.33" fill="#6E6E6E" data-role="log" data-cell="1" data-state="rest"/>
+  <circle cx="320" cy="320" r="21.33" fill="#6E6E6E" data-role="log" data-cell="1" data-state="rest"/>
+  <circle cx="512" cy="320" r="21.33" fill="#6E6E6E" data-role="log" data-cell="1" data-state="rest"/>
+  <circle cx="704" cy="320" r="21.33" fill="#6E6E6E" data-role="log" data-cell="1" data-state="rest"/>
+  <circle cx="320" cy="512" r="21.33" fill="#6E6E6E" data-role="log" data-cell="1" data-state="rest"/>
+  <circle cx="704" cy="512" r="21.33" fill="#6E6E6E" data-role="log" data-cell="1" data-state="rest"/>
+  <circle cx="896" cy="512" r="21.33" fill="#6E6E6E" data-role="log" data-cell="1" data-state="rest"/>
+  <circle cx="128" cy="704" r="21.33" fill="#6E6E6E" data-role="log" data-cell="1" data-state="rest"/>
+  <circle cx="512" cy="704" r="21.33" fill="#6E6E6E" data-role="log" data-cell="1" data-state="rest"/>
+  <circle cx="704" cy="704" r="21.33" fill="#6E6E6E" data-role="log" data-cell="1" data-state="rest"/>
+  <circle cx="896" cy="704" r="21.33" fill="#6E6E6E" data-role="log" data-cell="1" data-state="rest"/>
+  <circle cx="128" cy="896" r="21.33" fill="#6E6E6E" data-role="log" data-cell="1" data-state="rest"/>
+  <circle cx="320" cy="896" r="21.33" fill="#6E6E6E" data-role="log" data-cell="1" data-state="rest"/>
+  <circle cx="704" cy="896" r="21.33" fill="#6E6E6E" data-role="log" data-cell="1" data-state="rest"/>
+  <circle cx="896" cy="896" r="21.33" fill="#6E6E6E" data-role="log" data-cell="1" data-state="rest"/>
+  <circle cx="512" cy="896" r="64" fill="#F0EDE8" data-role="log" data-cell="1" data-state="notice"/>
+  <circle cx="320" cy="704" r="64" fill="#F0EDE8" data-role="log" data-cell="1" data-state="notice"/>
+  <circle cx="896" cy="320" r="64" fill="#F0EDE8" data-role="log" data-cell="1" data-state="notice"/>
+  <circle cx="128" cy="512" r="64" fill="#F0EDE8" data-role="log" data-cell="1" data-state="notice"/>
+  <circle cx="512" cy="512" r="64" fill="#F0EDE8" data-role="log" data-cell="1" data-state="notice"/>
+  <circle cx="320" cy="128" r="64" fill="#F0EDE8" data-role="log" data-cell="1" data-state="notice"/>
+</svg>

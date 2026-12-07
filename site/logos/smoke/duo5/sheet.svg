@@ -1,0 +1,684 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="3060" viewBox="0 0 2400 3060">
+<rect x="0" y="0" width="2400" height="3060" fill="#FAF8F5"/>
+<text x="60" y="78" font-family="Geist" font-weight="600" font-size="32" fill="#1A1A1A">SMOKE SIGNAL — THE MARK</text>
+<text x="2340" y="78" text-anchor="end" font-family="Geist Mono" font-size="14" fill="#525251">seed 1017 · 5 concepts · rungs at true px · sheet 2400×3060</text>
+<line x1="60" y1="120" x2="2340" y2="120" stroke="#C2C1BE" stroke-width="1"/>
+<g>
+<text x="60" y="564" font-family="Geist Mono" font-size="18" fill="#525251">C1</text>
+<text x="60" y="598" font-family="Geist" font-weight="500" font-size="24" fill="#1A1A1A">RISING COLUMN</text>
+<text x="60" y="634" font-family="Geist Mono" font-size="13" fill="#525251">state</text>
+<text x="122" y="634" font-family="Geist Mono" font-size="13" fill="#1A1A1A">PASSING</text>
+<text x="60" y="655" font-family="Geist Mono" font-size="13" fill="#525251">axis</text>
+<text x="122" y="655" font-family="Geist Mono" font-size="13" fill="#1A1A1A">bottom→top</text>
+<text x="60" y="676" font-family="Geist Mono" font-size="13" fill="#525251">ink %</text>
+<text x="122" y="676" font-family="Geist Mono" font-size="13" fill="#1A1A1A">20.29</text>
+<text x="60" y="697" font-family="Geist Mono" font-size="13" fill="#525251">spec</text>
+<text x="122" y="697" font-family="Geist Mono" font-size="13" fill="#1A1A1A">hoist 20.0 · gate 22.0</text>
+<text x="60" y="718" font-family="Geist Mono" font-size="13" fill="#525251">sha</text>
+<text x="122" y="718" font-family="Geist Mono" font-size="13" fill="#1A1A1A">4c0028017392</text>
+<g transform="translate(380,156) scale(0.500000)">
+<rect x="0" y="0" width="1024" height="1024" fill="#FAF4EA"/>
+<rect x="0" y="0" width="204.8" height="450.56" fill="#1A1A1A"/>
+<rect x="0" y="675.84" width="204.8" height="348.16" fill="#1A1A1A"/>
+<rect x="532.48" y="256" width="128" height="384" rx="64" fill="#1A1A1A"/>
+</g>
+<rect x="380" y="156" width="512" height="512" fill="none" stroke="#DFDDDB" stroke-width="1"/>
+<text x="636" y="688" text-anchor="middle" font-family="Geist Mono" font-size="11" fill="#8A8988">512</text>
+<g transform="translate(916,540) scale(0.125000)">
+<rect x="0" y="0" width="1024" height="1024" fill="#FAF4EA"/>
+<rect x="0" y="0" width="204.8" height="450.56" fill="#1A1A1A"/>
+<rect x="0" y="675.84" width="204.8" height="348.16" fill="#1A1A1A"/>
+<rect x="532.48" y="256" width="128" height="384" rx="64" fill="#1A1A1A"/>
+</g>
+<rect x="916" y="540" width="128" height="128" fill="none" stroke="#DFDDDB" stroke-width="1"/>
+<text x="980" y="688" text-anchor="middle" font-family="Geist Mono" font-size="11" fill="#8A8988">128</text>
+<g transform="translate(1068,540) scale(0.125000)">
+<rect x="0" y="0" width="1024" height="1024" fill="#141414"/>
+<rect x="0" y="0" width="204.8" height="450.56" fill="#F0EDE8"/>
+<rect x="0" y="675.84" width="204.8" height="348.16" fill="#F0EDE8"/>
+<rect x="532.48" y="256" width="128" height="384" rx="64" fill="#F0EDE8"/>
+</g>
+<rect x="1068" y="540" width="128" height="128" fill="none" stroke="#DFDDDB" stroke-width="1"/>
+<text x="1132" y="688" text-anchor="middle" font-family="Geist Mono" font-size="11" fill="#8A8988">dark</text>
+<g transform="translate(1220,604) scale(0.062500)">
+<rect x="0" y="0" width="1024" height="1024" fill="#FAF4EA"/>
+<rect x="0" y="0" width="204.8" height="450.56" fill="#1A1A1A"/>
+<rect x="0" y="675.84" width="204.8" height="348.16" fill="#1A1A1A"/>
+<rect x="532.48" y="256" width="128" height="384" rx="64" fill="#1A1A1A"/>
+</g>
+<rect x="1220" y="604" width="64" height="64" fill="none" stroke="#DFDDDB" stroke-width="1"/>
+<text x="1252" y="688" text-anchor="middle" font-family="Geist Mono" font-size="11" fill="#8A8988">64</text>
+<g transform="translate(1308,636) scale(0.031250)">
+<rect x="0" y="0" width="1024" height="1024" fill="#FAF4EA"/>
+<rect x="0" y="0" width="204.8" height="450.56" fill="#1A1A1A"/>
+<rect x="0" y="675.84" width="204.8" height="348.16" fill="#1A1A1A"/>
+<rect x="532.48" y="256" width="128" height="384" rx="64" fill="#1A1A1A"/>
+</g>
+<rect x="1308" y="636" width="32" height="32" fill="none" stroke="#DFDDDB" stroke-width="1"/>
+<text x="1324" y="688" text-anchor="middle" font-family="Geist Mono" font-size="11" fill="#8A8988">32</text>
+<g transform="translate(1364,644) scale(0.023438)">
+<rect x="0" y="0" width="1024" height="1024" fill="#FAF4EA"/>
+<rect x="0" y="0" width="204.8" height="450.56" fill="#1A1A1A"/>
+<rect x="0" y="675.84" width="204.8" height="348.16" fill="#1A1A1A"/>
+<rect x="532.48" y="256" width="128" height="384" rx="64" fill="#1A1A1A"/>
+</g>
+<rect x="1364" y="644" width="24" height="24" fill="none" stroke="#DFDDDB" stroke-width="1"/>
+<text x="1376" y="688" text-anchor="middle" font-family="Geist Mono" font-size="11" fill="#8A8988">24</text>
+<g transform="translate(1412,652) scale(0.015625)">
+<rect x="0" y="0" width="1024" height="1024" fill="#FAF4EA"/>
+<rect x="0" y="0" width="204.8" height="450.56" fill="#1A1A1A"/>
+<rect x="0" y="675.84" width="204.8" height="348.16" fill="#1A1A1A"/>
+<rect x="532.48" y="256" width="128" height="384" rx="64" fill="#1A1A1A"/>
+</g>
+<rect x="1412" y="652" width="16" height="16" fill="none" stroke="#DFDDDB" stroke-width="1"/>
+<text x="1420" y="688" text-anchor="middle" font-family="Geist Mono" font-size="11" fill="#8A8988">16</text>
+<g transform="translate(1452,540) scale(0.125000)">
+<rect x="0" y="0" width="1024" height="1024" fill="#FAF4EA"/>
+<rect x="0" y="0" width="204.8" height="450.56" fill="#1A1A1A"/>
+<rect x="0" y="675.84" width="204.8" height="348.16" fill="#1A1A1A"/>
+<rect x="532.48" y="256" width="128" height="384" rx="64" fill="#1A1A1A"/>
+<circle cx="596.48" cy="672" r="32" fill="#FFB020"/>
+</g>
+<rect x="1452" y="540" width="128" height="128" fill="none" stroke="#DFDDDB" stroke-width="1"/>
+<text x="1516" y="688" text-anchor="middle" font-family="Geist Mono" font-size="11" fill="#8A8988">waiting</text>
+<line x1="1612" y1="478" x2="1612" y2="694" stroke="#DFDDDB" stroke-width="1"/>
+<text x="1640" y="496" font-family="Geist Mono" font-size="14" fill="#1A1A1A">receipt</text>
+<text x="1640" y="520" font-family="Geist Mono" font-size="13" fill="#525251">seed</text>
+<text x="1744" y="520" font-family="Geist Mono" font-size="13" fill="#1A1A1A">1017</text>
+<text x="1640" y="542" font-family="Geist Mono" font-size="13" fill="#525251">decode</text>
+<text x="1744" y="542" font-family="Geist Mono" font-size="13" fill="#1A1A1A">PASSING</text>
+<text x="1640" y="564" font-family="Geist Mono" font-size="13" fill="#525251">elements</text>
+<text x="1744" y="564" font-family="Geist Mono" font-size="13" fill="#1A1A1A">3</text>
+<text x="1640" y="586" font-family="Geist Mono" font-size="13" fill="#525251">checks</text>
+<text x="1744" y="586" font-family="Geist Mono" font-size="13" fill="#1A1A1A">10/10 pass</text>
+<text x="1640" y="608" font-family="Geist Mono" font-size="13" fill="#525251">violations</text>
+<text x="1744" y="608" font-family="Geist Mono" font-size="13" fill="#1A1A1A">none</text>
+<text x="1640" y="630" font-family="Geist Mono" font-size="13" fill="#525251">sha256</text>
+<text x="1744" y="630" font-family="Geist Mono" font-size="13" fill="#1A1A1A">4c0028017392c2008652ec2011bf210e</text>
+</g>
+<line x1="60" y1="692" x2="2340" y2="692" stroke="#DFDDDB" stroke-width="1"/>
+<g>
+<text x="60" y="1136" font-family="Geist Mono" font-size="18" fill="#525251">C2</text>
+<text x="60" y="1170" font-family="Geist" font-weight="500" font-size="24" fill="#1A1A1A">ALL WELL PAIR</text>
+<text x="60" y="1206" font-family="Geist Mono" font-size="13" fill="#525251">state</text>
+<text x="122" y="1206" font-family="Geist Mono" font-size="13" fill="#1A1A1A">ALL WELL</text>
+<text x="60" y="1227" font-family="Geist Mono" font-size="13" fill="#525251">axis</text>
+<text x="122" y="1227" font-family="Geist Mono" font-size="13" fill="#1A1A1A">left→right</text>
+<text x="60" y="1248" font-family="Geist Mono" font-size="13" fill="#525251">ink %</text>
+<text x="122" y="1248" font-family="Geist Mono" font-size="13" fill="#1A1A1A">2.45</text>
+<text x="60" y="1269" font-family="Geist Mono" font-size="13" fill="#525251">spec</text>
+<text x="122" y="1269" font-family="Geist Mono" font-size="13" fill="#1A1A1A">gap 1u · span 37.5</text>
+<text x="60" y="1290" font-family="Geist Mono" font-size="13" fill="#525251">sha</text>
+<text x="122" y="1290" font-family="Geist Mono" font-size="13" fill="#1A1A1A">1018a1275536</text>
+<g transform="translate(380,728) scale(0.500000)">
+<rect x="0" y="0" width="1024" height="1024" fill="#FAF4EA"/>
+<circle cx="384" cy="614.4" r="64" fill="#1A1A1A"/>
+<circle cx="640" cy="614.4" r="64" fill="#1A1A1A"/>
+</g>
+<rect x="380" y="728" width="512" height="512" fill="none" stroke="#DFDDDB" stroke-width="1"/>
+<text x="636" y="1260" text-anchor="middle" font-family="Geist Mono" font-size="11" fill="#8A8988">512</text>
+<g transform="translate(916,1112) scale(0.125000)">
+<rect x="0" y="0" width="1024" height="1024" fill="#FAF4EA"/>
+<circle cx="384" cy="614.4" r="64" fill="#1A1A1A"/>
+<circle cx="640" cy="614.4" r="64" fill="#1A1A1A"/>
+</g>
+<rect x="916" y="1112" width="128" height="128" fill="none" stroke="#DFDDDB" stroke-width="1"/>
+<text x="980" y="1260" text-anchor="middle" font-family="Geist Mono" font-size="11" fill="#8A8988">128</text>
+<g transform="translate(1068,1112) scale(0.125000)">
+<rect x="0" y="0" width="1024" height="1024" fill="#141414"/>
+<circle cx="384" cy="614.4" r="64" fill="#F0EDE8"/>
+<circle cx="640" cy="614.4" r="64" fill="#F0EDE8"/>
+</g>
+<rect x="1068" y="1112" width="128" height="128" fill="none" stroke="#DFDDDB" stroke-width="1"/>
+<text x="1132" y="1260" text-anchor="middle" font-family="Geist Mono" font-size="11" fill="#8A8988">dark</text>
+<g transform="translate(1220,1176) scale(0.062500)">
+<rect x="0" y="0" width="1024" height="1024" fill="#FAF4EA"/>
+<circle cx="384" cy="614.4" r="64" fill="#1A1A1A"/>
+<circle cx="640" cy="614.4" r="64" fill="#1A1A1A"/>
+</g>
+<rect x="1220" y="1176" width="64" height="64" fill="none" stroke="#DFDDDB" stroke-width="1"/>
+<text x="1252" y="1260" text-anchor="middle" font-family="Geist Mono" font-size="11" fill="#8A8988">64</text>
+<g transform="translate(1308,1208) scale(0.031250)">
+<rect x="0" y="0" width="1024" height="1024" fill="#FAF4EA"/>
+<circle cx="384" cy="614.4" r="64" fill="#1A1A1A"/>
+<circle cx="640" cy="614.4" r="64" fill="#1A1A1A"/>
+</g>
+<rect x="1308" y="1208" width="32" height="32" fill="none" stroke="#DFDDDB" stroke-width="1"/>
+<text x="1324" y="1260" text-anchor="middle" font-family="Geist Mono" font-size="11" fill="#8A8988">32</text>
+<g transform="translate(1364,1216) scale(0.023438)">
+<rect x="0" y="0" width="1024" height="1024" fill="#FAF4EA"/>
+<circle cx="384" cy="614.4" r="64" fill="#1A1A1A"/>
+<circle cx="640" cy="614.4" r="64" fill="#1A1A1A"/>
+</g>
+<rect x="1364" y="1216" width="24" height="24" fill="none" stroke="#DFDDDB" stroke-width="1"/>
+<text x="1376" y="1260" text-anchor="middle" font-family="Geist Mono" font-size="11" fill="#8A8988">24</text>
+<g transform="translate(1412,1224) scale(0.015625)">
+<rect x="0" y="0" width="1024" height="1024" fill="#FAF4EA"/>
+<circle cx="384" cy="614.4" r="64" fill="#1A1A1A"/>
+<circle cx="640" cy="614.4" r="64" fill="#1A1A1A"/>
+</g>
+<rect x="1412" y="1224" width="16" height="16" fill="none" stroke="#DFDDDB" stroke-width="1"/>
+<text x="1420" y="1260" text-anchor="middle" font-family="Geist Mono" font-size="11" fill="#8A8988">16</text>
+<line x1="1612" y1="1050" x2="1612" y2="1266" stroke="#DFDDDB" stroke-width="1"/>
+<text x="1640" y="1068" font-family="Geist Mono" font-size="14" fill="#1A1A1A">receipt</text>
+<text x="1640" y="1092" font-family="Geist Mono" font-size="13" fill="#525251">seed</text>
+<text x="1744" y="1092" font-family="Geist Mono" font-size="13" fill="#1A1A1A">1017</text>
+<text x="1640" y="1114" font-family="Geist Mono" font-size="13" fill="#525251">decode</text>
+<text x="1744" y="1114" font-family="Geist Mono" font-size="13" fill="#1A1A1A">ALL WELL</text>
+<text x="1640" y="1136" font-family="Geist Mono" font-size="13" fill="#525251">elements</text>
+<text x="1744" y="1136" font-family="Geist Mono" font-size="13" fill="#1A1A1A">2</text>
+<text x="1640" y="1158" font-family="Geist Mono" font-size="13" fill="#525251">checks</text>
+<text x="1744" y="1158" font-family="Geist Mono" font-size="13" fill="#1A1A1A">6/6 pass</text>
+<text x="1640" y="1180" font-family="Geist Mono" font-size="13" fill="#525251">violations</text>
+<text x="1744" y="1180" font-family="Geist Mono" font-size="13" fill="#1A1A1A">none</text>
+<text x="1640" y="1202" font-family="Geist Mono" font-size="13" fill="#525251">sha256</text>
+<text x="1744" y="1202" font-family="Geist Mono" font-size="13" fill="#1A1A1A">1018a1275536d3671ba02a490eae8632</text>
+</g>
+<line x1="60" y1="1264" x2="2340" y2="1264" stroke="#DFDDDB" stroke-width="1"/>
+<g>
+<text x="60" y="1708" font-family="Geist Mono" font-size="18" fill="#525251">C3</text>
+<text x="60" y="1742" font-family="Geist" font-weight="500" font-size="24" fill="#1A1A1A">HOIST GATE</text>
+<text x="60" y="1778" font-family="Geist Mono" font-size="13" fill="#525251">state</text>
+<text x="122" y="1778" font-family="Geist Mono" font-size="13" fill="#1A1A1A">GATE</text>
+<text x="60" y="1799" font-family="Geist Mono" font-size="13" fill="#525251">axis</text>
+<text x="122" y="1799" font-family="Geist Mono" font-size="13" fill="#1A1A1A">vertical</text>
+<text x="60" y="1820" font-family="Geist Mono" font-size="13" fill="#525251">ink %</text>
+<text x="122" y="1820" font-family="Geist Mono" font-size="13" fill="#1A1A1A">27.10</text>
+<text x="60" y="1841" font-family="Geist Mono" font-size="13" fill="#525251">spec</text>
+<text x="122" y="1841" font-family="Geist Mono" font-size="13" fill="#1A1A1A">posts 12.5 ×2 · open 25.0</text>
+<text x="60" y="1862" font-family="Geist Mono" font-size="13" fill="#525251">sha</text>
+<text x="122" y="1862" font-family="Geist Mono" font-size="13" fill="#1A1A1A">86d2c5443623</text>
+<g transform="translate(380,1300) scale(0.500000)">
+<rect x="0" y="0" width="1024" height="1024" fill="#FAF4EA"/>
+<rect x="256" y="0" width="128" height="1024" fill="#1A1A1A"/>
+<rect x="640" y="0" width="128" height="1024" fill="#1A1A1A"/>
+<rect x="358.4" y="471.04" width="307.2" height="71.68" fill="#1A1A1A"/>
+</g>
+<rect x="380" y="1300" width="512" height="512" fill="none" stroke="#DFDDDB" stroke-width="1"/>
+<text x="636" y="1832" text-anchor="middle" font-family="Geist Mono" font-size="11" fill="#8A8988">512</text>
+<g transform="translate(916,1684) scale(0.125000)">
+<rect x="0" y="0" width="1024" height="1024" fill="#FAF4EA"/>
+<rect x="256" y="0" width="128" height="1024" fill="#1A1A1A"/>
+<rect x="640" y="0" width="128" height="1024" fill="#1A1A1A"/>
+<rect x="358.4" y="471.04" width="307.2" height="71.68" fill="#1A1A1A"/>
+</g>
+<rect x="916" y="1684" width="128" height="128" fill="none" stroke="#DFDDDB" stroke-width="1"/>
+<text x="980" y="1832" text-anchor="middle" font-family="Geist Mono" font-size="11" fill="#8A8988">128</text>
+<g transform="translate(1068,1684) scale(0.125000)">
+<rect x="0" y="0" width="1024" height="1024" fill="#141414"/>
+<rect x="256" y="0" width="128" height="1024" fill="#F0EDE8"/>
+<rect x="640" y="0" width="128" height="1024" fill="#F0EDE8"/>
+<rect x="358.4" y="471.04" width="307.2" height="71.68" fill="#F0EDE8"/>
+</g>
+<rect x="1068" y="1684" width="128" height="128" fill="none" stroke="#DFDDDB" stroke-width="1"/>
+<text x="1132" y="1832" text-anchor="middle" font-family="Geist Mono" font-size="11" fill="#8A8988">dark</text>
+<g transform="translate(1220,1748) scale(0.062500)">
+<rect x="0" y="0" width="1024" height="1024" fill="#FAF4EA"/>
+<rect x="256" y="0" width="128" height="1024" fill="#1A1A1A"/>
+<rect x="640" y="0" width="128" height="1024" fill="#1A1A1A"/>
+<rect x="358.4" y="471.04" width="307.2" height="71.68" fill="#1A1A1A"/>
+</g>
+<rect x="1220" y="1748" width="64" height="64" fill="none" stroke="#DFDDDB" stroke-width="1"/>
+<text x="1252" y="1832" text-anchor="middle" font-family="Geist Mono" font-size="11" fill="#8A8988">64</text>
+<g transform="translate(1308,1780) scale(0.031250)">
+<rect x="0" y="0" width="1024" height="1024" fill="#FAF4EA"/>
+<rect x="256" y="0" width="128" height="1024" fill="#1A1A1A"/>
+<rect x="640" y="0" width="128" height="1024" fill="#1A1A1A"/>
+<rect x="358.4" y="471.04" width="307.2" height="71.68" fill="#1A1A1A"/>
+</g>
+<rect x="1308" y="1780" width="32" height="32" fill="none" stroke="#DFDDDB" stroke-width="1"/>
+<text x="1324" y="1832" text-anchor="middle" font-family="Geist Mono" font-size="11" fill="#8A8988">32</text>
+<g transform="translate(1364,1788) scale(0.023438)">
+<rect x="0" y="0" width="1024" height="1024" fill="#FAF4EA"/>
+<rect x="256" y="0" width="128" height="1024" fill="#1A1A1A"/>
+<rect x="640" y="0" width="128" height="1024" fill="#1A1A1A"/>
+<rect x="358.4" y="471.04" width="307.2" height="71.68" fill="#1A1A1A"/>
+</g>
+<rect x="1364" y="1788" width="24" height="24" fill="none" stroke="#DFDDDB" stroke-width="1"/>
+<text x="1376" y="1832" text-anchor="middle" font-family="Geist Mono" font-size="11" fill="#8A8988">24</text>
+<g transform="translate(1412,1796) scale(0.015625)">
+<rect x="0" y="0" width="1024" height="1024" fill="#FAF4EA"/>
+<rect x="256" y="0" width="128" height="1024" fill="#1A1A1A"/>
+<rect x="640" y="0" width="128" height="1024" fill="#1A1A1A"/>
+<rect x="358.4" y="471.04" width="307.2" height="71.68" fill="#1A1A1A"/>
+</g>
+<rect x="1412" y="1796" width="16" height="16" fill="none" stroke="#DFDDDB" stroke-width="1"/>
+<text x="1420" y="1832" text-anchor="middle" font-family="Geist Mono" font-size="11" fill="#8A8988">16</text>
+<line x1="1612" y1="1622" x2="1612" y2="1838" stroke="#DFDDDB" stroke-width="1"/>
+<text x="1640" y="1640" font-family="Geist Mono" font-size="14" fill="#1A1A1A">receipt</text>
+<text x="1640" y="1664" font-family="Geist Mono" font-size="13" fill="#525251">seed</text>
+<text x="1744" y="1664" font-family="Geist Mono" font-size="13" fill="#1A1A1A">1017</text>
+<text x="1640" y="1686" font-family="Geist Mono" font-size="13" fill="#525251">decode</text>
+<text x="1744" y="1686" font-family="Geist Mono" font-size="13" fill="#1A1A1A">GATE</text>
+<text x="1640" y="1708" font-family="Geist Mono" font-size="13" fill="#525251">elements</text>
+<text x="1744" y="1708" font-family="Geist Mono" font-size="13" fill="#1A1A1A">3</text>
+<text x="1640" y="1730" font-family="Geist Mono" font-size="13" fill="#525251">checks</text>
+<text x="1744" y="1730" font-family="Geist Mono" font-size="13" fill="#1A1A1A">9/9 pass</text>
+<text x="1640" y="1752" font-family="Geist Mono" font-size="13" fill="#525251">violations</text>
+<text x="1744" y="1752" font-family="Geist Mono" font-size="13" fill="#1A1A1A">none</text>
+<text x="1640" y="1774" font-family="Geist Mono" font-size="13" fill="#525251">sha256</text>
+<text x="1744" y="1774" font-family="Geist Mono" font-size="13" fill="#1A1A1A">86d2c54436232e33703d03217dbf2346</text>
+</g>
+<line x1="60" y1="1836" x2="2340" y2="1836" stroke="#DFDDDB" stroke-width="1"/>
+<g>
+<text x="60" y="2280" font-family="Geist Mono" font-size="18" fill="#525251">C4</text>
+<text x="60" y="2314" font-family="Geist" font-weight="500" font-size="24" fill="#1A1A1A">PUFF CLUSTER</text>
+<text x="60" y="2350" font-family="Geist Mono" font-size="13" fill="#525251">state</text>
+<text x="122" y="2350" font-family="Geist Mono" font-size="13" fill="#1A1A1A">TOGETHER</text>
+<text x="60" y="2371" font-family="Geist Mono" font-size="13" fill="#525251">axis</text>
+<text x="122" y="2371" font-family="Geist Mono" font-size="13" fill="#1A1A1A">diagonal rise</text>
+<text x="60" y="2392" font-family="Geist Mono" font-size="13" fill="#525251">ink %</text>
+<text x="122" y="2392" font-family="Geist Mono" font-size="13" fill="#1A1A1A">3.68</text>
+<text x="60" y="2413" font-family="Geist Mono" font-size="13" fill="#525251">spec</text>
+<text x="122" y="2413" font-family="Geist Mono" font-size="13" fill="#1A1A1A">3 puffs · gap 1u · rise 1.5c</text>
+<text x="60" y="2434" font-family="Geist Mono" font-size="13" fill="#525251">sha</text>
+<text x="122" y="2434" font-family="Geist Mono" font-size="13" fill="#1A1A1A">3355cbe51b33</text>
+<g transform="translate(380,1872) scale(0.500000)">
+<rect x="0" y="0" width="1024" height="1024" fill="#FAF4EA"/>
+<circle cx="320" cy="736" r="64" fill="#1A1A1A"/>
+<circle cx="576" cy="560" r="64" fill="#1A1A1A"/>
+<circle cx="832" cy="384" r="64" fill="#1A1A1A"/>
+</g>
+<rect x="380" y="1872" width="512" height="512" fill="none" stroke="#DFDDDB" stroke-width="1"/>
+<text x="636" y="2404" text-anchor="middle" font-family="Geist Mono" font-size="11" fill="#8A8988">512</text>
+<g transform="translate(916,2256) scale(0.125000)">
+<rect x="0" y="0" width="1024" height="1024" fill="#FAF4EA"/>
+<circle cx="320" cy="736" r="64" fill="#1A1A1A"/>
+<circle cx="576" cy="560" r="64" fill="#1A1A1A"/>
+<circle cx="832" cy="384" r="64" fill="#1A1A1A"/>
+</g>
+<rect x="916" y="2256" width="128" height="128" fill="none" stroke="#DFDDDB" stroke-width="1"/>
+<text x="980" y="2404" text-anchor="middle" font-family="Geist Mono" font-size="11" fill="#8A8988">128</text>
+<g transform="translate(1068,2256) scale(0.125000)">
+<rect x="0" y="0" width="1024" height="1024" fill="#141414"/>
+<circle cx="320" cy="736" r="64" fill="#F0EDE8"/>
+<circle cx="576" cy="560" r="64" fill="#F0EDE8"/>
+<circle cx="832" cy="384" r="64" fill="#F0EDE8"/>
+</g>
+<rect x="1068" y="2256" width="128" height="128" fill="none" stroke="#DFDDDB" stroke-width="1"/>
+<text x="1132" y="2404" text-anchor="middle" font-family="Geist Mono" font-size="11" fill="#8A8988">dark</text>
+<g transform="translate(1220,2320) scale(0.062500)">
+<rect x="0" y="0" width="1024" height="1024" fill="#FAF4EA"/>
+<circle cx="320" cy="736" r="64" fill="#1A1A1A"/>
+<circle cx="576" cy="560" r="64" fill="#1A1A1A"/>
+<circle cx="832" cy="384" r="64" fill="#1A1A1A"/>
+</g>
+<rect x="1220" y="2320" width="64" height="64" fill="none" stroke="#DFDDDB" stroke-width="1"/>
+<text x="1252" y="2404" text-anchor="middle" font-family="Geist Mono" font-size="11" fill="#8A8988">64</text>
+<g transform="translate(1308,2352) scale(0.031250)">
+<rect x="0" y="0" width="1024" height="1024" fill="#FAF4EA"/>
+<circle cx="320" cy="736" r="64" fill="#1A1A1A"/>
+<circle cx="576" cy="560" r="64" fill="#1A1A1A"/>
+<circle cx="832" cy="384" r="64" fill="#1A1A1A"/>
+</g>
+<rect x="1308" y="2352" width="32" height="32" fill="none" stroke="#DFDDDB" stroke-width="1"/>
+<text x="1324" y="2404" text-anchor="middle" font-family="Geist Mono" font-size="11" fill="#8A8988">32</text>
+<g transform="translate(1364,2360) scale(0.023438)">
+<rect x="0" y="0" width="1024" height="1024" fill="#FAF4EA"/>
+<circle cx="320" cy="736" r="64" fill="#1A1A1A"/>
+<circle cx="576" cy="560" r="64" fill="#1A1A1A"/>
+<circle cx="832" cy="384" r="64" fill="#1A1A1A"/>
+</g>
+<rect x="1364" y="2360" width="24" height="24" fill="none" stroke="#DFDDDB" stroke-width="1"/>
+<text x="1376" y="2404" text-anchor="middle" font-family="Geist Mono" font-size="11" fill="#8A8988">24</text>
+<g transform="translate(1412,2368) scale(0.015625)">
+<rect x="0" y="0" width="1024" height="1024" fill="#FAF4EA"/>
+<circle cx="320" cy="736" r="64" fill="#1A1A1A"/>
+<circle cx="576" cy="560" r="64" fill="#1A1A1A"/>
+<circle cx="832" cy="384" r="64" fill="#1A1A1A"/>
+</g>
+<rect x="1412" y="2368" width="16" height="16" fill="none" stroke="#DFDDDB" stroke-width="1"/>
+<text x="1420" y="2404" text-anchor="middle" font-family="Geist Mono" font-size="11" fill="#8A8988">16</text>
+<line x1="1612" y1="2194" x2="1612" y2="2410" stroke="#DFDDDB" stroke-width="1"/>
+<text x="1640" y="2212" font-family="Geist Mono" font-size="14" fill="#1A1A1A">receipt</text>
+<text x="1640" y="2236" font-family="Geist Mono" font-size="13" fill="#525251">seed</text>
+<text x="1744" y="2236" font-family="Geist Mono" font-size="13" fill="#1A1A1A">1017</text>
+<text x="1640" y="2258" font-family="Geist Mono" font-size="13" fill="#525251">decode</text>
+<text x="1744" y="2258" font-family="Geist Mono" font-size="13" fill="#1A1A1A">TOGETHER</text>
+<text x="1640" y="2280" font-family="Geist Mono" font-size="13" fill="#525251">elements</text>
+<text x="1744" y="2280" font-family="Geist Mono" font-size="13" fill="#1A1A1A">3</text>
+<text x="1640" y="2302" font-family="Geist Mono" font-size="13" fill="#525251">checks</text>
+<text x="1744" y="2302" font-family="Geist Mono" font-size="13" fill="#1A1A1A">7/7 pass</text>
+<text x="1640" y="2324" font-family="Geist Mono" font-size="13" fill="#525251">violations</text>
+<text x="1744" y="2324" font-family="Geist Mono" font-size="13" fill="#1A1A1A">none</text>
+<text x="1640" y="2346" font-family="Geist Mono" font-size="13" fill="#525251">sha256</text>
+<text x="1744" y="2346" font-family="Geist Mono" font-size="13" fill="#1A1A1A">3355cbe51b33b5009105474664892155</text>
+</g>
+<line x1="60" y1="2408" x2="2340" y2="2408" stroke="#DFDDDB" stroke-width="1"/>
+<g>
+<text x="60" y="2852" font-family="Geist Mono" font-size="18" fill="#525251">C5</text>
+<text x="60" y="2886" font-family="Geist" font-weight="500" font-size="24" fill="#1A1A1A">MORNING PLATE</text>
+<text x="60" y="2922" font-family="Geist Mono" font-size="13" fill="#525251">state</text>
+<text x="122" y="2922" font-family="Geist Mono" font-size="13" fill="#1A1A1A">NOTICE x8</text>
+<text x="60" y="2943" font-family="Geist Mono" font-size="13" fill="#525251">axis</text>
+<text x="122" y="2943" font-family="Geist Mono" font-size="13" fill="#1A1A1A">lattice</text>
+<text x="60" y="2964" font-family="Geist Mono" font-size="13" fill="#525251">ink %</text>
+<text x="122" y="2964" font-family="Geist Mono" font-size="13" fill="#1A1A1A">6.64</text>
+<text x="60" y="2985" font-family="Geist Mono" font-size="13" fill="#525251">spec</text>
+<text x="122" y="2985" font-family="Geist Mono" font-size="13" fill="#1A1A1A">7×7 · 8 signals · r 3:1</text>
+<text x="60" y="3006" font-family="Geist Mono" font-size="13" fill="#525251">sha</text>
+<text x="122" y="3006" font-family="Geist Mono" font-size="13" fill="#1A1A1A">c78dd002aacf</text>
+<g transform="translate(380,2444) scale(0.500000)">
+<rect x="0" y="0" width="1024" height="1024" fill="#FAF4EA"/>
+<circle cx="256" cy="128" r="14" fill="#8A8988"/>
+<circle cx="384" cy="128" r="14" fill="#8A8988"/>
+<circle cx="512" cy="128" r="14" fill="#8A8988"/>
+<circle cx="640" cy="128" r="14" fill="#8A8988"/>
+<circle cx="896" cy="128" r="14" fill="#8A8988"/>
+<circle cx="128" cy="256" r="14" fill="#8A8988"/>
+<circle cx="256" cy="256" r="14" fill="#8A8988"/>
+<circle cx="384" cy="256" r="14" fill="#8A8988"/>
+<circle cx="512" cy="256" r="14" fill="#8A8988"/>
+<circle cx="768" cy="256" r="14" fill="#8A8988"/>
+<circle cx="896" cy="256" r="14" fill="#8A8988"/>
+<circle cx="128" cy="384" r="14" fill="#8A8988"/>
+<circle cx="256" cy="384" r="14" fill="#8A8988"/>
+<circle cx="384" cy="384" r="14" fill="#8A8988"/>
+<circle cx="512" cy="384" r="14" fill="#8A8988"/>
+<circle cx="640" cy="384" r="14" fill="#8A8988"/>
+<circle cx="768" cy="384" r="14" fill="#8A8988"/>
+<circle cx="128" cy="512" r="14" fill="#8A8988"/>
+<circle cx="384" cy="512" r="14" fill="#8A8988"/>
+<circle cx="640" cy="512" r="14" fill="#8A8988"/>
+<circle cx="768" cy="512" r="14" fill="#8A8988"/>
+<circle cx="896" cy="512" r="14" fill="#8A8988"/>
+<circle cx="128" cy="640" r="14" fill="#8A8988"/>
+<circle cx="256" cy="640" r="14" fill="#8A8988"/>
+<circle cx="512" cy="640" r="14" fill="#8A8988"/>
+<circle cx="640" cy="640" r="14" fill="#8A8988"/>
+<circle cx="768" cy="640" r="14" fill="#8A8988"/>
+<circle cx="896" cy="640" r="14" fill="#8A8988"/>
+<circle cx="128" cy="768" r="14" fill="#8A8988"/>
+<circle cx="256" cy="768" r="14" fill="#8A8988"/>
+<circle cx="384" cy="768" r="14" fill="#8A8988"/>
+<circle cx="512" cy="768" r="14" fill="#8A8988"/>
+<circle cx="640" cy="768" r="14" fill="#8A8988"/>
+<circle cx="768" cy="768" r="14" fill="#8A8988"/>
+<circle cx="896" cy="768" r="14" fill="#8A8988"/>
+<circle cx="128" cy="896" r="14" fill="#8A8988"/>
+<circle cx="256" cy="896" r="14" fill="#8A8988"/>
+<circle cx="512" cy="896" r="14" fill="#8A8988"/>
+<circle cx="640" cy="896" r="14" fill="#8A8988"/>
+<circle cx="768" cy="896" r="14" fill="#8A8988"/>
+<circle cx="896" cy="896" r="14" fill="#8A8988"/>
+<circle cx="256" cy="512" r="42" fill="#1A1A1A"/>
+<circle cx="896" cy="384" r="42" fill="#1A1A1A"/>
+<circle cx="640" cy="256" r="42" fill="#1A1A1A"/>
+<circle cx="384" cy="896" r="42" fill="#1A1A1A"/>
+<circle cx="384" cy="640" r="42" fill="#1A1A1A"/>
+<circle cx="128" cy="128" r="42" fill="#1A1A1A"/>
+<circle cx="768" cy="128" r="42" fill="#1A1A1A"/>
+<circle cx="512" cy="512" r="42" fill="#1A1A1A"/>
+</g>
+<rect x="380" y="2444" width="512" height="512" fill="none" stroke="#DFDDDB" stroke-width="1"/>
+<text x="636" y="2976" text-anchor="middle" font-family="Geist Mono" font-size="11" fill="#8A8988">512</text>
+<g transform="translate(916,2828) scale(0.125000)">
+<rect x="0" y="0" width="1024" height="1024" fill="#FAF4EA"/>
+<circle cx="256" cy="128" r="14" fill="#8A8988"/>
+<circle cx="384" cy="128" r="14" fill="#8A8988"/>
+<circle cx="512" cy="128" r="14" fill="#8A8988"/>
+<circle cx="640" cy="128" r="14" fill="#8A8988"/>
+<circle cx="896" cy="128" r="14" fill="#8A8988"/>
+<circle cx="128" cy="256" r="14" fill="#8A8988"/>
+<circle cx="256" cy="256" r="14" fill="#8A8988"/>
+<circle cx="384" cy="256" r="14" fill="#8A8988"/>
+<circle cx="512" cy="256" r="14" fill="#8A8988"/>
+<circle cx="768" cy="256" r="14" fill="#8A8988"/>
+<circle cx="896" cy="256" r="14" fill="#8A8988"/>
+<circle cx="128" cy="384" r="14" fill="#8A8988"/>
+<circle cx="256" cy="384" r="14" fill="#8A8988"/>
+<circle cx="384" cy="384" r="14" fill="#8A8988"/>
+<circle cx="512" cy="384" r="14" fill="#8A8988"/>
+<circle cx="640" cy="384" r="14" fill="#8A8988"/>
+<circle cx="768" cy="384" r="14" fill="#8A8988"/>
+<circle cx="128" cy="512" r="14" fill="#8A8988"/>
+<circle cx="384" cy="512" r="14" fill="#8A8988"/>
+<circle cx="640" cy="512" r="14" fill="#8A8988"/>
+<circle cx="768" cy="512" r="14" fill="#8A8988"/>
+<circle cx="896" cy="512" r="14" fill="#8A8988"/>
+<circle cx="128" cy="640" r="14" fill="#8A8988"/>
+<circle cx="256" cy="640" r="14" fill="#8A8988"/>
+<circle cx="512" cy="640" r="14" fill="#8A8988"/>
+<circle cx="640" cy="640" r="14" fill="#8A8988"/>
+<circle cx="768" cy="640" r="14" fill="#8A8988"/>
+<circle cx="896" cy="640" r="14" fill="#8A8988"/>
+<circle cx="128" cy="768" r="14" fill="#8A8988"/>
+<circle cx="256" cy="768" r="14" fill="#8A8988"/>
+<circle cx="384" cy="768" r="14" fill="#8A8988"/>
+<circle cx="512" cy="768" r="14" fill="#8A8988"/>
+<circle cx="640" cy="768" r="14" fill="#8A8988"/>
+<circle cx="768" cy="768" r="14" fill="#8A8988"/>
+<circle cx="896" cy="768" r="14" fill="#8A8988"/>
+<circle cx="128" cy="896" r="14" fill="#8A8988"/>
+<circle cx="256" cy="896" r="14" fill="#8A8988"/>
+<circle cx="512" cy="896" r="14" fill="#8A8988"/>
+<circle cx="640" cy="896" r="14" fill="#8A8988"/>
+<circle cx="768" cy="896" r="14" fill="#8A8988"/>
+<circle cx="896" cy="896" r="14" fill="#8A8988"/>
+<circle cx="256" cy="512" r="42" fill="#1A1A1A"/>
+<circle cx="896" cy="384" r="42" fill="#1A1A1A"/>
+<circle cx="640" cy="256" r="42" fill="#1A1A1A"/>
+<circle cx="384" cy="896" r="42" fill="#1A1A1A"/>
+<circle cx="384" cy="640" r="42" fill="#1A1A1A"/>
+<circle cx="128" cy="128" r="42" fill="#1A1A1A"/>
+<circle cx="768" cy="128" r="42" fill="#1A1A1A"/>
+<circle cx="512" cy="512" r="42" fill="#1A1A1A"/>
+</g>
+<rect x="916" y="2828" width="128" height="128" fill="none" stroke="#DFDDDB" stroke-width="1"/>
+<text x="980" y="2976" text-anchor="middle" font-family="Geist Mono" font-size="11" fill="#8A8988">128</text>
+<g transform="translate(1068,2828) scale(0.125000)">
+<rect x="0" y="0" width="1024" height="1024" fill="#141414"/>
+<circle cx="256" cy="128" r="14" fill="#6E6E6E"/>
+<circle cx="384" cy="128" r="14" fill="#6E6E6E"/>
+<circle cx="512" cy="128" r="14" fill="#6E6E6E"/>
+<circle cx="640" cy="128" r="14" fill="#6E6E6E"/>
+<circle cx="896" cy="128" r="14" fill="#6E6E6E"/>
+<circle cx="128" cy="256" r="14" fill="#6E6E6E"/>
+<circle cx="256" cy="256" r="14" fill="#6E6E6E"/>
+<circle cx="384" cy="256" r="14" fill="#6E6E6E"/>
+<circle cx="512" cy="256" r="14" fill="#6E6E6E"/>
+<circle cx="768" cy="256" r="14" fill="#6E6E6E"/>
+<circle cx="896" cy="256" r="14" fill="#6E6E6E"/>
+<circle cx="128" cy="384" r="14" fill="#6E6E6E"/>
+<circle cx="256" cy="384" r="14" fill="#6E6E6E"/>
+<circle cx="384" cy="384" r="14" fill="#6E6E6E"/>
+<circle cx="512" cy="384" r="14" fill="#6E6E6E"/>
+<circle cx="640" cy="384" r="14" fill="#6E6E6E"/>
+<circle cx="768" cy="384" r="14" fill="#6E6E6E"/>
+<circle cx="128" cy="512" r="14" fill="#6E6E6E"/>
+<circle cx="384" cy="512" r="14" fill="#6E6E6E"/>
+<circle cx="640" cy="512" r="14" fill="#6E6E6E"/>
+<circle cx="768" cy="512" r="14" fill="#6E6E6E"/>
+<circle cx="896" cy="512" r="14" fill="#6E6E6E"/>
+<circle cx="128" cy="640" r="14" fill="#6E6E6E"/>
+<circle cx="256" cy="640" r="14" fill="#6E6E6E"/>
+<circle cx="512" cy="640" r="14" fill="#6E6E6E"/>
+<circle cx="640" cy="640" r="14" fill="#6E6E6E"/>
+<circle cx="768" cy="640" r="14" fill="#6E6E6E"/>
+<circle cx="896" cy="640" r="14" fill="#6E6E6E"/>
+<circle cx="128" cy="768" r="14" fill="#6E6E6E"/>
+<circle cx="256" cy="768" r="14" fill="#6E6E6E"/>
+<circle cx="384" cy="768" r="14" fill="#6E6E6E"/>
+<circle cx="512" cy="768" r="14" fill="#6E6E6E"/>
+<circle cx="640" cy="768" r="14" fill="#6E6E6E"/>
+<circle cx="768" cy="768" r="14" fill="#6E6E6E"/>
+<circle cx="896" cy="768" r="14" fill="#6E6E6E"/>
+<circle cx="128" cy="896" r="14" fill="#6E6E6E"/>
+<circle cx="256" cy="896" r="14" fill="#6E6E6E"/>
+<circle cx="512" cy="896" r="14" fill="#6E6E6E"/>
+<circle cx="640" cy="896" r="14" fill="#6E6E6E"/>
+<circle cx="768" cy="896" r="14" fill="#6E6E6E"/>
+<circle cx="896" cy="896" r="14" fill="#6E6E6E"/>
+<circle cx="256" cy="512" r="42" fill="#F0EDE8"/>
+<circle cx="896" cy="384" r="42" fill="#F0EDE8"/>
+<circle cx="640" cy="256" r="42" fill="#F0EDE8"/>
+<circle cx="384" cy="896" r="42" fill="#F0EDE8"/>
+<circle cx="384" cy="640" r="42" fill="#F0EDE8"/>
+<circle cx="128" cy="128" r="42" fill="#F0EDE8"/>
+<circle cx="768" cy="128" r="42" fill="#F0EDE8"/>
+<circle cx="512" cy="512" r="42" fill="#F0EDE8"/>
+</g>
+<rect x="1068" y="2828" width="128" height="128" fill="none" stroke="#DFDDDB" stroke-width="1"/>
+<text x="1132" y="2976" text-anchor="middle" font-family="Geist Mono" font-size="11" fill="#8A8988">dark</text>
+<g transform="translate(1220,2892) scale(0.062500)">
+<rect x="0" y="0" width="1024" height="1024" fill="#FAF4EA"/>
+<circle cx="256" cy="128" r="14" fill="#8A8988"/>
+<circle cx="384" cy="128" r="14" fill="#8A8988"/>
+<circle cx="512" cy="128" r="14" fill="#8A8988"/>
+<circle cx="640" cy="128" r="14" fill="#8A8988"/>
+<circle cx="896" cy="128" r="14" fill="#8A8988"/>
+<circle cx="128" cy="256" r="14" fill="#8A8988"/>
+<circle cx="256" cy="256" r="14" fill="#8A8988"/>
+<circle cx="384" cy="256" r="14" fill="#8A8988"/>
+<circle cx="512" cy="256" r="14" fill="#8A8988"/>
+<circle cx="768" cy="256" r="14" fill="#8A8988"/>
+<circle cx="896" cy="256" r="14" fill="#8A8988"/>
+<circle cx="128" cy="384" r="14" fill="#8A8988"/>
+<circle cx="256" cy="384" r="14" fill="#8A8988"/>
+<circle cx="384" cy="384" r="14" fill="#8A8988"/>
+<circle cx="512" cy="384" r="14" fill="#8A8988"/>
+<circle cx="640" cy="384" r="14" fill="#8A8988"/>
+<circle cx="768" cy="384" r="14" fill="#8A8988"/>
+<circle cx="128" cy="512" r="14" fill="#8A8988"/>
+<circle cx="384" cy="512" r="14" fill="#8A8988"/>
+<circle cx="640" cy="512" r="14" fill="#8A8988"/>
+<circle cx="768" cy="512" r="14" fill="#8A8988"/>
+<circle cx="896" cy="512" r="14" fill="#8A8988"/>
+<circle cx="128" cy="640" r="14" fill="#8A8988"/>
+<circle cx="256" cy="640" r="14" fill="#8A8988"/>
+<circle cx="512" cy="640" r="14" fill="#8A8988"/>
+<circle cx="640" cy="640" r="14" fill="#8A8988"/>
+<circle cx="768" cy="640" r="14" fill="#8A8988"/>
+<circle cx="896" cy="640" r="14" fill="#8A8988"/>
+<circle cx="128" cy="768" r="14" fill="#8A8988"/>
+<circle cx="256" cy="768" r="14" fill="#8A8988"/>
+<circle cx="384" cy="768" r="14" fill="#8A8988"/>
+<circle cx="512" cy="768" r="14" fill="#8A8988"/>
+<circle cx="640" cy="768" r="14" fill="#8A8988"/>
+<circle cx="768" cy="768" r="14" fill="#8A8988"/>
+<circle cx="896" cy="768" r="14" fill="#8A8988"/>
+<circle cx="128" cy="896" r="14" fill="#8A8988"/>
+<circle cx="256" cy="896" r="14" fill="#8A8988"/>
+<circle cx="512" cy="896" r="14" fill="#8A8988"/>
+<circle cx="640" cy="896" r="14" fill="#8A8988"/>
+<circle cx="768" cy="896" r="14" fill="#8A8988"/>
+<circle cx="896" cy="896" r="14" fill="#8A8988"/>
+<circle cx="256" cy="512" r="42" fill="#1A1A1A"/>
+<circle cx="896" cy="384" r="42" fill="#1A1A1A"/>
+<circle cx="640" cy="256" r="42" fill="#1A1A1A"/>
+<circle cx="384" cy="896" r="42" fill="#1A1A1A"/>
+<circle cx="384" cy="640" r="42" fill="#1A1A1A"/>
+<circle cx="128" cy="128" r="42" fill="#1A1A1A"/>
+<circle cx="768" cy="128" r="42" fill="#1A1A1A"/>
+<circle cx="512" cy="512" r="42" fill="#1A1A1A"/>
+</g>
+<rect x="1220" y="2892" width="64" height="64" fill="none" stroke="#DFDDDB" stroke-width="1"/>
+<text x="1252" y="2976" text-anchor="middle" font-family="Geist Mono" font-size="11" fill="#8A8988">64</text>
+<g transform="translate(1308,2924) scale(0.031250)">
+<rect x="0" y="0" width="1024" height="1024" fill="#FAF4EA"/>
+<circle cx="128" cy="128" r="21.33" fill="#8A8988"/>
+<circle cx="512" cy="128" r="21.33" fill="#8A8988"/>
+<circle cx="704" cy="128" r="21.33" fill="#8A8988"/>
+<circle cx="896" cy="128" r="21.33" fill="#8A8988"/>
+<circle cx="128" cy="320" r="21.33" fill="#8A8988"/>
+<circle cx="320" cy="320" r="21.33" fill="#8A8988"/>
+<circle cx="512" cy="320" r="21.33" fill="#8A8988"/>
+<circle cx="704" cy="320" r="21.33" fill="#8A8988"/>
+<circle cx="320" cy="512" r="21.33" fill="#8A8988"/>
+<circle cx="704" cy="512" r="21.33" fill="#8A8988"/>
+<circle cx="896" cy="512" r="21.33" fill="#8A8988"/>
+<circle cx="128" cy="704" r="21.33" fill="#8A8988"/>
+<circle cx="512" cy="704" r="21.33" fill="#8A8988"/>
+<circle cx="704" cy="704" r="21.33" fill="#8A8988"/>
+<circle cx="896" cy="704" r="21.33" fill="#8A8988"/>
+<circle cx="128" cy="896" r="21.33" fill="#8A8988"/>
+<circle cx="320" cy="896" r="21.33" fill="#8A8988"/>
+<circle cx="704" cy="896" r="21.33" fill="#8A8988"/>
+<circle cx="896" cy="896" r="21.33" fill="#8A8988"/>
+<circle cx="512" cy="896" r="64" fill="#1A1A1A"/>
+<circle cx="320" cy="704" r="64" fill="#1A1A1A"/>
+<circle cx="896" cy="320" r="64" fill="#1A1A1A"/>
+<circle cx="128" cy="512" r="64" fill="#1A1A1A"/>
+<circle cx="512" cy="512" r="64" fill="#1A1A1A"/>
+<circle cx="320" cy="128" r="64" fill="#1A1A1A"/>
+</g>
+<rect x="1308" y="2924" width="32" height="32" fill="none" stroke="#DFDDDB" stroke-width="1"/>
+<text x="1324" y="2976" text-anchor="middle" font-family="Geist Mono" font-size="11" fill="#8A8988">32</text>
+<g transform="translate(1364,2932) scale(0.023438)">
+<rect x="0" y="0" width="1024" height="1024" fill="#FAF4EA"/>
+<circle cx="128" cy="128" r="21.33" fill="#8A8988"/>
+<circle cx="512" cy="128" r="21.33" fill="#8A8988"/>
+<circle cx="704" cy="128" r="21.33" fill="#8A8988"/>
+<circle cx="896" cy="128" r="21.33" fill="#8A8988"/>
+<circle cx="128" cy="320" r="21.33" fill="#8A8988"/>
+<circle cx="320" cy="320" r="21.33" fill="#8A8988"/>
+<circle cx="512" cy="320" r="21.33" fill="#8A8988"/>
+<circle cx="704" cy="320" r="21.33" fill="#8A8988"/>
+<circle cx="320" cy="512" r="21.33" fill="#8A8988"/>
+<circle cx="704" cy="512" r="21.33" fill="#8A8988"/>
+<circle cx="896" cy="512" r="21.33" fill="#8A8988"/>
+<circle cx="128" cy="704" r="21.33" fill="#8A8988"/>
+<circle cx="512" cy="704" r="21.33" fill="#8A8988"/>
+<circle cx="704" cy="704" r="21.33" fill="#8A8988"/>
+<circle cx="896" cy="704" r="21.33" fill="#8A8988"/>
+<circle cx="128" cy="896" r="21.33" fill="#8A8988"/>
+<circle cx="320" cy="896" r="21.33" fill="#8A8988"/>
+<circle cx="704" cy="896" r="21.33" fill="#8A8988"/>
+<circle cx="896" cy="896" r="21.33" fill="#8A8988"/>
+<circle cx="512" cy="896" r="64" fill="#1A1A1A"/>
+<circle cx="320" cy="704" r="64" fill="#1A1A1A"/>
+<circle cx="896" cy="320" r="64" fill="#1A1A1A"/>
+<circle cx="128" cy="512" r="64" fill="#1A1A1A"/>
+<circle cx="512" cy="512" r="64" fill="#1A1A1A"/>
+<circle cx="320" cy="128" r="64" fill="#1A1A1A"/>
+</g>
+<rect x="1364" y="2932" width="24" height="24" fill="none" stroke="#DFDDDB" stroke-width="1"/>
+<text x="1376" y="2976" text-anchor="middle" font-family="Geist Mono" font-size="11" fill="#8A8988">24</text>
+<g transform="translate(1412,2940) scale(0.015625)">
+<rect x="0" y="0" width="1024" height="1024" fill="#FAF4EA"/>
+<circle cx="128" cy="128" r="21.33" fill="#8A8988"/>
+<circle cx="512" cy="128" r="21.33" fill="#8A8988"/>
+<circle cx="704" cy="128" r="21.33" fill="#8A8988"/>
+<circle cx="896" cy="128" r="21.33" fill="#8A8988"/>
+<circle cx="128" cy="320" r="21.33" fill="#8A8988"/>
+<circle cx="320" cy="320" r="21.33" fill="#8A8988"/>
+<circle cx="512" cy="320" r="21.33" fill="#8A8988"/>
+<circle cx="704" cy="320" r="21.33" fill="#8A8988"/>
+<circle cx="320" cy="512" r="21.33" fill="#8A8988"/>
+<circle cx="704" cy="512" r="21.33" fill="#8A8988"/>
+<circle cx="896" cy="512" r="21.33" fill="#8A8988"/>
+<circle cx="128" cy="704" r="21.33" fill="#8A8988"/>
+<circle cx="512" cy="704" r="21.33" fill="#8A8988"/>
+<circle cx="704" cy="704" r="21.33" fill="#8A8988"/>
+<circle cx="896" cy="704" r="21.33" fill="#8A8988"/>
+<circle cx="128" cy="896" r="21.33" fill="#8A8988"/>
+<circle cx="320" cy="896" r="21.33" fill="#8A8988"/>
+<circle cx="704" cy="896" r="21.33" fill="#8A8988"/>
+<circle cx="896" cy="896" r="21.33" fill="#8A8988"/>
+<circle cx="512" cy="896" r="64" fill="#1A1A1A"/>
+<circle cx="320" cy="704" r="64" fill="#1A1A1A"/>
+<circle cx="896" cy="320" r="64" fill="#1A1A1A"/>
+<circle cx="128" cy="512" r="64" fill="#1A1A1A"/>
+<circle cx="512" cy="512" r="64" fill="#1A1A1A"/>
+<circle cx="320" cy="128" r="64" fill="#1A1A1A"/>
+</g>
+<rect x="1412" y="2940" width="16" height="16" fill="none" stroke="#DFDDDB" stroke-width="1"/>
+<text x="1420" y="2976" text-anchor="middle" font-family="Geist Mono" font-size="11" fill="#8A8988">16</text>
+<line x1="1612" y1="2766" x2="1612" y2="2982" stroke="#DFDDDB" stroke-width="1"/>
+<text x="1640" y="2784" font-family="Geist Mono" font-size="14" fill="#1A1A1A">receipt</text>
+<text x="1640" y="2808" font-family="Geist Mono" font-size="13" fill="#525251">seed</text>
+<text x="1744" y="2808" font-family="Geist Mono" font-size="13" fill="#1A1A1A">1017</text>
+<text x="1640" y="2830" font-family="Geist Mono" font-size="13" fill="#525251">decode</text>
+<text x="1744" y="2830" font-family="Geist Mono" font-size="13" fill="#1A1A1A">NOTICE x8</text>
+<text x="1640" y="2852" font-family="Geist Mono" font-size="13" fill="#525251">elements</text>
+<text x="1744" y="2852" font-family="Geist Mono" font-size="13" fill="#1A1A1A">25</text>
+<text x="1640" y="2874" font-family="Geist Mono" font-size="13" fill="#525251">checks</text>
+<text x="1744" y="2874" font-family="Geist Mono" font-size="13" fill="#1A1A1A">8/8 pass</text>
+<text x="1640" y="2896" font-family="Geist Mono" font-size="13" fill="#525251">violations</text>
+<text x="1744" y="2896" font-family="Geist Mono" font-size="13" fill="#1A1A1A">none</text>
+<text x="1640" y="2918" font-family="Geist Mono" font-size="13" fill="#525251">sha256</text>
+<text x="1744" y="2918" font-family="Geist Mono" font-size="13" fill="#1A1A1A">c78dd002aacf63d3b418285202c001b1</text>
+</g>
+<line x1="60" y1="2980" x2="2340" y2="2980" stroke="#DFDDDB" stroke-width="1"/>
+<text x="60" y="3022" font-family="Geist Mono" font-size="13" fill="#525251">every rung drawn at its true pixel size, no optical rounding on the sheet · ground rest #FAF4EA · each tile keylined 1 px #DFDDDB · dark = screen #141414</text>
+</svg>

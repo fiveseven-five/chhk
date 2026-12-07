@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" role="img" aria-label="CHHK — RIM TRANSMITS, 16px" data-concept="c1" data-seed="1017" data-tier="optic" data-units="50" data-unit-px="0.93" data-perimeter="46.66" data-hw="6.37" data-r="2.5" data-stroke="1.26" data-gap-12h="7" data-ink-units="43" data-size="16">
+  <title>CHHK — RIM TRANSMITS, 16px</title>
+  <rect width="16" height="16" fill="#FAF8F5"/>
+  <g fill="none" stroke="#1A1A1A" stroke-width="1.26" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="2">
+    <path d="M 11.27 1.63 L 11.87 1.63 A 2.5 2.5 0 0 1 14.37 4.13 L 14.37 11.87 A 2.5 2.5 0 0 1 11.87 14.37 L 4.13 14.37 A 2.5 2.5 0 0 1 1.63 11.87 L 1.63 4.13 A 2.5 2.5 0 0 1 4.13 1.63 L 4.73 1.63" class="rim-band"/>
+  </g>
+</svg>

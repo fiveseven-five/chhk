@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="CHHK — THE WALKIE SEAL, 512px dark" data-concept="c3" data-seed="1017" data-tier="full" data-units="4" data-unit-px="16.86" data-ink-units="8" data-rake="5" data-notch="0.28" data-body-w="0.43" data-size="512" data-scheme="dark">
+  <title>CHHK — THE WALKIE SEAL, 512px dark</title>
+  <rect width="512" height="512" fill="#1A1A1A"/>
+  <rect x="10.24" y="10.24" width="491.52" height="491.52" rx="109.95" fill="#FAF8F5"/>
+  <path d="M 145.61 471.04 L 145.61 184.32 L 295.74 184.32 L 295.74 40.96 L 304.66 -61.05 L 301.09 -2.47 L 295.74 107.52 L 295.74 184.32 L 366.39 184.32 L 366.39 471.04 L 145.61 471.04" fill="none" stroke="#1A1A1A" stroke-width="61.44" stroke-linecap="butt" stroke-linejoin="miter" class="walkie"/>
+  <rect x="172.11" y="350.72" width="50.58" height="31.74" fill="#1A1A1A" class="strip-mark"/>
+  <rect x="239.54" y="350.72" width="16.86" height="31.74" fill="#1A1A1A" class="strip-mark"/>
+  <rect x="273.26" y="350.72" width="50.58" height="31.74" fill="#1A1A1A" class="strip-mark"/>
+  <rect x="340.7" y="350.72" width="16.86" height="31.74" fill="#1A1A1A" class="strip-mark"/>
+</svg>

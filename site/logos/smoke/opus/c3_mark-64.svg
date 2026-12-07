@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 100 100" role="img" data-role="mark" data-concept="c3" data-name="THE HOIST GATE" data-seed="20261207" data-size="64" data-variant="light" data-state="GATE (no smoke)" data-code-elements="0">
+  <title>Smoke Signal — The Hoist Gate (Gate (No Smoke))</title>
+  <rect x="0.00" y="0.00" width="100.00" height="100.00" fill="#FAF4EA" data-role="field" />
+  <rect x="0.00" y="0.00" width="20.00" height="37.00" fill="#1A1A1A" data-role="hoist-upper" />
+  <rect x="0.00" y="63.00" width="20.00" height="37.00" fill="#1A1A1A" data-role="hoist-lower" />
+  <rect x="20.00" y="63.00" width="26.00" height="12.00" fill="#1A1A1A" data-role="threshold" />
+</svg>
