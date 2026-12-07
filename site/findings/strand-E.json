@@ -1,0 +1,246 @@
+{
+ "exemplars": [
+  {
+   "work": "Teenage Engineering OP-1 (2011)",
+   "rule_with_number": "One 282 × 102 × 13.5 mm aluminium slab (2.76:1, 576 g) where every control sits on a single plane: the icon is a *slab with a grid*, and 13.5 mm thinness is the statement — thinner than the DIN hand it imitates.",
+   "source": "https://teenage.engineering/products/op-1/original/modules"
+  },
+  {
+   "work": "Teenage Engineering OP-Z (2018)",
+   "rule_with_number": "212.5 × 57.5 × 10 mm (3.7:1): the sequel got longer and thinner and gave the *entire* top face to buttons — zero bezel. When every mm² of face is a key, the object reads as an instrument across a room.",
+   "source": "https://www.soundtech.co.uk/music-retail/teenageengineering/news/teenage-engineering-launches-the-op-z-multimedia-synthesiser-and-sequencer"
+  },
+  {
+   "work": "Playdate (Panic × Teenage Engineering, 2022)",
+   "rule_with_number": "76 × 74 × 9 mm, 86 g, 1.03:1 square: exactly one asymmetric element — a crank that stows flush in a 9 mm side slot. One mechanism breaks the symmetry and that is the whole identity; nobody remembers the D-pad.",
+   "source": "https://en.wikipedia.org/wiki/Playdate_(console)"
+  },
+  {
+   "work": "Flipper Zero (2020)",
+   "rule_with_number": "100.3 × 40.1 × 25.6 mm (2.50:1), 102 g, PC/ABS + translucent PMMA, ships with a sticker in the box: the shell is clear so the *internals are the graphic*, and the surface invites defacement. Icon status came from showable guts plus a displayable face.",
+   "source": "https://docs.flipper.net/zero/development/hardware/tech-specs"
+  },
+  {
+   "work": "Nothing Ear (1) (2021)",
+   "rule_with_number": "A 100% transparent veneer over black internals plus exactly one ~3 mm red dot marking the right bud: on a clear body a 3 mm dot is the strongest mark on the product, and the logo can be a dot because the transparency is doing the branding.",
+   "source": "https://www.engadget.com/nothing-ear-1-impressions-release-date-price-130026767.html"
+  },
+  {
+   "work": "Braun T3 pocket radio — Dieter Rams, 1958",
+   "rule_with_number": "83 × 152 × 41 mm (1.83:1), two occupants on the front: a grid of round holes in the top 40%, one broad round tuning dial in the bottom 45%, nothing else. 'Grille over dial' is the composition, and it is still the template for the iPod 43 years later.",
+   "source": "https://www.moma.org/collection/works/4134"
+  },
+  {
+   "work": "Apple iPod click wheel (2001–2012)",
+   "rule_with_number": "38.2 mm wheel on a 61.5 mm-wide body = 0.62 of the width, 13.5 mm centre button: one circle at 0.62W is the entire interface *and* the entire brand mark. No other product in the category has a single element at that fraction of its face.",
+   "source": "https://handmadelytics.com/knitting/ipod-cozy"
+  },
+  {
+   "work": "SCR-536 Handie-Talkie / BC-611 (Motorola, 1940)",
+   "rule_with_number": "320 × 90 × 80 mm, 2.3 kg, 130,000 units: large PTT bar on the LEFT side, and no power switch at all — pulling the antenna is the on switch. One gesture does power, and the gesture is the UI.",
+   "source": "https://www.cryptomuseum.com/radio/bc611/"
+  },
+  {
+   "work": "Motorola HT1000 (1990s)",
+   "rule_with_number": "160 × 59 × 38 mm (2.69:1), 289 g (10.2 oz): the brick proportion — knob top-left, PTT bar on the left edge at thumb height, grille right. Three zones on one face that read at 20 m, and the ratio that every handheld radio since has quoted.",
+   "source": "https://www.repeater-builder.com/motorola/jedi/pdfs/ht1000-specs.pdf"
+  },
+  {
+   "work": "Pinecil V2 (PINE64, open hardware)",
+   "rule_with_number": "155 mm × 12.8 × 16.2 mm, 28 g, 0.69in 96×16 OLED: iconic by being the *smallest possible cylinder that still has a screen*; the brass hex nut and the tip are the only ornament, and the open-hardware blue is the only colour.",
+   "source": "https://pine64.org/documentation/Pinecil/Further_information/Specifications/"
+  },
+  {
+   "work": "M5Stack Basic / Core",
+   "rule_with_number": "54 mm square, 2in screen, exactly three buttons on the bottom edge: the square-module archetype — equal width and height kills the 'gadget' read and makes it a *block* you can stack. Squareness is the affordance (M-Bus stacking).",
+   "source": "https://docs.m5stack.com/en/core/Basic"
+  },
+  {
+   "work": "Adafruit MacroPad RP2040",
+   "rule_with_number": "3 × 4 keys plus one rotary encoder and a 96×64 OLED on a single plate: the encoder is the only analog element on a digital grid, and that one contrast — knurled metal among flats — is what makes a dev board look designed.",
+   "source": "https://www.adafruit.com/product/5100"
+  },
+  {
+   "work": "ANSI/ISEA 107-2020, Class 2 hi-vis",
+   "rule_with_number": "775 in² of fluorescent background + 201 in² of retroreflective material, with ≥40% of the required material on the front and ≥40% on the back: hi-vis is a *coverage ratio law*, not a colour preference — the standard legislates area, not hue.",
+   "source": "https://multimedia.3m.com/mws/media/531398O/what-is-the-new-ansi-207-standard.pdf"
+  },
+  {
+   "work": "Blaze-orange hunting law (US states)",
+   "rule_with_number": "400 in² of daylight fluorescent orange above the waist, with at least 144 in² visible on the chest and 144 in² on the back: the state legislates the minimum *area* of orange that makes a human findable in a low-contrast field. That is a findability budget you can copy.",
+   "source": "https://lavonlakehunting.tamu.edu/policy"
+  },
+  {
+   "work": "Avalanche transceiver — Pieps / ORTOVOX / Mammut",
+   "rule_with_number": "457 kHz single international frequency, 3 antennas, ~50 m search range, 70 m max search strip: the housing is bright because the device's job is to be *found*, including while buried — the colour is a retrieval system, not a style.",
+   "source": "https://www.nivia.de/en/produkt/"
+  },
+  {
+   "work": "ACR ResQLink 400 PLB",
+   "rule_with_number": "114.8 × 51.6 × 37.9 mm (2.22:1), 148 g, safety-orange polycarbonate blend, 406 MHz / 5 W: exactly three features — one antenna stub, one recessed button under a flap, one lanyard loop. Every visible element is survival-critical or absent.",
+   "source": "https://www.theoutdoorwarehouse.com/products/acr-resqlink-400-2921.html"
+  },
+  {
+   "work": "Garmin inReach Mini 2",
+   "rule_with_number": "52 × 99 × 26 mm, 100 g, IPX7, and black-on-black with a 0.9in monochrome screen: proof the rugged market also buys stealth — the only rugged cues are the antenna stub, the carabiner and the screw bosses. Ruggedness reads through *geometry*, not colour alone.",
+   "source": "https://www.garmin.com/en-US/p/765374/"
+  }
+ ],
+ "rules_3d_printable": [
+  "Six parameters and nothing else: W, H, D (body), b (button dia), g (grille pitch), k (colour-band height). Every other dimension is a formula of these plus the constant set (wall 1.6, clearance 0.3, fillet 1.2, lip 0.6). Any number typed twice is a bug.",
+  "Build box 64 × 112 × 22 mm (1.75:1). The model must refuse to generate outside W 58–72, H 96–132, D 18–25 — outside that box the object stops reading as a handheld and starts reading as a box.",
+  "Cavity = component envelope + 0.6 mm per side: OLED pocket 39.0 × 13.0 × 5.0 mm, MCU pocket 23.5 × 19.0 × 4.5 mm, 4 mm wire channel behind the screen. Component envelopes are 22.5 × 18.0 × 3.5 (ESP32-C3) and 38 × 12 (SSD1306 PCB).",
+  "Walls exactly 1.6 mm (4 perimeters at 0.4 nozzle); cosmetic faceplate 1.2 mm. Never 1.0 or 1.4 — non-multiples of the 0.4 line width leave voids and read as cheap in the hand.",
+  "Screen aperture = glass + 0.4 total (26.4 × 9.9 mm) with a 0.6 mm bezel lip overlapping the glass on all four sides. No aperture may expose the module's blue PCB — the lip is what separates 'product' from 'dev board'.",
+  "Button bore = stem + 0.3 mm (0.15/side sliding fit), depth ≥ stem + 0.4 mm so the cap never bottoms before the switch clicks. Printed holes come out 0.1–0.3 mm small, so the bore is modelled at 0.2 mm over nominal and checked against a printed test coupon.",
+  "The button cap is a separate printed part, never print-in-place: it is the colour-change part, the service part and the logo.",
+  "Snap fit: cantilever 12 mm long, 1.8 mm at root tapering to 0.9 mm at tip, 1.0 mm hook, 25° lead-in, max deflection 1.5 mm (≤ L/8). Two snaps on the long edge, two screws on the short edge — never snaps on both.",
+  "Closure = 2 × M3 heat-set inserts (4.2 mm printed hole, 6.7 mm deep, boss OD 7.2 mm, 1.6 mm min wall) + 2 snaps. One 2.5 mm hex key, no glue, ≤20 s to open. Insert iron at print temp +15 °C.",
+  "Magnets if used: 8 × 3 mm discs in 8.2 × 3.2 mm pockets (0.1/side press), 0.2 mm skin printed over the pocket, polarity jigged by an embossed + / −.",
+  "Lanyard hole 5.0 mm dia with ≥2.4 mm of material all round, 8 mm in from the antenna-side corner, axis in XY so it can never delaminate under load.",
+  "Grille = 1.2 mm round holes on 2.6 mm triangular pitch (46% open), hole depth ≤3.0 mm (2.5:1) so each hole self-bridges with zero supports. Round holes only — slots read as vents, holes read as a speaker.",
+  "Texture comes from geometry, never post-processing: diamond knurl 1.6 mm pitch × 0.6 mm deep on both grip cheeks, 0.4 mm concentric rings on the button cap, fuzzy-skin 0.3 mm confined to grip zones. Sanding and priming are forbidden — they destroy the 'printed object' honesty that makes the device charming.",
+  "Type is printed: embossed stroke 0.8 mm, cap height ≥4 mm, relief 0.6 mm, top faces only. Anything under 4 mm tall does not exist in this model.",
+  "Zero supports, ever: overhangs ≤45° from vertical, bridges ≤10 mm, every horizontal hole teardrop or flat-topped. If a feature needs a support, the feature is redesigned, not supported.",
+  "Print orientation is fixed by the model: body face-down on the bed (button bore axis = Z → true round hole, best face finish, press force compresses the cap instead of shearing its neck), faceplate face-down, button dome-up.",
+  "Two-tone without an AMS: the colour band is a 1.6 mm-tall horizontal plane at a named Z, so the print pauses for a filament swap. Diagonal or curved colour boundaries are disallowed.",
+  "Four printed parts maximum: body, faceplate, button cap, light pipe. A fifth part means the integration failed and the model goes back.",
+  "Drop spec: 1.2 m onto concrete with electronics installed, no failure. Therefore no boss within 3 mm of an outside corner, all corners ≥2 mm radius, ribs 0.5–0.8 × wall thickness and ≤3 × wall tall.",
+  "Colour gate: hi-vis on ≤15% of visible surface (button cap + 6 mm base band + lanyard). Print a 40 × 40 mm swatch first — glossy orange at 0.2 mm layers triples the contrast of layer steps, z-seam and stringing versus matte black.",
+  "The model emits three things from one source of truth: an OpenSCAD file with every dimension a named variable, a 1:1 three-view SVG (front/side/top) with the six parameters in a title block, and an STL. If SVG and STL disagree by >0.2 mm, the model is wrong.",
+  "Weight ≤120 g at 20% infill. Over budget, remove interior rib material, never wall material.",
+  "Cost gate: whole-device BOM ≤$25, counted as per-build cost not pack price (a 20-pack of 12 mm tacts is $8 = $0.40/build). Any parts-menu item that pushes the build over $25 must be swapped for its cheaper sibling before the model is frozen."
+ ],
+ "rules_button_hero": [
+  "Diameter 0.58–0.62 × W → 38 mm at W=64. That is exactly MIL-STD-1472's gloved-hand pushbutton minimum (38 mm gloved / 32 mm bare), so the hero size and the operable size are the same number — no compromise between looks and gloves.",
+  "Centre the button at 62–70% of H from the top (≈74 mm on H=112): the resting thumb arc for a one-handed grip. Above 60% the thumb reaches; below 75% the palm covers the screen.",
+  "Travel 0.6–1.0 mm past the detent; actuation 1.6–2.6 N (12 mm tact dome) or 3.0–3.5 N (30 mm arcade microswitch). Under 1.5 N feels like a membrane, over 4 N feels broken.",
+  "Cap stands 1.5–2.5 mm proud of the face with a 0.6 mm chamfer: findable blind, not snagging in a bag. The surrounding face is recessed 0.8 mm so the cap can never sit below the shell line.",
+  "Keep a 3 mm dead ring around the cap and no other control within 13 mm (MIL-STD-1472 separation). The button must be the only thing a thumb can hit without aiming.",
+  "One LED inside the button rim, never on the open face: idle = 1 Hz breathe, press = solid, release = 400 ms decay. Pressing is the only state change the user's hand can cause — that is the product's whole interaction grammar.",
+  "The silhouette at 1:1 must be the mark: circle + one 6 mm keying flat + one 2 mm index notch. The flat is functional (anti-rotation) and is the logo's only asymmetry; nothing decorative may be added, or the mark stops being derivable from the part.",
+  "Cap 8 mm tall overall (5 mm skirt + 3 mm dome) so a finger reads a cylinder, not a wafer. Top face flat with 0.4 mm concentric rings — prints as grooves, grips wet, and is the cheapest 'machined' cue in FDM.",
+  "0.5 mm air gap and 1.2 mm skirt wall mean the cap prints in a second colour and swaps without reprinting the body: the logo and the button are literally the same part number.",
+  "The press must be audible from 1 m: a 12 mm tact dome at 2.0 N gives a 2–4 kHz click that survives a desk; a silicone membrane gives nothing. If the demo video has no click, the button is not the hero."
+ ],
+ "rules_walkie_heritage": [
+  "Face ratio 1.75–2.2:1 (T3 1.83, ResQLink 2.22, HT1000 2.69). Below 1.6 it is a box; above 2.4 it is a remote control.",
+  "Zone the face 40/45/15: audio or display in the top 40%, the primary control in the bottom 45%, 15% clear margin. This is the Braun T3 composition from 1958 and nothing has beaten it.",
+  "PTT goes on the LEFT edge at 55–65% of H, 8–10 mm proud of the shell, 30–40 mm long: where the thumb already rests when the device hangs from a lanyard, and where the SCR-536 put it in 1940.",
+  "Power is a gesture, not a switch: no power button. Wake on press, deep sleep after 60 s. The SCR-536's only switch was pulling the antenna — one gesture, zero chrome.",
+  "Antenna is a 12 mm stub, 8 mm dia, 2 mm base chamfer, doubling as the lanyard anchor. Never telescoping, never taller than 15% of H — an antenna that grows is a toy, an antenna that is a hook is a tool.",
+  "Grille = 6–9 round holes of 1.2 mm clustered on the face opposite the PTT, triangular pitch 2.6 mm. Round holes, not slots — the T3 proved a dot grid reads as sound and a slot reads as a vent.",
+  "Depth 20–25 mm: under 18 the hand cannot grip it and the 12 mm switch will not fit; over 25 it becomes a brick that never leaves the desk.",
+  "One visible-hardware detail maximum: 2 recessed M3 screws, countersunk 0.8 mm, on the short edge. Exposed screws say 'serviceable'; a seamless glossy shell says 'sealed appliance' — and this device is meant to be opened.",
+  "Branding ≤6 mm cap height, one colour, faceplate only. The T3's logo is smaller than its dial, and that is exactly why the dial is the memory and the logo is the recall.",
+  "Hang geometry: lanyard hole on the antenna side, 8 mm from the corner, so the device hangs screen-up and button-down — readable the instant it is picked up, which is the entire product promise."
+ ],
+ "parts_menu": [
+  {
+   "search_term": "12mm tactile momentary push button, 20 pcs",
+   "price": "≈$8 / 20 = $0.40 per build",
+   "affordance": "The real click: 1.6–2.6 N dome, ~0.25 mm travel, 100k cycles. Cheapest way to buy a *sound* — and the click is the brand.",
+   "best_direction": "1, 3"
+  },
+  {
+   "search_term": "30mm arcade push button with microswitch, 2 pcs",
+   "price": "≈$9 / 2 = $4.50 per build",
+   "affordance": "A 30–38 mm gloved-operable PTT with 3.5 N and a 4 mm throw: the button can be the whole interface. FLAG: pairs with the $8 LED ring it busts the $25 ceiling ($27.47) — use a 5 mm RGB instead.",
+   "best_direction": "5"
+  },
+  {
+   "search_term": "5V active buzzer 12mm, 10 pcs",
+   "price": "≈$7 / 10 = $0.70 per build",
+   "affordance": "The actual CHHK: a 2.7 kHz chirp, 30 ms dits — morse you can hear from the next room, which is the whole product in one sound.",
+   "best_direction": "1, 2"
+  },
+  {
+   "search_term": "WS2812B 12-LED ring, 5 cm",
+   "price": "≈$8 each",
+   "affordance": "A ring of light around the button that animates outward on press = 'transmit'. Single most photogenic part in the build; also the single biggest cost line.",
+   "best_direction": "5"
+  },
+  {
+   "search_term": "5mm RGB LED, 20 pcs",
+   "price": "≈$6 / 20 = $0.30 per build",
+   "affordance": "One light pipe, one pixel of brand colour, no ring: the $0.30 substitute for the $8 ring that keeps the build at $19.77.",
+   "best_direction": "4"
+  },
+  {
+   "search_term": "MTS-102 metal toggle switch, 5 pcs",
+   "price": "≈$8 / 5 = $1.60 per build",
+   "affordance": "A metal clack for power — the only mechanical sound the device makes while idle, and the cheapest way to make plastic feel like equipment.",
+   "best_direction": "1, 3"
+  },
+  {
+   "search_term": "3.7V 500mAh LiPo battery with JST",
+   "price": "≈$9",
+   "affordance": "24 h untethered; the device can leave the desk and hang from a bag. FLAG: LiPo + TP4056 + buzzer + button = $26.67, over ceiling — swap to AAA for $18.37.",
+   "best_direction": "3"
+  },
+  {
+   "search_term": "TP4056 Type-C lithium charger module, 5 pcs",
+   "price": "≈$8 / 5 = $1.60 per build",
+   "affordance": "USB-C charging with no second cable; the charge LED doubles as a 'charging' state the screen can narrate.",
+   "best_direction": "3"
+  },
+  {
+   "search_term": "2×AAA battery holder with switch, 10 pcs",
+   "price": "≈$7 / 10 = $0.70 per build",
+   "affordance": "No charging, ~6 months on alkalines, user-replaceable in the field — survival logic at a tenth of the LiPo cost, and it makes the back cover a real feature.",
+   "best_direction": "3"
+  },
+  {
+   "search_term": "8×3mm neodymium disc magnets, 20 pcs",
+   "price": "≈$8 / 20 = $0.40 per build",
+   "affordance": "Magnetic back: sticks to a fridge, a rack, a laptop lid — turns a desk object into a thing that lives where you look.",
+   "best_direction": "2, 4"
+  },
+  {
+   "search_term": "2mm silicone O-ring cord, 2 m",
+   "price": "≈$8 per build (0.4 m used)",
+   "affordance": "A real gasket groove is the visual grammar of IP-rated gear — it reads 'sealed' before anyone reads a spec, even at IP-none.",
+   "best_direction": "3"
+  },
+  {
+   "search_term": "M3 heat-set inserts + M3×8 screws, 100 each",
+   "price": "≈$8 + $8 = $0.24 per build",
+   "affordance": "Open it 50 times without stripping a thread: the difference between a product and a print, and the only part that makes the device repairable.",
+   "best_direction": "all"
+  },
+  {
+   "search_term": "Matte safety-orange PETG filament, 1 kg",
+   "price": "≈$20 / ~25 devices = $0.80 per build",
+   "affordance": "The accent colour as a material, not a paint: 40 g per device, one spool = a small run. Matte only — gloss orange amplifies every layer line.",
+   "best_direction": "3, 5"
+  },
+  {
+   "search_term": "Paracord 2mm + cord lock, 5 m",
+   "price": "≈$6 / 5 = $1.20 per build",
+   "affordance": "The lanyard that makes the hang geometry real, and the one part that turns 'findable' from a colour into a behaviour.",
+   "best_direction": "1, 3"
+  }
+ ],
+ "form_directions": [
+  {
+   "name": "THE HANDIE",
+   "one_liner": "A 64 × 112 × 22 mm palm brick in warm putty, a 1.2 mm dot grille printed across the top 40% with the OLED reading through the holes, one 38 mm PTT bar on the left edge, one 12 mm antenna stub that is also the lanyard eye — the 1940 handie-talkie shrunk to something you hold rather than look at.",
+   "heritage": "SCR-536 Handie-Talkie (320×90×80 mm, PTT on the left side, antenna-pull = power) × Motorola HT1000 brick ratio (2.69:1) × Braun T3 grille-over-dial zoning. Constraints: 4 printed parts, 2 screws, 2 snaps, no supports, ~$17 BOM, prints on any 0.4 nozzle."
+  },
+  {
+   "name": "T3 NODE",
+   "one_liner": "The Braun T3 composition turned upright: a printed round-hole grille takes the top 40% with the 128×32 OLED sitting 3 mm behind it so the type is read through a dot screen, and a single 38 mm disc — the button — takes the tuning dial's place at 0.59 W; the object is one rectangle and one circle, nothing else.",
+   "heritage": "Braun T3 pocket radio, 83 × 152 × 41 mm, 1958 — grille of round holes above a round dial that is also the scale (MoMA 595.1965) × iPod click wheel at 38.2 mm on a 61.5 mm body (0.62 W). Constraint: the grille must print unsupported at 1.2 mm holes / 2.6 mm pitch, which forces the 3 mm glass-to-grille gap."
+  },
+  {
+   "name": "BEACON",
+   "one_liner": "Full bright-rugged: matte safety-orange (#FF6600) shell, charcoal recessed faceplate, 38 mm gloved-operable PTT, four exposed countersunk screws, a moulded gasket groove and a 5 mm lanyard loop — gear you would trust in weather, with the screen as the one dark calm square on it.",
+   "heritage": "Avalanche transceiver (457 kHz, 3 antennas, 50 m range) × ACR ResQLink 400 (114.8 × 51.6 × 37.9 mm, 148 g, 406 MHz, orange polycarbonate) × ANSI/ISEA 107 Class 2 coverage law (775 in² fluorescent + 201 in² retro, ≥40% per side) × blaze-orange 400 in² rule. Verdict on the operator's instinct: right about findability, wrong about register — ship it as the field SKU, not the hero. Ration the colour to ≤15% of surface or the object reads as emergency equipment and the emotional promise ('2 items waiting') becomes an alarm."
+  },
+  {
+   "name": "CLEAR NODE",
+   "one_liner": "A translucent PETG shell over a bright printed internal plate, so the ESP32, the wires and the OLED ribbon are the graphic; one safety-orange button cap and a sticker field on the back make it customisable without ever opening it.",
+   "heritage": "Flipper Zero (100.3 × 40.1 × 25.6 mm, PC/ABS + PMMA, ships with a sticker) × Nothing Ear (1) (transparent veneer, one red dot as the only mark). Constraint: at 1.6 mm wall translucent PETG hides nothing — the internal plate must be designed as a layout, and layer lines show through, so print at 0.16 mm and ≤40 mm/s."
+  }
+ ]
+}

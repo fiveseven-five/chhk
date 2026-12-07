@@ -1,0 +1,104 @@
+{
+ "exemplars": [
+  {
+   "work": "teenage.engineering product pages (OP-1 field, K.O. II)",
+   "rule_with_number": "The device fills the whole remainder of the viewport beneath a 5–6 column pictogram strip and is deliberately cropped by the bottom edge — you never see the entire object; the UI around it is set at weight 100–300 (19px nav, 9px sub-links) so the product is the only dense mass on the page, with 0px radius, 0 drop-shadow and 1px dividers at 20% opacity.",
+   "source": "ping.design/inspo/teenage-engineering (measured Nov 2026); palatemcp.com/gallery/teenage-engineering"
+  },
+  {
+   "work": "Playdate (Panic × Teenage Engineering)",
+   "rule_with_number": "1-bit 400×240 at 173 ppi behind a 3mm black bezel: text cap height ≥12px (10px HUD, 8px absolute floor), font strokes ≥2px, tiles ≥32×32, and art may run to the bezel edge because bezel black equals screen black.",
+   "source": "sdk.play.date/1.9.0/'Designing for Playdate'"
+  },
+  {
+   "work": "Nothing Phone (3) — Glyph Matrix",
+   "rule_with_number": "489 individually-driven monochrome micro-LEDs in a ~20mm disc carry caller ID and notifications as icons and pixel avatars — one glyph per state, zero words, readable at a glance while the phone is face-down.",
+   "source": "trustedreviews.com 'What is the Glyph Matrix'; nothing.tech Phone (3)"
+  },
+  {
+   "work": "Opal Tadpole (Awwwards Site of the Day, 7.52)",
+   "rule_with_number": "Hero is one shaded object on a 2-colour palette (#FFDB01 + #FFFFFF); the device is the only dense mass and copy is a single line — judges scored design 7.73 against content 7.64, i.e. the object carried the page.",
+   "source": "awwwards.com/sites/opal-tadpole (SOTD 11 Jan 2024)"
+  },
+  {
+   "work": "ATMOS Lamp by AYOCIN (Awwwards SOTD 7.58 / CSSDA WOTD 8.75)",
+   "rule_with_number": "The object animates in place with no scenery and no cards — motion confined to the product itself, so the render is the whole composition and nothing competes for the eye.",
+   "source": "awwwards.com/sites/atmos-r-lamp-by-ayocin; cssdesignawards.com"
+  },
+  {
+   "work": "Raspberry Pi 5 product page",
+   "rule_with_number": "Object photograph/render first at full width; exploded board schematics (RP1, SoC, PCIe, power) appear only after the object is established — schematic is a second register you scroll into, never the hero, so line-art never has to carry the brand alone.",
+   "source": "raspberrypi.com/products/raspberry-pi-5"
+  },
+  {
+   "work": "Light Phone III",
+   "rule_with_number": "Exactly one physical affordance carries the premium signal (a clickable analog brightness wheel) on an otherwise featureless shell, in etched matte glass rather than gloss — the hardware's only feature language is restraint, one control, one finish.",
+   "source": "thelightphone.com/blog/light-iii-design-manifesto"
+  },
+  {
+   "work": "Meshtastic (mesh-network reference)",
+   "rule_with_number": "Propagation is drawn at honest depth: default hop limit 3, maximum 7 — a mesh animation shows 3 hops unless told otherwise, never an unbounded web of nodes.",
+   "source": "meshtastic.org docs; rochesterham.org Meshtastic primer (Feb 2026)"
+  },
+  {
+   "work": "SSD1306 0.91in 128×32 module (Winstar WEO012832D)",
+   "rule_with_number": "Active area 22.384 × 5.584 mm = 4.01:1, pixel 0.152 mm, pixel pitch 0.175 mm, 145 ppi — the panel is a strip, not a square, and every layout has to survive 4:1 with 32 rows total.",
+   "source": "winstar.com.tw WEO012832D OLED specification"
+  }
+ ],
+ "rules_device_render": [
+  "PRIMARY REGISTER IS DECLARED 2-D. Draw the machine as a front elevation (yaw 0°, pitch 0°) and let it be a drawing. Across four grading passes the front view was the only register that read credible; a 3/4 view built from flat fills read counterfeit every time. Cost: front elevation needs 1 detail system (place in 2-D); a 3/4 view needs 5 (project the type, the circles, the glow, the shadow, every inset).",
+  "IF YOU GO 3-D, EVERY DETAIL MUST BE PROJECTED. Skew the micro-label to the face plane (angle + foreshortening taken from the face's own edge vector), draw LED and grill holes as projected polygons rather than screen-space circles, and draw the glow as a projected ellipse that spills onto the face. One unprojected detail — a horizontal label on a tilted face — is enough to collapse the whole render.",
+  "FACE TONES: front face ≥8 L* below the page, side face ≥15 L* below front, top ≥5 L* above front; total shell range 36 L*. Locked set: top #F7F2E6 (L*95.6), front #E2D9C4 (86.9), side #B7A98B (69.7), underside #9C8E71 (59.5). A first build with +4.5 / −8.5 steps read as one flat fill — the step size, not the count of tones, is what sells volume.",
+  "NO TEXTURES. Two tones plus one linear gradient per face. At 60–100px of device height a noise or grain texture is indistinguishable from JPEG artifacts.",
+  "HERO COMPOSITION: device width 58–64% of viewport at 1440 (914px ≈ 63.5%), optical centre at 52% of viewport height, bottom edge 4–8% below the fold so the machine is cropped by the frame — the TE move; a cropped object implies there is more machine than picture.",
+  "INLINE COMPOSITION: 34–38% of viewport width, 3/4 of the way down a section, never centred on the type column — offset the device so its OLED window sits on the same vertical as the body copy's left edge.",
+  "SCREEN-LEGIBLE BEAT: yaw 0°, pitch 0°, device width 914px so the 26mm OLED window renders at exactly 384px — 3× the 128px native width. For 6× (768px window) the body must be 1830px and bleed past the viewport; that is allowed only as a full-bleed section, never inside a column.",
+  "INTEGER SCALING ONLY. The OLED window is drawn at 3×, 4×, 6× or 8× the 128×32 grid — 384/512/768/1024px. Never a fractional multiple and never a CSS scale(): one off-integer scale turns a pixel display into a blurry rectangle and kills the whole illusion.",
+  "SCREEN GLOW, THREE LAYERS: core at 100%, 12% at 1.35× with 24px blur, 6% at 2.2× with 60px blur (measured at 1440). Spill must fade out within 0.9× the window height and must never reach the wordmark or the LED.",
+  "THE SCREEN IS THE DARKEST MASS, ALWAYS. #0B0F0E = L*4.0, Δ93.7 below paper #FAF8F5. Exactly one element per composition may sit below L*8 and it is always the screen; that is what makes the eye land there first without any other hierarchy device.",
+  "CONTACT SHADOW IS PROJECTED, NOT AN ELLIPSE: two layers off the object's own footprint, opacity 0.16 and 0.22, blur 1.1mm, offset 1.1mm below the base. A generic ellipse under a tilted box is the single most common tell of a fake render.",
+  "DETAIL BUDGET: 5 face features maximum — OLED window (26×9mm, 42% of body width), LED (3mm at 9mm from the right edge), grill (5×3 at 2.6mm pitch, 1.4mm holes), side PTT (16×7mm on the right cheek), one micro-label (1.8mm caps at 45% ink). TE's rule of one dense mass: a sixth feature halves the apparent quality.",
+  "PROPORTION LOCK: body 62 × 36 × 16mm (front face 1.72:1), corner radius 2.0mm = 3.2% of width, hairline 0.22mm = 0.35% of width. Radius below 2.5% reads as a soap bar, above 5% reads as a toy; hairline above 0.6% turns the drawing into an icon.",
+  "WALKIE HERITAGE, NOT WALKIE COSPLAY: exactly one retro cue — an 11mm antenna nub at 9mm wide (14.5% of body width) on the top-left — plus one modern mate, the 5×3 grill. Two retro cues (nub + handset taper + grille + thumbscrew) and the object becomes a prop instead of a product."
+ ],
+ "rules_oled_content": [
+  "THE PANEL IS A 4.01:1 STRIP (22.384 × 5.584mm, 145 ppi, 32 rows). Never compose square or centred-both-axes. Band the rows: 0–15 primary, 16–23 reserved, 24–28 Morse rail, 29–31 blank.",
+  "ROW 16 IS A HARDWARE SEAM. Many 0.91in 128×32 modules are bicolour, split yellow/blue at row 16. Reserve rows 16–23 as an 8px dead band so the seam can never cut a glyph — this one decision lets the same artwork ship on mono and bicolour modules unchanged.",
+  "NOTHING BELOW 10px CAP / 2px STROKE. At 145 ppi a 2px stroke is 0.35mm = 2.1 arcmin at a 500mm desk reading distance; 1px is 1.05 arcmin, below the acuity floor. This is the same constraint Playdate states as 'strokes ≥2px' on a 173 ppi panel — ours is 16% coarser, so treat their numbers as a floor.",
+  "WORDMARK AT 2× / NUMERAL AT 2×. 'CHHK' set at 18px font (13px cap, ~43px wide) with a 3px left margin; the count sits right-aligned at the same 2× size with a 3px right margin. The two blocks leave 52px of air — the only slack in the layout.",
+  "NEVER SPELL 'NEW' AT 1×. At 9px font it gives a 6px cap on 1px strokes: below the stroke floor, and it eats the only horizontal slack left after the wordmark. Carry 'new' with the amber LED and the rail instead — one glyph of state, not a word.",
+  "MORSE UNIT = 2px, EXACT ITU RATIOS. Dot 2, dash 6, element gap 2, letter gap 6, word gap 14 (ITU-R M.1677-1: 1 / 3 / 1 / 3 / 7). 'CHHK' = 43 units = 86px of the 122px usable width, leaving 36px — so one full wordmark transmission fits the rail with room for a status tick.",
+  "FOUR GREY LEVELS MAXIMUM: 100 / 85 / 55 / 22%. SSD1306 is monochrome with no per-pixel intensity — those four levels must be dithered patterns, not opacities, or they will band on hardware.",
+  "POSITION IS IMMUTABLE BETWEEN STATES. Wordmark always top-left, count always top-right, rail always bottom. Only the numeral and the rail's content change. A layout that moves between states reads as a browser, not a device.",
+  "THREE STATES ONLY: boot/handshake, idle count, arrival. No menu, no scrolling body text, no icon under 8px. If a fact cannot be said in 12 characters at 2× or 40 dots at the rail, it does not go on this screen.",
+  "SCROLL BY EVEN PIXELS. A 2×2 checker dither scrolled 1px per frame flashes (Playdate documents this as a visual hazard); shift the rail in 2px steps or redraw the pattern after shifting."
+ ],
+ "animation_storyboard": [
+  {
+   "beat": "1 BOOT — power-on",
+   "timing": "0.00–0.50s (500ms)",
+   "what_happens": "0.00–0.18s screen black, LED 0. 0.18s LED ramps 0→100% in 90ms then decays to 18% by 0.30s. 0.18–0.30s the screen ramps 0→100% brightness in 120ms with no content (a bare glow rectangle — the panel warming, not a fade-in of artwork). 0.30–0.50s the wordmark arrives as 4 discrete blocks, 20ms stagger, each 30ms opacity-in. No easing curves anywhere: this is a cold boot, so it steps."
+  },
+  {
+   "beat": "1 BOOT — Morse handshake",
+   "timing": "0.50–3.40s (2.90s)",
+   "what_happens": "0.50–3.08s the rail transmits CHHK at 20 WPM: 43 units × 60ms = 2.58s (PARIS standard, dot = 1200/WPM ms). The rail fills left to right at exactly 2px per unit, so the drawing IS the timing — no separate animation curve. LED mirrors each element at 100% for the element duration and 18% in every gap. 3.08–3.26s the numeral wipes in over 180ms. 3.26–3.40s one 140ms confirmation blink, then settle to idle. Total boot 3.40s — long enough to be heard, short enough to survive a page load."
+  },
+  {
+   "beat": "2 IDLE — strip breathing",
+   "timing": "4.00s loop (15 breaths/min)",
+   "what_happens": "LED 18%→100%→18% on a 4.00s sine cycle; 15/min sits inside the human 12–20/min respiration band, which is why it reads as 'alive' rather than 'loading'. The Morse rail breathes with it, opacity 0.55→1.00 in the same phase — it never scales, because scaling dots destroys the 1:3 ratio that makes them Morse. One 1px column drifts right at 1px per 2.0s and wraps at 128px, giving the strip slow horizontal life without ever changing the message. Wordmark and numeral are frozen: 0 movement."
+  },
+  {
+   "beat": "3 ARRIVAL — LED pulse + screen update",
+   "timing": "0.00–0.66s (660ms)",
+   "what_happens": "0.00–0.18s LED ramps 18%→100% on ease-out cubic. 0.18–0.24s hold at peak. 0.24–0.66s exponential decay to the 18% idle floor, τ = 140ms. Screen is offset +90ms from the light, because light arrives before the machine has finished thinking: 3 discrete numeral frames at 30ms each (90ms total, no tween — digits should click, not morph). +150ms the rail appends the new transmission over 240ms. Total local beat 660ms; the LED is already back to breathing before the rail finishes."
+  },
+  {
+   "beat": "3 ARRIVAL — network propagation",
+   "timing": "80ms stagger · 240ms per hop · 3 hops = 720ms",
+   "what_happens": "Neighbour nodes fire at +80ms: a halo ring expands from the LED radius to 160% over 300ms while opacity falls 1→0. The packet token travels at 240ms per hop on a linear curve — radio is not elastic, so it must not ease. Default depth is 3 hops (Meshtastic's default hop limit; 7 is the maximum ever shown), giving 720ms for a three-node desk scene. Nodes sit ≥380px apart at 1440 (26% of viewport) so the rings never overlap into a single blur."
+  }
+ ]
+}
