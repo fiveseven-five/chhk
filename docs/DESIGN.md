@@ -87,3 +87,21 @@ The three tiers are a **latency ladder**: Tier 0 is direct node-to-node WiFi/LoR
 Tier 1 is store-and-forward through neighbor relays (hours to days), Tier 2 is Ethereum
 calldata as a global post office (days, but works across oceans with any single uplink).
 Each tier falls back to the next-slower one; nothing requires all three.
+
+
+## Tier 2: Ethereum PostOffice (implemented, sim-only)
+
+Ownerless, event-only mail commitment (`chhk_onchain/PostOffice.vy`, Vyper 0.4.3):
+`post(digest, sender_key_hint, expires_at, sig)` recovers the poster's secp256k1 key over
+an EIP-191-wrapped, domain-separated digest (`CHHK-PostOffice-v1:` || chain_id || address ||
+digest || hint || expiry), records the digest for replay resistance, and emits
+`MailPosted`. No owner, no pause, no upgrade path, no payable surface, no payload storage.
+
+**Formal-verification claim, scoped honestly:** Vyper's *compiler* carries a machine-checked
+correctness proof (Sequent/Verifereum, HOL4: 2.92M lines, 88,078 theorems, zero unproven
+assumptions — single-module contracts compile to EVM behavior matching the language's
+formal semantics). This is a statement about the compiler, NOT about our contract: our
+PostOffice's own guarantees rest on the property tests in `chhk_onchain/test_postoffice.py`
+(8/8: round-trip, replay, expiry, identity-binding, gas envelope 20k-40k, no-authority
+surface) and a manual audit memo (CROPS.md) — slither 0.11.6 cannot yet parse Vyper 0.4.3
+output; the automated scan is a deployment-gate requirement, not a sim requirement.
