@@ -1,6 +1,6 @@
 # CHHK
 
-*Like the click before you speak on a radio.*
+*a resilient coordination layer in case we go dark. over. chhk*
 
 ## TL;DR
 
