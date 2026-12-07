@@ -96,17 +96,28 @@ def watch_and_post(relay_status_url, po_contract, eth_account, checkpoint_path,
         opener = session or urllib.request
         with opener.urlopen(relay_status_url, timeout=5) as r:
             status = json.loads(r.read())
+        if not isinstance(status, dict):
+            raise ValueError("relay status is not an object")
+        digests_raw = status.get("digests") or []
+        if not isinstance(digests_raw, list):
+            digests_raw = []
+        # keep only well-formed 32-byte hex digests — a hostile/misbehaving relay
+        # must never crash the daemon (fuzz finding 2026-12-07)
+        digests = []
+        for d in digests_raw:
+            if isinstance(d, str):
+                h = d.lower().replace("0x", "")
+                if len(h) == 64:
+                    try:
+                        bytes.fromhex(h)
+                        digests.append(h)
+                    except ValueError:
+                        pass
     except Exception:
         save_checkpoint(checkpoint_path, st)  # durable state even when relay is down
-        return [], st  # relay down: not fatal, mail stays in the mesh
-    pending = status.get("pending", 0)
+        return [], st  # relay down/malformed: not fatal, mail stays in the mesh
     now = time.time()
     newly = []
-    # The status endpoint gives a count, not a list; the daemon needs digests. The
-    # relay's HTTP server exposes only counts today, so the daemon derives what it can:
-    # for the sim we accept a relay that also exposes 'digests'. When absent, post
-    # nothing (never guess) — real integration lands with the relay digest listing.
-    digests = status.get("digests") or []
     for digest_hex in digests:
         digest = bytes.fromhex(digest_hex.replace("0x", ""))
         seen_at = first_seen.get(digest_hex) or now
