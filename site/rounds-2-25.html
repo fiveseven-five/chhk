@@ -1,0 +1,68 @@
+<!doctype html><html><head><meta charset="utf-8"><title>CHHK — Rounds 2 & 2.5</title>
+<style>
+ :root { --ink:#1a1a1a; --paper:#faf8f5; --accent:#0a6b5d; --muted:#6b6b6b; --line:#e5e0d8; --amber:#ffb020; }
+ * { margin:0; padding:0; box-sizing:border-box; }
+ body { font:14px/1.55 -apple-system,sans-serif; color:var(--ink); background:var(--paper); max-width:1080px; margin:0 auto; padding:48px 28px 64px; }
+ h1 { font-size:32px; letter-spacing:-0.02em; margin:6px 0 4px; }
+ h2 { font-size:20px; margin:34px 0 8px; }
+ h3 { font-size:15px; margin:16px 0 6px; }
+ .kicker { font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); }
+ .cols { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:12px 0; }
+ .col { border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+ .col h3 { margin-top:0; }
+ .dir { font-size:12.5px; line-height:1.5; border-left:3px solid var(--accent); padding:6px 12px; margin:8px 0; background:#f4f1ea; border-radius:0 6px 6px 0; }
+ table { border-collapse:collapse; width:100%; font-size:12.5px; margin:10px 0; }
+ td,th { padding:6px 9px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+ th { font-size:10px; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); }
+ .pass { color:var(--accent); font-weight:700; } .fail { color:#a33c2f; font-weight:700; } .pend { color:var(--muted); }
+ .render { margin:16px 0; border:1px solid var(--line); border-radius:10px; padding:14px; }
+ .render img { max-width:100%; height:auto; display:block; }
+ .muted { color:var(--muted); }
+ p { margin:8px 0; }
+ .verdict { border-left:3px solid var(--amber); padding:10px 16px; margin:14px 0; font-size:13.5px; }
+ a { color:var(--accent); }
+ .meta { font-size:12px; color:var(--muted); }
+</style></head><body>
+<div class="kicker">Creative Sprint · Rounds 2 & 2.5 · Dual directors · 2026-12-07</div>
+<h1>Rounds 2 &amp; 2.5</h1>
+<p class="muted">Same brief package → two creative directors → two executors → one frozen instrument. Full briefs: <a href="/site/calib/ROUND2-BRIEF.md">Opus R2</a> · <a href="/site/calib/ROUND2p5-BRIEF.md">Duo R2.5</a>.</p>
+
+<h2>The directors' calls on the same round-1 evidence</h2>
+<div class="cols">
+ <div class="col"><h3>Opus 5.5 — Round 2 <span class="meta">(20.8K brief · 313s · API)</span></h3>
+  <p class="muted" style="font-size:12.5px">Calibration ruling: no round-1 artifact met the frozen accept rule (floor breaches) — accept is earned at system level; bare marks = diagnostics. Lane 2 <b>PARKED</b> (cursive merge fundamental).</p>
+  <h3>3a Keeper directive</h3><div class="dir">Device 1032px (60% of 1720) at x1600-2210 · OLED 256×128 = 42.0% face (G3) · call-sign row columns 6-48 aligned to the OLED rail centre — the transmission exits the screen · read order C at col 6 → K at col 48 · 14,000ms loop: RECEIVE / VOICE / MORSE TAP</div>
+  <h3>3b Button directive</h3><div class="dir">THE RIM TRANSMITS: rim perimeter = 50 units (43 CHHK + 7 word gap), word gap at 12 o'clock, segments cut perpendicular, 23 on-units · C-ring wordmark killed → Switzer 700 outlines · Ø38 part → 18mm squircle cap with 0.4mm morse grooves · amber dither rail KILLED (state-color + monochrome counterfeit + flash hazard) — amber in exactly 3 places</div>
+ </div>
+ <div class="col"><h3>Duo Qwen4-35B — Round 2.5 <span class="meta">(45.8K brief · 1,107s · local)</span></h3>
+  <p class="muted" style="font-size:12.5px">Points-lost table: 24.5 of lane 4's 31.2 dropped points are <b>content absences, not taste failures</b>. Lane 2 <b>demoted to line-art strand</b> (kept alive). Color study + Geist added per operator.</p>
+  <h3>Mark directive</h3><div class="dir">The button carries the brand by the live lip + the Morse field inside the button face + the amber event. Face field: 43 columns at pitch 9.77px, two dot classes 2.93/0.98 (ratio 3.000), ink #1A1A1A at 22% opacity — 'a whisper, not a screen' · live lip aperture 143px = the mark's only opening · amber 1 dot at (0.78w, 0.22h) · zero shadow/gradient/highlight</div>
+  <h3>Color study directive</h3><div class="dir">19 WCAG tokens pre-computed (tints toward paper, shades toward ink, contrast = WCAG 2.1 relative luminance): teal vs paper 6.05 (AA), teal-700 8.41 (AAA), ink-75 7.47 (AAA), amber never text on paper (1.73) — worker transcribes, does not decide</div>
+ </div>
+</div>
+<div class="verdict"><b>The two real disagreements:</b> ① amber dither rail — Opus KILLS it (monochrome-counterfeit argument) vs Duo KEEPS it as a state legend; ② button face — Opus puts the morse on the <em>rim</em> (perimeter), Duo puts it <em>inside the face</em> (a whisper). Both defensible; both executed below.</div>
+
+<h2>Execution results</h2>
+<table>
+<tr><th>Round</th><th>Director → Executor</th><th>Delivered</th><th>Instrument verdict</th></tr>
+<tr><td>2</td><td>Opus → deepseek (venice chat)</td>
+ <td>3b rim mark (0 violations) · 3c lane-3 kit (decoder + regeneratable poster + juror harness, poster audit 2-class clean) · 3a hero <b>rendered "FIELDNOTE" not CHHK</b> · keeper sheet never emitted (3 attempts, reasoning-starved)</td>
+ <td class="fail">REJECT — G2 (morse never decodes) + G4 + 11-class ramp · partial-normalized 29.7</td></tr>
+<tr><td>2.5</td><td>Duo → Bonsai (no-think, loop harness)</td>
+ <td>mark.svg (byte-identical determinism, audit clean) · 19 WCAG tokens ×3 files · worklog</td>
+ <td class="pass">In accept zone pending full juror pass</td></tr>
+</table>
+<p class="muted">Execution friction: venice path needed 5 dispatch attempts (reasoning-budget starvation ×3, 502, sheet retry ×2 — 107K chars thinking, 0 output); Bonsai path needed 1 retry, fixed by transcribing the director's pre-made values into literal commands.</p>
+
+<h2>Evidence renders</h2>
+<div class="render"><h3>R2.5 — Duo/Bonsai face-field mark (the shipped path)</h3><img src="/site/sprint/r25-duo-mark.svg" style="max-height:420px"></div>
+<div class="render"><h3>R2 — Opus/deepseek keeper hero (the REJECT: "FIELDNOTE" brand drift)</h3><img src="/site/sprint/r2-opus-hero.svg" style="max-height:380px"></div>
+<div class="cols">
+ <div class="col"><h3>R2 — Opus rim-transmits mark</h3><img src="/site/sprint/r2-opus-rim-mark.svg" style="max-height:240px"><p class="muted" style="font-size:12px">Segmented-rim path mark — 0 violations, no dots (morse lives in rim segments)</p></div>
+ <div class="col"><h3>R2 — Opus lane-3 unblock poster</h3><img src="/site/sprint/r2-opus-lane3-poster.svg" style="max-height:240px"><p class="muted" style="font-size:12px">2 dot classes, 0 violations, regeneratable from source</p></div>
+</div>
+
+<h2>Where this leaves the sprint</h2>
+<p><b>Kept:</b> lane 4 (dot-plane) per your call — round 3 consolidates it with the face-field mark (Duo's path executed it). <b>Revised:</b> PTT button — both directors' takes now exist as artifacts: Opus's rim-segment mark vs Duo's face-field mark. That's the round-3 A/B, scored by the same instrument. <b>Standing:</b> lane 1 (print/skin, accept zone), lane 3 (unblocked, clean), lane 2 (parked/demoted).</p>
+<p><b>Benchmark reading:</b> director quality near-parity (both briefs executable, structurally sharp); executor yield decided the round. The Duo/Bonsai line is the proven production path — and its next test is round 3 at full scale: keeper hero, not just the mark.</p>
+</body></html>

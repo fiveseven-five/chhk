@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8"><title>CHHK Sprint — Round 1</title>
+<style>
+ :root { --ink:#1a1a1a; --paper:#faf8f5; --accent:#0a6b5d; --muted:#6b6b6b; --line:#e5e0d8; }
+ * { margin:0; padding:0; box-sizing:border-box; }
+ body { font:14px/1.55 -apple-system,sans-serif; color:var(--ink); background:var(--paper); max-width:1100px; margin:0 auto; padding:48px 28px 64px; }
+ h1 { font-size:34px; letter-spacing:-0.02em; }
+ .kicker { font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); }
+ table { border-collapse:collapse; width:100%; font-size:12.5px; margin:14px 0; }
+ td,th { padding:7px 8px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+ th { font-size:10px; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); }
+ .accept { color:var(--accent); font-weight:700; } .revise { color:#a33c2f; } .pending { color:var(--muted); }
+ tr.acc td { background:#f2efe8; }
+ .render { margin:22px 0; border:1px solid var(--line); border-radius:10px; padding:14px; }
+ .render h3 { font-size:14px; margin-bottom:8px; }
+ .render img { max-width:100%; height:auto; display:block; }
+ .muted { color:var(--muted); }
+ p { margin:10px 0; }
+</style></head><body>
+<div class="kicker">Creative Sprint · Round 1 · 2026-12-07</div>
+<h1>Lane scores — frozen rubric, calibrated juror</h1>
+<p class="muted">Mechanical audit (deterministic) + Qwen4 juror (calibrated contract: no morse re-derivation, scope-limited gates, python-computed totals). Thresholds: accept ≥55 · revise 30–55 · park &lt;30. Self-scores are the lanes' own honesty check.</p>
+<table>
+<tr><th>Lane</th><th>Total</th><th>Verdict</th><th>Self</th><th>SIG</th><th>CRAFT</th><th>TYPE</th><th>MOT</th><th>DEV</th><th>BTN</th><th>SCALE</th><th>PAL</th><th>COMP</th><th>SWAG</th><th>Signature move</th></tr>
+<tr class='acc'>
+      <td><b>L1</b><br><span class='muted'>Morse texture leads</span></td>
+      <td>59.2</td><td class='accept'>ACCEPT</td>
+      <td>61</td><td>3.0</td><td>3.0</td><td>1.0</td><td>3.0</td><td>1.0</td><td>2.0</td><td>2.0</td><td>4.0</td><td>2.0</td><td>3.0</td><td>the card is a printable protocol receipt — seed, unit, frames and decode="CHHK" </td></tr><tr class=''>
+      <td><b>L2</b><br><span class='muted'>Single-stroke walkie + cursive flag</span></td>
+      <td>51.0</td><td class='revise'>REVISE</td>
+      <td>21</td><td>2.0</td><td>3.0</td><td>3.0</td><td>0.0</td><td>0.0</td><td>2.0</td><td>3.0</td><td>4.0</td><td>2.0</td><td>3.0</td><td>scriptcut mask (hand-drawn CHHK cut out of the ink body)</td></tr><tr class=''>
+      <td><b>L3</b><br><span class='muted'>Halftone mic (nodes)</span></td>
+      <td>–</td><td class='revise'>REVISE (juror parse x3)</td>
+      <td>56</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td></td></tr><tr class='acc'>
+      <td><b>L4</b><br><span class='muted'>Dot-plane transmission</span></td>
+      <td>68.8</td><td class='accept'>ACCEPT</td>
+      <td>0</td><td>4.0</td><td>4.0</td><td>3.0</td><td>3.0</td><td>0.0</td><td>1.0</td><td>2.0</td><td>4.0</td><td>3.0</td><td>4.0</td><td>the wavefront writes the call sign — one amber dot as the keyed unit.</td></tr><tr class=''>
+      <td><b>L5</b><br><span class='muted'>PTT button as the mark</span></td>
+      <td>25.5</td><td class='pending'>PENDING</td>
+      <td>35</td><td>1.0</td><td>1.0</td><td>1.0</td><td>0.0</td><td>0.0</td><td>2.0</td><td>2.0</td><td>2.0</td><td>1.0</td><td>1.0</td><td>none</td></tr>
+</table>
+<p class="muted">SIG=signal hierarchy CRAFT=texture TYPE=motion DEV=device BTN=button-as-mark SCALE=pal=palette COMP=SWAG=swagger. lane3 juror failed to emit 3× (parse) — verdict pending its scoring; lane self-declared REVISE. Lane 4's hero encodes C·H·H (K completes in the keyframe strip). Lane 2 didn't run its audit (self 2.1 — honest but low; the mark reads 'radio' which is the point, needs the flag/cursive merge fix). Lane 5's 25.5 on mark-idle vs 53.2 on system-sheet = the mark alone is bare; the system sheet is the real artifact.</p>
+<div class="render"><h3>Lane 1 — field card (59.2, closest to accept)</h3><img src="/site/sprint/lane1-field-card.svg"></div>
+<div class="render"><h3>Lane 4 — dot-plane hero (68.8, top score)</h3><img src="/site/sprint/lane4-hero.svg"></div>
+<div class="render"><h3>Lane 4 — keyframe strip</h3><img src="/site/sprint/lane4-strip.svg"></div>
+<div class="render"><h3>Lane 3 — halftone mic (revise; juror pending)</h3><img src="/site/sprint/lane3-wide.svg"></div>
+<div class="render"><h3>Lane 5 — system sheet (53.2)</h3><img src="/site/sprint/lane5-system-sheet.svg"></div>
+<div class="render"><h3>Lane 2 — walkie mark (51.0)</h3><img src="/site/sprint/lane2-chhk-512.svg"></div>
+</body></html>

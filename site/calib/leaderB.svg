@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+<rect width="800" height="500" fill="#faf8f5"/>
+<rect x="330" y="30" width="140" height="440" rx="14" fill="#E2D9C4" stroke="#1a1a1a" stroke-width="2"/>
+<rect x="342" y="52" width="116" height="86" rx="4" fill="#0B0F0E"/>
+<text x="352" y="86" font-family="Menlo" font-weight="bold" font-size="22" fill="#0a6b5d">CHHK</text>
+<text x="352" y="120" font-family="Menlo" font-size="18" fill="#0a6b5d">3</text>
+<rect x="236" y="126" width="10.2" height="1.19" rx="3" fill="#0a6b5d"/><rect x="249.6" y="126" width="3.4" height="1.19" rx="1.0" fill="#0a6b5d"/><rect x="256.4" y="126" width="10.2" height="1.19" rx="3" fill="#0a6b5d"/><rect x="270.0" y="126" width="3.4" height="1.19" rx="1.0" fill="#0a6b5d"/><rect x="283.6" y="126" width="3.4" height="1.19" rx="1.0" fill="#0a6b5d"/><rect x="290.4" y="126" width="3.4" height="1.19" rx="1.0" fill="#0a6b5d"/><rect x="297.2" y="126" width="3.4" height="1.19" rx="1.0" fill="#0a6b5d"/><rect x="304.0" y="126" width="3.4" height="1.19" rx="1.0" fill="#0a6b5d"/><rect x="317.6" y="126" width="3.4" height="1.19" rx="1.0" fill="#0a6b5d"/><rect x="324.40000000000003" y="126" width="3.4" height="1.19" rx="1.0" fill="#0a6b5d"/><rect x="331.20000000000005" y="126" width="3.4" height="1.19" rx="1.0" fill="#0a6b5d"/><rect x="338.00000000000006" y="126" width="3.4" height="1.19" rx="1.0" fill="#0a6b5d"/><rect x="351.6" y="126" width="10.2" height="1.19" rx="3" fill="#0a6b5d"/><rect x="365.20000000000005" y="126" width="3.4" height="1.19" rx="1.0" fill="#0a6b5d"/><rect x="372.00000000000006" y="126" width="10.2" height="1.19" rx="3" fill="#0a6b5d"/>
+<circle cx="400" cy="190" r="34" fill="#E2D9C4" stroke="#1a1a1a" stroke-width="2"/>
+<circle cx="400" cy="190" r="26" fill="none" stroke="#1a1a1a" stroke-opacity="0.25" stroke-width="1"/>
+<circle cx="426" cy="166" r="4" fill="#ffb020"/>
+<rect x="352" y="250" width="96" height="180" rx="8" fill="none" stroke="#1a1a1a" stroke-opacity="0.3"/>
+<text x="376" y="290" font-family="Menlo" font-size="9" fill="#1a1a1a" opacity="0.55">CHHK NODE</text>
+<text x="378" y="306" font-family="Menlo" font-size="9" fill="#1a1a1a" opacity="0.55">MESH MAIL</text>
+<rect x="368" y="448" width="8" height="14" rx="3" fill="#1a1a1a" opacity="0.5"/>
+<rect x="382" y="448" width="8" height="14" rx="3" fill="#1a1a1a" opacity="0.5"/>
+<rect x="396" y="448" width="8" height="14" rx="3" fill="#1a1a1a" opacity="0.5"/>
+<text x="520" y="120" font-family="Helvetica" font-weight="800" font-size="54" fill="#1a1a1a">MAIL WAITS.</text>
+<text x="520" y="170" font-family="Helvetica" font-weight="800" font-size="54" fill="#1a1a1a">THEN IT BLINKS.</text>
+<text x="520" y="230" font-family="Menlo" font-size="14" fill="#1a1a1a" opacity="0.65">hold to answer · tap in morse</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"
+     role="img" aria-label="CHHK PTT mark, idle — the rim transmits"
+     data-seed="chhk-ptt-3b" data-tier="segmented" data-units="50" data-on-units="23">
+  <title>CHHK — PTT mark, idle</title>
+  <desc>Seeded geometry. Squircle r = 0.2237 x min = 114.53. Face 0.82h = 419.84. Rim 0.09h = 46.08.
+  Rim centreline P = 1706.60, u = P/50 = 34.132. Word gap 7u centred at 12 o'clock (unit 0).
+  CHHK = 43u, on-units = 23. Segments cut perpendicular to the centreline, butt caps, no taper.
+  Palette: paper #FAF8F5, ink #1A1A1A. Amber: none.</desc>
+
+  <rect width="512" height="512" fill="#FAF8F5"/>
+  <rect x="46.08" y="46.08" width="419.84" height="419.84" rx="68.45" fill="#FAF8F5"/>
+
+  <g fill="none" stroke="#1A1A1A" stroke-width="46.08"
+     stroke-linecap="butt" stroke-linejoin="miter">
+    <!-- C  -.-. -->
+    <path d="M 375.46 23.04 L 397.47 23.04 A 91.49 91.49 0 0 1 467.89 56.13"/>
+    <path d="M 484.35 85.85 A 91.49 91.49 0 0 1 488.96 114.53 L 488.96 119.48"/>
+    <path d="M 488.96 153.61 L 488.96 256.01"/>
+    <path d="M 488.96 290.14 L 488.96 324.27"/>
+    <!-- H  .... -->
+    <path d="M 484.34 426.18 A 91.49 91.49 0 0 1 467.89 455.87"/>
+    <path d="M 441.77 477.52 A 91.49 91.49 0 0 1 409.54 488.16"/>
+    <path d="M 375.46 488.96 L 341.33 488.96"/>
+    <path d="M 307.20 488.96 L 273.07 488.96"/>
+    <!-- H  .... -->
+    <path d="M 170.67 488.96 L 136.54 488.96"/>
+    <path d="M 102.44 488.16 A 91.49 91.49 0 0 1 70.19 477.50"/>
+    <path d="M 44.11 455.87 A 91.49 91.49 0 0 1 27.65 426.15"/>
+    <path d="M 23.04 392.54 L 23.04 358.41"/>
+    <!-- K  -.- -->
+    <path d="M 23.04 256.01 L 23.04 153.61"/>
+    <path d="M 23.04 119.48 L 23.04 114.53 A 91.49 91.49 0 0 1 27.65 85.85"/>
+    <path d="M 44.11 56.13 A 91.49 91.49 0 0 1 114.53 23.04 L 136.53 23.04"/>
+  </g>
+</svg>

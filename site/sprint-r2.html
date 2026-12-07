@@ -1,0 +1,123 @@
+<!doctype html><html><head><meta charset="utf-8"><title>CHHK — Director Benchmark</title>
+<style>
+ :root { --ink:#1a1a1a; --paper:#faf8f5; --accent:#0a6b5d; --muted:#6b6b6b; --line:#e5e0d8; --amber:#ffb020; }
+ * { margin:0; padding:0; box-sizing:border-box; }
+ body { font:14px/1.55 -apple-system,sans-serif; color:var(--ink); background:var(--paper); max-width:1080px; margin:0 auto; padding:48px 28px 64px; }
+ h1 { font-size:32px; letter-spacing:-0.02em; margin:6px 0 4px; }
+ h2 { font-size:20px; margin:36px 0 8px; }
+ h3 { font-size:15px; margin:18px 0 6px; }
+ .kicker { font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); }
+ .cols { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin:14px 0; }
+ .col { border:1px solid var(--line); border-radius:10px; padding:16px 18px; }
+ .col h3 { margin-top:0; }
+ .stat { font-size:12.5px; margin:4px 0; }
+ table { border-collapse:collapse; width:100%; font-size:12.5px; margin:10px 0; }
+ td,th { padding:6px 9px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+ th { font-size:10px; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); }
+ .agree { color:var(--accent); font-weight:600; } .disagree { color:#a33c2f; font-weight:600; }
+ .muted { color:var(--muted); }
+ p { margin:8px 0; }
+ pre { background:#1a1a1a; color:#e8e4dc; padding:14px; border-radius:8px; font-size:11.5px; overflow-x:auto; }
+ .verdict { border-left:3px solid var(--amber); padding:10px 16px; margin:14px 0; font-size:13px; }
+ a { color:var(--accent); }
+</style></head><body>
+<div class="kicker">Creative Director Benchmark · Same brief · 2026-12-07</div>
+<h1>Opus 5.5 (max effort) vs Duo (Qwen4-35B local)</h1>
+<p>Both directors received the identical package: BRIEF mandates, PRINCIPLES, frozen RUBRIC, calibration contract, round-1 juror scores, mechanical audits, and all five lane self-reports. Full briefs: <a href="/site/calib/ROUND2-BRIEF.md">Opus</a> · <a href="/site/calib/ROUND2p5-BRIEF.md">Duo</a>.</p>
+
+<h2>Head to head</h2>
+<div class="cols">
+ <div class="col"><h3>Opus 5.5 · max effort</h3>
+  <div class="stat"><b>20,843</b> chars of brief · <b>18,287</b> chars of thinking · <b>313s</b> wall · 29,889 completion tokens</div>
+  <div class="stat muted">API-hosted frontier model</div></div>
+ <div class="col"><h3>Duo · Qwen4-35B-A3B (local, M1 Max)</h3>
+  <div class="stat"><b>45,838</b> chars of brief · <b>113,953</b> chars of thinking · <b>1,107s</b> wall · on 21GB active weights at ~$0 compute</div>
+  <div class="stat muted">the machine being benchmarked</div></div>
+</div>
+
+<h2>Where they agree</h2>
+<table>
+<tr><th>Call</th><th>Opus</th><th>Duo</th></tr>
+<tr><td class="agree">Lane 4 = keeper</td><td>Consolidate: transmission exits the screen onto the 43-column grid</td><td>Same: "the only artifact where the animation IS the meaning"; keeper must gain device + button + ladder</td></tr>
+<tr><td class="agree">Button mark needs context</td><td>Bare mark can't carry accept alone (structural floor)</td><td>"the bare mark must stand alone at 512" — solved by morse field INSIDE the face at 22% opacity</td></tr>
+<tr><td class="agree">C-ring wordmark dies</td><td>Kill: third type voice, breaks rule 7 → Switzer 700 outlines</td><td>Reject: "it competes with the button" → the button IS the mark</td></tr>
+<tr><td class="agree">Switzer outlines + Geist working tier</td><td>Lockup directive with 0.235 cap strip</td><td>Full Geist type-system work item (R2.5-b)</td></tr>
+</table>
+
+<h2>Where they disagree — the actual findings</h2>
+<table>
+<tr><th>Question</th><th>Opus 5.5</th><th>Duo Qwen4</th></tr>
+<tr><td><b>Amber dither rail</b></td><td class="disagree">KILL. State-color violation + physically counterfeit on monochrome OLED + 1px-scroll flash hazard. Amber lives in exactly 3 places.</td><td class="disagree">KEEP as a "state legend" — dither the amber, cap the count. Rail is information, not decoration.</td></tr>
+<tr><td><b>Lane 2 (walkie + cursive)</b></td><td class="disagree">PARK — the cursive merge is fundamental at these stroke weights.</td><td class="disagree">Demote to the LINE-ART STRAND — thinner stroke regime, keep the lane alive as a different register.</td></tr>
+<tr><td><b>Button face treatment</b></td><td>The rim transmits: 50-unit morse segments on the rim itself (perimeter P/50, word gap at 12 o'clock).</td><td>The face transmits: 43-column morse field INSIDE the face at 22% ink opacity ("a whisper, not a screen"), live lip as the only opening.</td></tr>
+</table>
+<div class="verdict"><b>Reading:</b> Opus's rail ruling is more principled (the monochrome-counterfeit argument is physically true), but Duo's face-field call is the more distinctive <em>mark</em> — and Duo caught the same structural absence Opus did (device/button/ladder missing from the keeper) with a full points-lost table (24.5 of 31.2 are content absences, not taste failures). The rim-vs-face disagreement is exactly the kind of fork worth building BOTH of in round 3.</div>
+
+<h2>Duo's round-2.5 additions (operator asks, delivered)</h2>
+<h3>Color study — pre-computed WCAG tokens (spot-verified exact)</h3>
+<table>
+<tr><th>Token</th><th>Hex</th><th>vs paper</th><th>vs ink</th><th>Text-safe on paper?</th></tr>
+<tr><td>ink-75</td><td>#525251</td><td>7.47</td><td>2.20</td><td>✓ AAA</td></tr>
+<tr><td>teal</td><td>#0A6B5D</td><td>6.05</td><td>2.71</td><td>✓ AA + AAA-large</td></tr>
+<tr><td>teal-700</td><td>#0F5349</td><td>8.41</td><td>1.81</td><td>✓ AAA</td></tr>
+<tr><td>amber</td><td>#FFB020</td><td>1.73</td><td>9.52</td><td>✗ event only — never text on paper</td></tr>
+</table>
+<p class="muted">13 tokens total in the brief, each with role + text-safety ruling. I verified three contrast ratios independently — all exact to 2 decimals.</p>
+<h3>Bonsai-executability tagging</h3>
+<p>Every work item is tagged: <span class="agree">[MECHANICAL — BONSAI]</span> (color tokens, type system, asset ladder) or <span class="disagree">[JUDGMENT — PRE-MADE]</span> (keeper hero, device storyboard) — the director pre-makes every taste call so the no-think executor never faces one.</p>
+
+<h2>Score predictions side by side</h2>
+<div class="cols">
+<div class="col"><h3>Opus predicts</h3><pre>## 4. Score predictions (honest)
+
+| Artifact | Predicted | Range | Band | Main risk |
+|---|---|---|---|---|
+| Keeper hero-v2 (+ html demo) | 80 | 74–87 | ACCEPT | Device steals eye; signal drops to 3 |
+| Lane 5 system_sheet-v2 | 70 | 64–78 | ACCEPT | Juror under-reads the rim at sheet scale |
+| Lane 5 mark_idle_512 (diagnostic) | 54 | 48–58 | REVISE by floor (device 0 structural) | Segmented rim reads "dashed border" rather than signal |
+| Lane 1 field-card-v2 | 65 | 60–69 | ACCEPT | Device panel scored 1 if too small |
+| Lane 3 wide-v2 (diagnostic) | 50 | 44–55 | REVISE by floor | Motion and device 0 structural |
+| Lane 2 | parked | n/a | PARK | n/a |
+
+The keeper prediction is computed as 1</pre></div>
+<div class="col"><h3>Duo predicts</h3><pre>## 2 · SCORE PREDICTION
+
+Per-criterion predictions, weighted (raw ÷ 4 = total). Bands apply a **5–8 point consolidation discount** — first integration rounds land below the per-criterion sum because of cross-artifact inconsistency.
+
+| Artifact | R1 | R2 predicted criteria (SH/CT/TD/MT/DH/BAM/SS/PD/CO/SW) | Raw | Point | **Band** |
+|---|---|---|---|---|---|
+| **KEEPER** (hero+context+ladder+system) | 68.8 | 4/4/3/3/3/2/3/4/3/4 | 331 | 82.8 | **72 – 83** (mid 78) |
+| lane5 mark | 25.5 | 2/2/3/2/2/4/3/3/2/3 | 251 | 62.8 | **57 – 66** |
+| lane5 system sheet | 53.2 | 2/2/3/2/2/3/3/4/2/3 | 247 | 61.8 | **58 – 65** |
+| lane1 field card | 59.2 | 3/3/3/3/2/2/3/4/2/3 | 279 | 69.8 | **65 – 71** |
+| lan</pre></div>
+</div>
+
+<h2>Benchmark verdict (provisional, pending worker execution)</h2>
+<p>On brief quality alone: <b>Duo delivered 2.2× the output at $0 API cost</b>, matched the structural analysis (its points-lost table is arguably sharper than Opus's), produced the only pre-computed numeric artifacts (the color study), and disagreed with Opus on exactly the two calls where reasonable directors split. Opus's edge: tighter physical reasoning (the monochrome-counterfeit kill), cleaner format discipline, and the calibration ruling that reframed the whole round. Verdict: <b>Duo is a legitimate creative director for this pipeline</b> — with the caveat that worker-execution quality (Bonsai) is the real test, which is round 2.5's actual job.</p>
+<p class="muted">Next: dispatch worker rounds on both briefs in parallel; the executed artifacts get scored by the same frozen instrument — that comparison (director quality → executor yield) is the true benchmark.</p>
+
+<h2>Execution results (the actual benchmark)</h2>
+<div class="verdict" style="border-color:#a33c2f">
+<b>Worker rounds executed. The executor decided the round.</b>
+</div>
+<table>
+<tr><th>Path</th><th>Director</th><th>Executor</th><th>Execution result</th><th>Instrument verdict</th></tr>
+<tr><td>Round 2</td><td>Opus 5.5 max effort</td><td>deepseek-v4-1 (venice chat)</td>
+<td class="disagree">REJECT — hero renders "FIELDNOTE", not CHHK (brand drift); 11-class dot ramp; morse never decodes; screen idle instead of transmitting. G2+G4 gate failures. Partial-normalized 29.7.</td>
+<td class="disagree">REJECT (gates)</td></tr>
+<tr><td>Round 2.5</td><td>Duo Qwen4-35B (local)</td><td>Bonsai no-think (loop harness)</td>
+<td class="agree">PASS — mark.svg byte-identical through the executor (G1 determinism), audit clean (2 morse classes 1:3), 19 WCAG tokens delivered exactly as pre-computed.</td>
+<td class="agree">In accept zone pending full juror pass</td></tr>
+</table>
+<h3>Execution friction (the honest column)</h3>
+<table>
+<tr><th></th><th>Opus→venice path</th><th>Duo→Bonsai path</th></tr>
+<tr><td>Retries needed</td><td>4 dispatch attempts (2× reasoning-budget starvation, 1× 502, 1× sheet retry)</td><td>1 writeless attempt, then clean after pre-made-calls transcription</td></tr>
+<tr><td>Failure mode</td><td>Executor drift: well-crafted but OFF-BRAND output</td><td>Executor stall: read-only loop until directives became literal commands</td></tr>
+<tr><td>Caught by</td><td>Mechanical audit (dot ramp) + vision read (brand drift) + juror (G2/G4)</td><td>Mechanical determinism check (byte-hash)</td></tr>
+</table>
+<p><b>Reading:</b> the benchmark's first real finding is that <b>director quality was near-parity</b> (both briefs were executable and structurally sharp), but <b>execution yield split hard</b>. The Duo/Bonsai pipeline shipped on-brand deterministic artifacts; the venice path produced a polished artifact for the wrong brand — exactly the failure the frozen instrument exists to catch. Next: a venice re-run with the brand-lock fact injected, or accept the Duo path as the production line for round 3 (keeper consolidation on the face-field mark).</p>
+
+<div class="render"><h3>Opus-path executed hero (the drift evidence)</h3><img src="/site/sprint/opus-hero-v2.svg" style="max-height:420px"></div>
+</body></html>
