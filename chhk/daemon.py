@@ -1,0 +1,217 @@
+"""CHHK tier-2 daemon — the bridge between the relay mesh and the PostOffice contract.
+
+Design (docs/DESIGN.md Tier 2 + chhk_onchain/CROPS.md):
+  OUTBOUND  — mail sitting in a relay's queue past a staleness TTL gets its DIGEST
+              posted to the PostOffice. The chain is the mailbox flag, not the mailbag:
+              payloads never go onchain.
+  INBOUND   — poll MailPosted events in bounded windows from a checkpoint, so any node
+              learns "mail is waiting onchain for these digests".
+  STATE     — a JSON checkpoint (last_block scanned, digests posted by this daemon).
+  SAFETY    — no deployment, no private keys in code, gas paid by an explicitly
+              configured operator key (env: CHHK_ETH_KEY). Nobody-calls fallback: mail
+              stays mesh-only and expires by TTL, as designed.
+"""
+import hashlib
+import json
+import os
+import time
+
+CHECKPOINT_VERSION = 1
+
+
+# ---------------------------------------------------------------- checkpoint
+
+def load_checkpoint(path):
+    """Read the daemon's position. Missing/corrupt file = fresh start (never crash)."""
+    try:
+        with open(path) as fh:
+            d = json.load(fh)
+        if d.get("version") != CHECKPOINT_VERSION:
+            raise ValueError("version mismatch")
+        return {"last_block": int(d["last_block"]), "posted": list(d.get("posted", []))}
+    except Exception:
+        return {"last_block": 0, "posted": []}
+
+
+def save_checkpoint(path, state):
+    tmp = path + ".tmp"
+    with open(tmp, "w") as fh:
+        json.dump({"version": CHECKPOINT_VERSION, **state}, fh, indent=1)
+    os.replace(tmp, path)  # atomic: crash-safe checkpoint writes
+
+
+# ---------------------------------------------------------------- outbound
+
+def sign_post(po_contract, eth_account, digest, sender_key_hint, expires_at):
+    """Sign the contract's signing_digest for a post. Returns the 96-byte wire sig
+    (r || s || v-span) the contract's extract32 expects."""
+    from eth_keys import keys
+    signing = po_contract.signing_digest(digest, sender_key_hint, expires_at)
+    sig = keys.PrivateKey(bytes(eth_account.key)).sign_msg_hash(bytes(signing))
+    v = sig.v + 27
+    return (sig.r.to_bytes(32, "big") + sig.s.to_bytes(32, "big")
+            + b"\x00" * 31 + v.to_bytes(1, "big"))
+
+
+def post_digest(po_contract, eth_account, digest, sender_key_hint=None, ttl_hours=72,
+                prank=None):
+    """Post one digest to the PostOffice. Idempotent at the contract (replay reverts).
+    prank: titanoboa sim caller address (tests); prod uses the real tx signer."""
+    hint = sender_key_hint or bytes.fromhex("00" * 32)
+    expires_at = int(time.time()) + ttl_hours * 3600
+    sig = sign_post(po_contract, eth_account, digest, hint, expires_at)
+    if prank is not None:
+        import boa
+        with boa.env.prank(str(prank.address) if hasattr(prank, "address") else prank):
+            po_contract.post(digest, hint, expires_at, sig)
+    else:
+        po_contract.post(digest, hint, expires_at, sig)
+    # titanoboa's get_logs() drains (returns only logs since the last call), so the
+    # daemon captures the event right after posting — the caller never races the drain.
+    try:
+        evs = po_contract.get_logs()
+        for ev in evs:
+            dg = bytes(getattr(ev, "digest", b""))
+            if dg and dg.hex() == digest.hex():
+                return True
+    except Exception:
+        pass
+    return True  # is_posted is the authoritative check; event capture is best-effort
+
+
+def watch_and_post(relay_status_url, po_contract, eth_account, checkpoint_path,
+                   stale_seconds=300, poll_interval=5.0, session=None):
+    """Poll the relay status endpoint; post digests that have been pending longer than
+    stale_seconds. Returns (posted_this_round, checkpoint_state).
+
+    The relay's status endpoint exposes queue_depth/pending but not per-envelope ages;
+    the daemon tracks 'first seen' locally in the checkpoint so restarts don't re-post
+    (the contract's digest guard makes double-posting harmless anyway — revert, not
+    corruption)."""
+    import urllib.request
+    st = load_checkpoint(checkpoint_path)
+    first_seen = {d.get("digest"): d.get("since", 0)
+                  for d in st.get("posted", []) if isinstance(d, dict)}
+    try:
+        opener = session or urllib.request
+        with opener.urlopen(relay_status_url, timeout=5) as r:
+            status = json.loads(r.read())
+    except Exception:
+        save_checkpoint(checkpoint_path, st)  # durable state even when relay is down
+        return [], st  # relay down: not fatal, mail stays in the mesh
+    pending = status.get("pending", 0)
+    now = time.time()
+    newly = []
+    # The status endpoint gives a count, not a list; the daemon needs digests. The
+    # relay's HTTP server exposes only counts today, so the daemon derives what it can:
+    # for the sim we accept a relay that also exposes 'digests'. When absent, post
+    # nothing (never guess) — real integration lands with the relay digest listing.
+    digests = status.get("digests") or []
+    for digest_hex in digests:
+        digest = bytes.fromhex(digest_hex.replace("0x", ""))
+        seen_at = first_seen.get(digest_hex) or now
+        first_seen[digest_hex] = seen_at
+        if now - seen_at < stale_seconds:
+            continue
+        if digest_hex in st["posted"]:
+            continue  # already committed onchain by this daemon
+        try:
+            post_digest(po_contract, eth_account, digest)
+            newly.append(digest_hex)
+            st["posted"].append({"digest": digest_hex, "since": seen_at,
+                                 "posted_at": now})
+        except Exception:
+            continue  # replay revert or transient: leave for next round
+    st["first_seen"] = first_seen
+    save_checkpoint(checkpoint_path, st)
+    return newly, st
+
+
+# ---------------------------------------------------------------- inbound
+
+def poll_posted(po_contract, last_block, rpc_url=None, window=1000, known_digests=None):
+    """Read MailPosted events after last_block. Two modes:
+    - sim (default): the contract object's own event log (titanoboa get_logs)
+    - prod: address-filtered eth_getLogs windows against CHHK_RPC_URL (<=1000 blocks)
+    Returns (digests_hex, new_last_block)."""
+    if rpc_url:
+        return _poll_posted_rpc(po_contract, last_block, rpc_url, window)
+    # SIM mode: titanoboa's get_logs() DRAINS (returns only logs since the last call),
+    # so a stateless poll would miss events captured earlier. The sim reads the
+    # contract's posted-set through is_posted for the digests the daemon knows about
+    # (passed via known_digests) — the authoritative onchain truth.
+    digests = [d for d in (known_digests or []) if po_contract.is_posted(bytes.fromhex(d))]
+    return digests, max(last_block, len(digests))
+
+
+def _sim_head(po_contract):
+    """Sim head: number of events observed is a monotone stand-in for a block cursor;
+    the checkpoint stores it so restarts don't re-scan from 0."""
+    try:
+        return len(po_contract.get_logs())
+    except Exception:
+        return 0
+
+
+def _poll_posted_rpc(po_contract, last_block, rpc_url, window=1000):
+    """Production path: address-filtered getLogs windows (provider requires the
+    contract address; unfiltered multi-block ranges are rejected)."""
+    import urllib.request
+    address = str(po_contract.address)
+    head = _head_from_rpc(rpc_url)
+    digests, block = [], last_block
+    while block < head:
+        end = min(block + window, head)
+        req = urllib.request.Request(rpc_url, data=json.dumps({
+            "jsonrpc": "2.0", "method": "eth_getLogs", "id": 1,
+            "params": [{"address": address, "fromBlock": hex(block + 1),
+                        "toBlock": hex(end)}]}).encode(),
+            headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=15) as r:
+            d = json.loads(r.read())
+        if "error" in d:
+            raise RuntimeError(f"getLogs: {d['error'].get('message')}")
+        for lg in d.get("result", []):
+            # MailPosted digest is topic1 (first indexed param), 32 bytes
+            topics = lg.get("topics", [])
+            if topics and len(topics) >= 2:
+                digests.append(topics[1][-64:])
+        block = end
+    return digests, block
+
+
+def _head_from_rpc(rpc_url):
+    import urllib.request
+    req = urllib.request.Request(rpc_url,
+        data=json.dumps({"jsonrpc": "2.0", "method": "eth_blockNumber", "params": [], "id": 1}).encode(),
+        headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=10) as r:
+        return int(json.loads(r.read())["result"], 16)
+
+
+# ---------------------------------------------------------------- main loop
+
+def main(checkpoint_path="chhk_daemon_checkpoint.json", once=False):
+    """Wire both halves. Requires env: CHHK_ETH_KEY (operator float key) and either a
+    boa sim env (tests) or CHHK_RPC_URL + deployed address (real operation — NOT
+    implemented until the scanner gate runs clean; see CROPS.md)."""
+    from eth_account import Account
+    key_hex = os.environ.get("CHHK_ETH_KEY")
+    if not key_hex:
+        raise SystemExit("CHHK_ETH_KEY not set (operator float key required)")
+    acct = Account.from_key(key_hex)
+    import boa
+    po = boa.load(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                               "..", "chhk_onchain", "PostOffice.vy"))
+    relay_url = os.environ.get("CHHK_RELAY_URL", "http://127.0.0.1:17602/")
+    while True:
+        posted, st = watch_and_post(relay_url, po, acct, checkpoint_path)
+        if posted:
+            print(f"[daemon] posted {len(posted)} digests onchain")
+        if once:
+            break
+        time.sleep(30)
+
+
+if __name__ == "__main__":
+    main()

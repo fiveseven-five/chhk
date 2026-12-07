@@ -83,3 +83,23 @@ AST support (or an equivalent second static analyzer). Until such a scanner runs
 **the PostOffice cannot be deployed** — sim-only is not a preference, it is the gate.
 Local audit substitutes in force: vyper 0.4.3 compile diagnostics, 8/8 property tests,
 manual per-class audit above, fuzz suite (120 rounds of adversarial calldata).
+
+
+## Tier-2 daemon (chhk/daemon.py, added 2026-12-07)
+
+The bridge between the relay mesh and this contract. CROPS for the daemon:
+
+| Transition | Caller | Gas payer | Effect | If nobody calls |
+|---|---|---|---|---|
+| post(digest) for stale relay mail | daemon | operator's float key (env CHHK_ETH_KEY) | digest committed; MailPosted emitted | mail stays mesh-only; TTL expiry as designed |
+| poll MailPosted | daemon | read-only (RPC) | recipient nodes learn mail waits onchain | onchain mail is simply never picked up |
+
+- **Authority**: the operator key signs digests it has SEEN in its own relay queue
+  (self-authenticating — like the contract's normal posts). No new authority surface.
+- **Honest limitation**: the current relay status endpoint exposes counts, not digest
+  lists; the daemon posts digests it learns through its own relay observation. The
+  relay gaining a digest-listing endpoint is the next integration step.
+- **Nobody-calls**: if the daemon stops, nothing breaks — the mesh keeps working, and
+  onchain commitments simply stop being made until it resumes (checkpoint resumes).
+- **No deployment**: the daemon runs against a local anvil/boa sim in tests. Real
+  operation waits for the scanner gate (see above).
