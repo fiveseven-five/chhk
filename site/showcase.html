@@ -1,0 +1,80 @@
+<!doctype html><html><head><meta charset="utf-8"><title>CHHK — The Build</title>
+<style>
+ :root { --ink:#1a1a1a; --paper:#faf8f5; --accent:#0a6b5d; --muted:#6b6b6b; --line:#e5e0d8; --amber:#ffb020; }
+ * { margin:0; padding:0; box-sizing:border-box; }
+ body { font:15px/1.6 -apple-system,sans-serif; color:var(--ink); background:var(--paper); max-width:1000px; margin:0 auto; padding:52px 28px 72px; }
+ h1 { font-size:56px; letter-spacing:-0.03em; line-height:1; margin:12px 0 4px; }
+ h2 { font-size:22px; margin:44px 0 8px; padding-top:22px; border-top:1px solid var(--line); }
+ h3 { font-size:15px; margin:16px 0 6px; }
+ .kicker { font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); }
+ .tag { font-style:italic; font-family:Georgia,serif; color:var(--muted); font-size:19px; }
+ p { margin:10px 0; max-width:66ch; }
+ .muted { color:var(--muted); }
+ table { border-collapse:collapse; width:100%; font-size:13px; margin:10px 0; }
+ td,th { padding:7px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+ th { font-size:10.5px; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); }
+ .grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:12px 0; }
+ .card { border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+ .card h3 { margin-top:0; }
+ a { color:var(--accent); }
+ .stack { border-left:3px solid var(--accent); padding:8px 16px; margin:14px 0; }
+ .layer { margin:8px 0; }
+ .layer b { display:block; }
+ .layer span { color:var(--muted); font-size:13px; }
+ .render img { max-width:100%; height:auto; display:block; border:1px solid var(--line); border-radius:8px; margin:10px 0; }
+ .badges { display:flex; gap:10px; flex-wrap:wrap; margin:10px 0; }
+ .badge { padding:3px 10px; border-radius:99px; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; background:#efece6; }
+ .b-pass { background:#e2efe9; color:var(--accent); }
+ footer { margin-top:56px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:12.5px; }
+</style></head><body>
+<div class="kicker">Portfolio build · Complete through Phase 2.5 · 2026-12-07</div>
+<h1>CHHK</h1>
+<div class="tag">Like the click before you speak on a radio.</div>
+
+<p>A store-and-forward mesh mail protocol for when the internet degrades: signed,
+tamper-evident envelopes between neighbors' nodes, Ethereum as the long-haul post office,
+a $12 desk device that lights up when something is waiting. Built in the open — every
+layer audited, fuzzed, and walked by ten agent personas before it counted as finished.</p>
+
+<h2>The stack</h2>
+<div class="stack">
+ <div class="layer"><b>Tier 0 — Envelope (chhk/envelope.py v1.1)</b><span>Ed25519, domain-separated signing, mandatory verification with no fail-open path. 97-of-98 header byte positions tamper-tested.</span></div>
+ <div class="layer"><b>Tier 1 — Relay (chhk/relay.py)</b><span>UDP store-and-forward. TOFU self-certifying key announcements, key rotation (old key signs its successor), flood-hardened buffers, verify-failure telemetry. Loopback posture.</span></div>
+ <div class="layer"><b>Tier 2 — PostOffice (chhk_onchain/PostOffice.vy)</b><span>Ownerless event-only mail commitment. ecrecover over domain digest. 8/8 property tests in boa/anvil sim. Deployment gated on a Vyper-0.4-capable scanner.</span></div>
+ <div class="layer"><b>The bridge (chhk/daemon.py)</b><span>Relay→chain bridge: watch-and-post with checkpoint resume, relay-down tolerance, hostile-status hardening. 6/6 tests.</span></div>
+ <div class="layer"><b>The notifier (chhk/notifier)</b><span>$11.40 ESP32 + OLED build from a public BOM. Lights when mail waits.</span></div>
+</div>
+
+<h2>Agent surfaces</h2>
+<div class="grid">
+ <div class="card"><h3>chhk-mcp (6 tools)</h3><p class="muted" style="font-size:13px">seal / verify / announce_key / send / check_status / my_key_id. Agents hold persistent Ed25519 keypairs, announce via TOFU, send through relays. Registered in Hermes; live agent mail flow verified end-to-end.</p></div>
+ <div class="card"><h3>The tier-2 daemon</h3><p class="muted" style="font-size:13px">Outbound watch-and-post (staleness TTL, replay-safe), inbound poll (address-filtered RPC windows), atomic checkpoints. The CROPS doc records authority + nobody-calls behavior.</p></div>
+</div>
+
+<h2>The proof work</h2>
+<table>
+<tr><th>Gate</th><th>Result</th></tr>
+<tr><td>Ten-persona agent gauntlet</td><td>10 first-time-user reports + FIXES.md — friction drove a redesign before "finished" (docs/first-ten-users/)</td></tr>
+<tr><td>Dual audit</td><td>Human fuzz (5 batteries: 300 checkpoints, 500 forgeries, 400 MCP verifies, hostile status ×10) × Qwen4 reasoning audit (10 findings → 8 real, fixed) × Duo residual pass (4 more). docs/DUAL-AUDIT-20261207.md</td></tr>
+<tr><td>Fuzz suite</td><td>10/10 — ~122k cases across the envelope/relay lifecycle</td></tr>
+<tr><td>Slither</td><td>Honest verdict documented: 0.11.6 cannot parse Vyper 0.4 AST; interim substitutes recorded in CROPS.md</td></tr>
+</table>
+
+<h2>Brand system</h2>
+<p>The mark is the Morse transmission of C·H·H·K — a 43-unit dot/dash strip beneath the
+wordmark, geometry not lettering. Paper/ink/teal with amber reserved for the waiting-mail
+event. The <a href="/site/brand.html">brand system sheet</a> and the <a href="/site/index.html">one-pager</a> are served here; both are ready for Cloudflare Pages.</p>
+<p><a href="/site/brand.html">Open the brand sheet</a> · <a href="/site/index.html">Open the one-pager</a></p>
+
+<h2>The device</h2>
+<p>Round-2 corrected: screen-led handheld, 52×88×15mm, 128×64 OLED at 42% of face, one
+18mm PTT (35%W = MIL gloved minimum), amber LED in the rim, voice demoted to edge slots.
+Parametric — generated by <code>device_v2.py</code>.</p>
+<div class="render"><img src="/site/findings/strand-d-device-v2.svg" alt="device v2" style="max-height:360px"></div>
+
+<h2>The research wave</h2>
+<p>Five strands, 68 exemplars, every rule carrying a number. The findings dashboard and the
+dual-audit trail are served here: <a href="/site/findings.html">Findings</a>.</p>
+
+<footer>CHHK · public repo fiveseven-five/chhk · envelope v1.1 · every layer test-gated · the dark-emotion start that taught the machinery what Smoke Signal now reclaims as preference.</footer>
+</body></html>
