@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHHK — Brand System v1</title>
+<style>
+  :root { --ink:#1a1a1a; --paper:#faf8f5; --accent:#0a6b5d; --muted:#6b6b6b; --line:#e5e0d8; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font:15px/1.6 -apple-system, "Helvetica Neue", sans-serif; color:var(--ink);
+         background:var(--paper); max-width:920px; margin:0 auto; padding:56px 32px 80px; }
+  h1 { font-size:44px; letter-spacing:-0.03em; margin:8px 0 4px; }
+  h2 { font-size:26px; letter-spacing:-0.01em; margin:64px 0 6px; padding-top:24px; border-top:1px solid var(--line); }
+  .kicker { text-transform:uppercase; letter-spacing:0.14em; font-size:11px; color:var(--muted); }
+  .lede { font-size:19px; line-height:1.55; color:var(--ink); max-width:60ch; margin:12px 0 0; }
+  p { margin:12px 0; max-width:62ch; }
+  .muted { color:var(--muted); }
+  .plate { border:1px solid var(--line); border-radius:10px; padding:36px 32px; margin:16px 0;
+            display:flex; flex-direction:column; gap:18px; align-items:flex-start; }
+  .row { display:flex; gap:32px; flex-wrap:wrap; align-items:flex-end; }
+  .cell { flex:1 1 220px; }
+  .chip { display:inline-block; padding:4px 10px; border-radius:99px; font-size:11px;
+           letter-spacing:0.08em; text-transform:uppercase; }
+  table { border-collapse:collapse; width:100%; font-size:13.5px; margin:12px 0; }
+  td, th { text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:11px; text-transform:uppercase; letter-spacing:0.06em; }
+  .sw { display:inline-block; width:100%; height:64px; border-radius:8px; border:1px solid rgba(0,0,0,.08); }
+  .do-dont { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .card { border:1px solid var(--line); border-radius:10px; padding:20px; }
+  .card h4 { font-size:13px; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:10px; }
+  .no { color:#a33c2f; } .yes { color:var(--accent); }
+  .dark { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  .phone { border:1.5px solid var(--ink); border-radius:28px; padding:14px; width:250px; background:#fff; }
+  .phone .screen { border-radius:18px; background:var(--paper); padding:22px 16px; min-height:330px; }
+  .badge { width:120px; height:120px; border-radius:28px; background:var(--paper); border:1.5px solid var(--ink);
+            display:flex; align-items:center; justify-content:center; flex-direction:column; gap:8px; }
+  .badge.dark-b { background:var(--ink); border-color:var(--ink); }
+  footer { margin-top:72px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:12.5px; }
+  code { font:12.5px SFMono-Regular, Menlo, monospace; background:#efece6; padding:1px 5px; border-radius:4px; }
+</style>
+</head>
+<body>
+  <div class="kicker">Brand System · v1.0 · 2026-12-07</div>
+  <h1>CHHK</h1>
+  <p class="lede">The identity: a radio handshake. Clicks before voice — the brand <em>sounds</em> before it speaks.
+  Everything derives from the protocol's own call sign: <strong>C·H·H·K in Morse</strong>, rendered as a
+  timed dot-dash strip that doubles as the logo mark.</p>
+
+  <h2>The mark</h2>
+  <p>The wordmark always carries the Morse strip beneath it — the literal transmission of the name.
+  The strip is the logo. It works at every size because it is geometry, not lettering.</p>
+  <div class="plate">
+    <div style="font-weight:800;font-size:96px;letter-spacing:-0.03em;line-height:1">CHHK</div>
+    <svg xmlns="http://www.w3.org/2000/svg" width="688" height="28" viewBox="0 0 344 14" preserveAspectRatio="none"><rect x="0" y="0" width="24" height="14" rx="3" fill="#1a1a1a"/><rect x="32" y="0" width="8" height="14" rx="3" fill="#1a1a1a"/><rect x="48" y="0" width="24" height="14" rx="3" fill="#1a1a1a"/><rect x="80" y="0" width="8" height="14" rx="3" fill="#1a1a1a"/><rect x="112" y="0" width="8" height="14" rx="3" fill="#1a1a1a"/><rect x="128" y="0" width="8" height="14" rx="3" fill="#1a1a1a"/><rect x="144" y="0" width="8" height="14" rx="3" fill="#1a1a1a"/><rect x="160" y="0" width="8" height="14" rx="3" fill="#1a1a1a"/><rect x="192" y="0" width="8" height="14" rx="3" fill="#1a1a1a"/><rect x="208" y="0" width="8" height="14" rx="3" fill="#1a1a1a"/><rect x="224" y="0" width="8" height="14" rx="3" fill="#1a1a1a"/><rect x="240" y="0" width="8" height="14" rx="3" fill="#1a1a1a"/><rect x="272" y="0" width="24" height="14" rx="3" fill="#1a1a1a"/><rect x="304" y="0" width="8" height="14" rx="3" fill="#1a1a1a"/><rect x="320" y="0" width="24" height="14" rx="3" fill="#1a1a1a"/><rect x="352" y="0" width="8" height="14" rx="3" fill="#1a1a1a"/></svg>
+    <p class="muted" style="margin:0">Primary lockup — wordmark + strip, ink on paper</p>
+  </div>
+  <div class="row">
+    <div class="cell plate" style="align-items:center">
+      <div style="font-weight:800;font-size:44px;letter-spacing:-0.02em;line-height:1">CHHK</div>
+      <svg xmlns="http://www.w3.org/2000/svg" width="344" height="14" viewBox="0 0 344 14" preserveAspectRatio="none"><rect x="0" y="0" width="24" height="14" rx="3" fill="#1a1a1a"/><rect x="32" y="0" width="8" height="14" rx="3" fill="#1a1a1a"/><rect x="48" y="0" width="24" height="14" rx="3" fill="#1a1a1a"/><rect x="80" y="0" width="8" height="14" rx="3" fill="#1a1a1a"/><rect x="112" y="0" width="8" height="14" rx="3" fill="#1a1a1a"/><rect x="128" y="0" width="8" height="14" rx="3" fill="#1a1a1a"/><rect x="144" y="0" width="8" height="14" rx="3" fill="#1a1a1a"/><rect x="160" y="0" width="8" height="14" rx="3" fill="#1a1a1a"/><rect x="192" y="0" width="8" height="14" rx="3" fill="#1a1a1a"/><rect x="208" y="0" width="8" height="14" rx="3" fill="#1a1a1a"/><rect x="224" y="0" width="8" height="14" rx="3" fill="#1a1a1a"/><rect x="240" y="0" width="8" height="14" rx="3" fill="#1a1a1a"/><rect x="272" y="0" width="24" height="14" rx="3" fill="#1a1a1a"/><rect x="304" y="0" width="8" height="14" rx="3" fill="#1a1a1a"/><rect x="320" y="0" width="24" height="14" rx="3" fill="#1a1a1a"/><rect x="352" y="0" width="8" height="14" rx="3" fill="#1a1a1a"/></svg>
+      <span class="muted">Secondary — 44px</span>
+    </div>
+    <div class="cell plate" style="align-items:center">
+      <div style="font-weight:800;font-size:22px;letter-spacing:0;line-height:1">CHHK</div>
+      <svg xmlns="http://www.w3.org/2000/svg" width="344" height="14" viewBox="0 0 344 14" preserveAspectRatio="none"><rect x="0" y="0" width="24" height="14" rx="3" fill="#0a6b5d"/><rect x="32" y="0" width="8" height="14" rx="3" fill="#0a6b5d"/><rect x="48" y="0" width="24" height="14" rx="3" fill="#0a6b5d"/><rect x="80" y="0" width="8" height="14" rx="3" fill="#0a6b5d"/><rect x="112" y="0" width="8" height="14" rx="3" fill="#0a6b5d"/><rect x="128" y="0" width="8" height="14" rx="3" fill="#0a6b5d"/><rect x="144" y="0" width="8" height="14" rx="3" fill="#0a6b5d"/><rect x="160" y="0" width="8" height="14" rx="3" fill="#0a6b5d"/><rect x="192" y="0" width="8" height="14" rx="3" fill="#0a6b5d"/><rect x="208" y="0" width="8" height="14" rx="3" fill="#0a6b5d"/><rect x="224" y="0" width="8" height="14" rx="3" fill="#0a6b5d"/><rect x="240" y="0" width="8" height="14" rx="3" fill="#0a6b5d"/><rect x="272" y="0" width="24" height="14" rx="3" fill="#0a6b5d"/><rect x="304" y="0" width="8" height="14" rx="3" fill="#0a6b5d"/><rect x="320" y="0" width="24" height="14" rx="3" fill="#0a6b5d"/><rect x="352" y="0" width="8" height="14" rx="3" fill="#0a6b5d"/></svg>
+      <span class="muted">Compact — 22px, accent strip</span>
+    </div>
+  </div>
+  <p class="muted">Strip construction: 15 elements — 3 dashes + 4 dots per letter (C&nbsp;−·−·, H&nbsp;···· ×2, K&nbsp;−·−),
+  dot = 1 unit, dash = 3, intra-letter gap 1, inter-letter gap 3. Total 43 units wide. Rendered as
+  <code>&lt;rect&gt;</code> geometry — one inline SVG, no font dependency, scales losslessly.</p>
+
+  <h2>Palette</h2>
+  <p>Warm paper, near-black ink, one deep teal accent. The amber exists for one job only:
+  the notifier's waiting-mail LED. If amber appears anywhere else, it's wrong.</p>
+  <div class="row" style="flex-wrap:wrap">
+    <div class="cell" style="min-width:180px"><div class="sw" style="background:#faf8f5"></div><b>#FAF8F5</b> · Paper<br><span class="muted">default surface</span></div>
+    <div class="cell"><div class="sw" style="background:#1a1a1a"></div><b>#1A1A1A</b> · Ink<br><span class="muted">text, wordmark</span></div>
+    <div class="cell"><div class="sw" style="background:#0a6b5d"></div><b>#0A6B5D</b> · Accent<br><span class="muted">links, strips, states</span></div>
+    <div class="cell"><div class="sw" style="background:#ffb020"></div><b>#FFB020</b> · Beacon<br><span class="muted">LED / waiting-mail only</span></div>
+  </div>
+
+  <h2>On dark</h2>
+  <p>The strip inverts to paper on ink. One reversal only — no gradients, no glows.</p>
+  <div class="plate dark">
+    <div style="font-weight:800;font-size:72px;letter-spacing:-0.03em;line-height:1">CHHK</div>
+    <svg xmlns="http://www.w3.org/2000/svg" width="688" height="28" viewBox="0 0 344 14" preserveAspectRatio="none"><rect x="0" y="0" width="24" height="14" rx="3" fill="#faf8f5"/><rect x="32" y="0" width="8" height="14" rx="3" fill="#faf8f5"/><rect x="48" y="0" width="24" height="14" rx="3" fill="#faf8f5"/><rect x="80" y="0" width="8" height="14" rx="3" fill="#faf8f5"/><rect x="112" y="0" width="8" height="14" rx="3" fill="#faf8f5"/><rect x="128" y="0" width="8" height="14" rx="3" fill="#faf8f5"/><rect x="144" y="0" width="8" height="14" rx="3" fill="#faf8f5"/><rect x="160" y="0" width="8" height="14" rx="3" fill="#faf8f5"/><rect x="192" y="0" width="8" height="14" rx="3" fill="#faf8f5"/><rect x="208" y="0" width="8" height="14" rx="3" fill="#faf8f5"/><rect x="224" y="0" width="8" height="14" rx="3" fill="#faf8f5"/><rect x="240" y="0" width="8" height="14" rx="3" fill="#faf8f5"/><rect x="272" y="0" width="24" height="14" rx="3" fill="#faf8f5"/><rect x="304" y="0" width="8" height="14" rx="3" fill="#faf8f5"/><rect x="320" y="0" width="24" height="14" rx="3" fill="#faf8f5"/><rect x="352" y="0" width="8" height="14" rx="3" fill="#faf8f5"/></svg>
+    <span style="color:#9a9a9a">Terminal / dark-mode lockup</span>
+  </div>
+
+  <h2>Voice</h2>
+  <table>
+    <tr><th>Principle</th><th>Sound</th></tr>
+    <tr><td>Radio, not chat</td><td>"Minutes to days. Never pretend to be chat." Short declaratives. No exclamation marks.</td></tr>
+    <tr><td>Operator, not user</td><td>People who run nodes are <em>operators</em>. Correspondents, never "users".</td></tr>
+    <tr><td>Quiet confidence</td><td>State the mechanism, never the hype. "Verification is mandatory" — not "bank-grade security".</td></tr>
+    <tr><td>Degradation-honest</td><td>The product's premise is a degraded internet. Say so plainly; don't dress it up.</td></tr>
+  </table>
+  <div class="do-dont">
+    <div class="card"><h4 class="yes">Writes</h4>"Mail waits onchain until a node picks it up." / "Like the click before you speak on a radio." / "Verify everything."</div>
+    <div class="card"><h4 class="no">Never writes</h4>"Revolutionary decentralized messaging!" / "Users love CHHK." / "Unbreakable, military-grade, bulletproof."</div>
+  </div>
+
+  <h2>Applications</h2>
+  <div class="row" style="align-items:flex-start">
+    <div class="phone">
+      <div class="screen">
+        <div style="font-weight:800;font-size:26px;letter-spacing:-0.02em">CHHK</div>
+        <svg xmlns="http://www.w3.org/2000/svg" width="196" height="9" viewBox="0 0 344 14"><rect x="0" y="0" width="24" height="14" rx="3" fill="#0a6b5d"/><rect x="32" y="0" width="8" height="14" rx="3" fill="#0a6b5d"/><rect x="48" y="0" width="24" height="14" rx="3" fill="#0a6b5d"/><rect x="80" y="0" width="8" height="14" rx="3" fill="#0a6b5d"/><rect x="112" y="0" width="8" height="14" rx="3" fill="#0a6b5d"/><rect x="128" y="0" width="8" height="14" rx="3" fill="#0a6b5d"/><rect x="144" y="0" width="8" height="14" rx="3" fill="#0a6b5d"/><rect x="160" y="0" width="8" height="14" rx="3" fill="#0a6b5d"/><rect x="192" y="0" width="8" height="14" rx="3" fill="#0a6b5d"/><rect x="208" y="0" width="8" height="14" rx="3" fill="#0a6b5d"/><rect x="224" y="0" width="8" height="14" rx="3" fill="#0a6b5d"/><rect x="240" y="0" width="8" height="14" rx="3" fill="#0a6b5d"/><rect x="272" y="0" width="24" height="14" rx="3" fill="#0a6b5d"/><rect x="304" y="0" width="8" height="14" rx="3" fill="#0a6b5d"/><rect x="320" y="0" width="24" height="14" rx="3" fill="#0a6b5d"/></svg>
+        <p style="font-size:13px;margin:16px 0 6px"><b>2 items waiting</b></p>
+        <p style="font-size:12px;color:var(--muted);margin:0 0 14px">last hop via node-7 · 4h ago</p>
+        <div style="border-top:1px solid var(--line);padding:10px 0;font-size:13px">▸ sealed envelope · 212 B</div>
+        <div style="border-top:1px solid var(--line);padding:10px 0;font-size:13px">▸ sealed envelope · 88 B</div>
+        <div style="border-top:1px solid var(--line);padding:10px 0;font-size:12px;color:var(--muted)">TTL 62h · Tier 2 committed</div>
+      </div>
+    </div>
+    <div>
+      <div class="badge" style="margin-bottom:16px">
+        <div style="font-weight:800;font-size:26px;letter-spacing:-0.02em">CHHK</div>
+        <svg xmlns="http://www.w3.org/2000/svg" width="80" height="4" viewBox="0 0 344 14" preserveAspectRatio="none"><rect x="0" y="0" width="24" height="14" rx="3" fill="#0a6b5d"/><rect x="32" y="0" width="8" height="14" rx="3" fill="#0a6b5d"/><rect x="48" y="0" width="24" height="14" rx="3" fill="#0a6b5d"/><rect x="80" y="0" width="8" height="14" rx="3" fill="#0a6b5d"/><rect x="112" y="0" width="8" height="14" rx="3" fill="#0a6b5d"/><rect x="128" y="0" width="8" height="14" rx="3" fill="#0a6b5d"/><rect x="144" y="0" width="8" height="14" rx="3" fill="#0a6b5d"/><rect x="160" y="0" width="8" height="14" rx="3" fill="#0a6b5d"/><rect x="192" y="0" width="8" height="14" rx="3" fill="#0a6b5d"/><rect x="208" y="0" width="8" height="14" rx="3" fill="#0a6b5d"/><rect x="224" y="0" width="8" height="14" rx="3" fill="#0a6b5d"/><rect x="240" y="0" width="8" height="14" rx="3" fill="#0a6b5d"/><rect x="272" y="0" width="24" height="14" rx="3" fill="#0a6b5d"/><rect x="304" y="0" width="8" height="14" rx="3" fill="#0a6b5d"/><rect x="320" y="0" width="24" height="14" rx="3" fill="#0a6b5d"/><rect x="352" y="0" width="8" height="14" rx="3" fill="#0a6b5d"/></svg>
+      </div>
+      <div class="badge dark-b" style="margin-bottom:16px">
+        <div style="font-weight:800;font-size:26px;letter-spacing:-0.02em;color:#faf8f5">CHHK</div>
+        <svg xmlns="http://www.w3.org/2000/svg" width="80" height="4" viewBox="0 0 344 14" preserveAspectRatio="none"><rect x="0" y="0" width="24" height="14" rx="3" fill="#faf8f5"/><rect x="32" y="0" width="8" height="14" rx="3" fill="#faf8f5"/><rect x="48" y="0" width="24" height="14" rx="3" fill="#faf8f5"/><rect x="80" y="0" width="8" height="14" rx="3" fill="#faf8f5"/><rect x="112" y="0" width="8" height="14" rx="3" fill="#faf8f5"/><rect x="128" y="0" width="8" height="14" rx="3" fill="#faf8f5"/><rect x="144" y="0" width="8" height="14" rx="3" fill="#faf8f5"/><rect x="160" y="0" width="8" height="14" rx="3" fill="#faf8f5"/><rect x="192" y="0" width="8" height="14" rx="3" fill="#faf8f5"/><rect x="208" y="0" width="8" height="14" rx="3" fill="#faf8f5"/><rect x="224" y="0" width="8" height="14" rx="3" fill="#faf8f5"/><rect x="240" y="0" width="8" height="14" rx="3" fill="#faf8f5"/><rect x="272" y="0" width="24" height="14" rx="3" fill="#faf8f5"/><rect x="304" y="0" width="8" height="14" rx="3" fill="#faf8f5"/><rect x="320" y="0" width="24" height="14" rx="3" fill="#faf8f5"/><rect x="352" y="0" width="8" height="14" rx="3" fill="#faf8f5"/></svg>
+      </div>
+      <p class="muted" style="max-width:260px">App icon / favicon: wordmark + strip inside the rounded square. Legible at 32&nbsp;px because the strip is 4&nbsp;px geometry.</p>
+    </div>
+    <div class="card" style="flex:1;min-width:240px">
+      <h4>Notifier face</h4>
+      <div style="background:#111;border-radius:8px;padding:14px;color:#e8e4dc;font-family:Menlo,monospace;font-size:11px;line-height:1.7">
+        CHHK&nbsp;&nbsp;<svg xmlns="http://www.w3.org/2000/svg" width="56" height="5" viewBox="0 0 344 14" preserveAspectRatio="none"><rect x="0" y="0" width="24" height="14" rx="3" fill="#ffb020"/><rect x="32" y="0" width="8" height="14" rx="3" fill="#ffb020"/><rect x="48" y="0" width="24" height="14" rx="3" fill="#ffb020"/><rect x="80" y="0" width="8" height="14" rx="3" fill="#ffb020"/><rect x="112" y="0" width="8" height="14" rx="3" fill="#ffb020"/><rect x="128" y="0" width="8" height="14" rx="3" fill="#ffb020"/><rect x="144" y="0" width="8" height="14" rx="3" fill="#ffb020"/><rect x="160" y="0" width="8" height="14" rx="3" fill="#ffb020"/><rect x="192" y="0" width="8" height="14" rx="3" fill="#ffb020"/><rect x="208" y="0" width="8" height="14" rx="3" fill="#ffb020"/><rect x="224" y="0" width="8" height="14" rx="3" fill="#ffb020"/><rect x="240" y="0" width="8" height="14" rx="3" fill="#ffb020"/><rect x="272" y="0" width="24" height="14" rx="3" fill="#ffb020"/><rect x="304" y="0" width="8" height="14" rx="3" fill="#ffb020"/><rect x="320" y="0" width="24" height="14" rx="3" fill="#ffb020"/><rect x="352" y="0" width="8" height="14" rx="3" fill="#ffb020"/></svg><br>
+        <span style="color:#888">pending&nbsp;2&nbsp;&nbsp;ttl&nbsp;62h</span><br>
+        <span style="color:#888">tier2&nbsp;committed</span>
+      </div>
+      <p class="muted" style="margin-top:10px">The OLED renders the strip in amber when mail waits — the logo <em>is</em> the status light. Ink when idle.</p>
+    </div>
+  </div>
+
+  <h2>Motion — "the handshake"</h2>
+  <p>One motion motif everywhere: elements arrive as sequential clicks, left to right, exactly like
+  the strip being transmitted. 60&nbsp;ms per unit, 40&nbsp;ms ease-out. Nothing bounces, nothing fades
+  in from blur. Feels like a radio key, not a web app.</p>
+  <div class="plate">
+    <div id="anim" style="position:relative;height:28px;width:344px;max-width:100%"></div>
+    <button onclick="play()" style="border:1.5px solid var(--ink);background:none;padding:8px 20px;border-radius:99px;font-weight:600;cursor:pointer">Replay the handshake</button>
+  </div>
+  <script>
+    const letters = [["-", ".", "-", "."], [".", ".", ".", "."], [".", ".", ".", "."], ["-", ".", "-", "."]];
+    const U = 14, H = 28;
+    function build() {
+      const host = document.getElementById("anim");
+      host.innerHTML = "";
+      let t = 0;
+      letters.forEach((letter, li) => {
+        letter.forEach((el, ei) => {
+          const w = (el === "-" ? 3 : 1) * U;
+          if (ei > 0) t += U;
+          const d = document.createElement("div");
+          d.style.cssText = `position:absolute;left:0;height:${H}px;width:${w}px;border-radius:4px;background:#0a6b5d;opacity:0;transform:translateX(${t}px)`;
+          d.animate([{opacity:0}, {opacity:1}], {duration:60, delay:t*0.6, fill:"forwards"});
+          host.appendChild(d);
+          t += w;
+        });
+        if (li < letters.length - 1) t += 3 * U;
+      });
+    }
+    function play() { build(); }
+    build();
+  </script>
+
+  <h2>Usage rules</h2>
+  <div class="do-dont">
+    <div class="card"><h4 class="yes">Do</h4>
+      Wordmark set tight (−0.03em), strip directly beneath with a gap of 12% of type size.<br>
+      Strip color = accent or ink, never both at once.<br>
+      Minimum size: 16px type / 4px strip.<br>
+      Amber only for waiting-mail state.
+    </div>
+    <div class="card"><h4 class="no">Don't</h4>
+      Don't set the wordmark in any other weight than 800.<br>
+      Don't add serifs, shadows, or outlines.<br>
+      Don't recolor the strip per-page — it's a call sign, not a decoration.<br>
+      Don't animate the strip except as the handshake motif.
+    </div>
+  </div>
+
+  <footer>CHHK Brand System v1.0 · 2026-12-07 · strips are inline SVG geometry; the handshake timing (60ms/unit) is the spec, not a suggestion.</footer>
+</body>
+</html>
