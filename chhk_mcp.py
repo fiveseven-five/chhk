@@ -50,7 +50,9 @@ def _get_priv():
     """Load or create this agent's persistent keypair."""
     if os.path.exists(_KEYFILE):
         priv_hex = open(_KEYFILE).read().strip()
-        raw = bytes.fromhex(priv_hex)
+        if len(priv_hex) != 64:
+            raise RuntimeError(f"agent keyfile corrupt ({len(priv_hex)} hex chars, want 64) — delete {_KEYFILE} to regenerate")
+        raw = bytes.fromhex(priv_hex)  # ValueError propagates: corrupt keyfile is fatal
     else:
         raw = Ed25519PrivateKey.generate().private_bytes(
             Encoding.Raw, PrivateFormat.Raw, NoEncryption())
@@ -74,6 +76,8 @@ def _send_udp(data, relay_host, relay_port):
 
 
 def seal(msg: str, recipient_key_hash: str, ttl_hours: int = 72) -> str:
+    if not (1 <= ttl_hours <= 24 * 365):
+        return json.dumps({"error": "ttl_hours must be 1..8760"})
     priv = _get_priv()
     pub = _pub(priv)
     try:

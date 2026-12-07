@@ -14,7 +14,8 @@ class Relay:
                  backoff_max=2.0, ttl_hours=24, hops_max=8, keydir=None):
         self.port = port
         self.peers = list(peers)
-        self.seen = set()
+        from collections import OrderedDict
+        self.seen = OrderedDict()  # insertion-ordered: eviction drops the OLDEST seen
         self.queue = []
         self.seen_max = seen_max
         self.lock = threading.Lock()
@@ -107,11 +108,15 @@ class Relay:
             with self.lock:
                 if key in self.seen:
                     continue
-                self.seen.add(key)
+                self.seen[key] = True
                 if len(self.seen) > self.seen_max:
-                    self.seen = set(sorted(self.seen)[-self.seen_max // 2:])
+                    # drop the OLDEST seen entries (insertion order), keep half
+                    while len(self.seen) > self.seen_max // 2:
+                        self.seen.popitem(last=False)
                 self.queue.append((d, data))
-            self._forward(data)
+                if len(self.queue) > self.seen_max:  # bound memory under floods
+                    self.queue.pop(0)
+            threading.Thread(target=self._forward, args=(data,), daemon=True).start()
 
     def _forward(self, data):
         """Re-broadcast to peers with exponential backoff between sends."""

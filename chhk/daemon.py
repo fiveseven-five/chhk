@@ -26,11 +26,20 @@ def load_checkpoint(path):
     try:
         with open(path) as fh:
             d = json.load(fh)
-        if d.get("version") != CHECKPOINT_VERSION:
+        if not isinstance(d, dict) or d.get("version") != CHECKPOINT_VERSION:
             raise ValueError("version mismatch")
-        return {"last_block": int(d["last_block"]), "posted": list(d.get("posted", []))}
+        lb = int(d["last_block"])
+        if lb < 0:
+            raise ValueError("negative block")
+        posted = d.get("posted", [])
+        if not isinstance(posted, list):
+            raise ValueError("posted not a list")
+        fs = d.get("first_seen") or {}
+        if not isinstance(fs, dict):
+            fs = {}
+        return {"last_block": lb, "posted": posted, "first_seen": fs}
     except Exception:
-        return {"last_block": 0, "posted": []}
+        return {"last_block": 0, "posted": [], "first_seen": {}}
 
 
 def save_checkpoint(path, state):
@@ -76,7 +85,12 @@ def post_digest(po_contract, eth_account, digest, sender_key_hint=None, ttl_hour
                 return True
     except Exception:
         pass
-    return True  # is_posted is the authoritative check; event capture is best-effort
+    # Do NOT claim success on hope: verify the contract actually holds the digest.
+    # (Qwen4 audit finding: unconditional True marked unlanded digests as committed.)
+    try:
+        return bool(po_contract.is_posted(digest))
+    except Exception:
+        return False
 
 
 def watch_and_post(relay_status_url, po_contract, eth_account, checkpoint_path,
@@ -90,8 +104,11 @@ def watch_and_post(relay_status_url, po_contract, eth_account, checkpoint_path,
     corruption)."""
     import urllib.request
     st = load_checkpoint(checkpoint_path)
-    first_seen = {d.get("digest"): d.get("since", 0)
-                  for d in st.get("posted", []) if isinstance(d, dict)}
+    first_seen = dict(st.get("first_seen") or {})  # survive restarts (audit fix)
+    # seeded from posted entries too (older checkpoints predate first_seen persistence)
+    for d in st.get("posted", []):
+        if isinstance(d, dict) and d.get("digest") and d.get("since") is not None:
+            first_seen.setdefault(d["digest"], d["since"])
     try:
         opener = session or urllib.request
         with opener.urlopen(relay_status_url, timeout=5) as r:
@@ -124,8 +141,8 @@ def watch_and_post(relay_status_url, po_contract, eth_account, checkpoint_path,
         first_seen[digest_hex] = seen_at
         if now - seen_at < stale_seconds:
             continue
-        if digest_hex in st["posted"]:
-            continue  # already committed onchain by this daemon
+        if any(isinstance(e, dict) and e.get("digest") == digest_hex for e in st["posted"]):
+            continue  # already committed onchain by this daemon (posted entries are dicts)
         try:
             post_digest(po_contract, eth_account, digest)
             newly.append(digest_hex)
@@ -152,7 +169,9 @@ def poll_posted(po_contract, last_block, rpc_url=None, window=1000, known_digest
     # contract's posted-set through is_posted for the digests the daemon knows about
     # (passed via known_digests) — the authoritative onchain truth.
     digests = [d for d in (known_digests or []) if po_contract.is_posted(bytes.fromhex(d))]
-    return digests, max(last_block, len(digests))
+    head = _sim_head(po_contract)
+    # cursor = actual sim block head (a digest COUNT is not a block number — audit fix)
+    return digests, max(last_block, head)
 
 
 def _sim_head(po_contract):
@@ -183,10 +202,16 @@ def _poll_posted_rpc(po_contract, last_block, rpc_url, window=1000):
         if "error" in d:
             raise RuntimeError(f"getLogs: {d['error'].get('message')}")
         for lg in d.get("result", []):
-            # MailPosted digest is topic1 (first indexed param), 32 bytes
+            # MailPosted has NO indexed params: topic0 = event sig, all fields ABI-
+            # encoded in `data`. The old code read topics[1], which never exists for
+            # this event — production inbound would have parsed nothing. (Qwen4 audit.)
             topics = lg.get("topics", [])
-            if topics and len(topics) >= 2:
-                digests.append(topics[1][-64:])
+            if len(topics) >= 1 and topics[0][-64:] == "25ebb7a2b96897184395b3bba361bde40212124a078199275da24cd00898b71d"[-64:]:
+                data_hex = (lg.get("data") or "0x")
+                if data_hex.startswith("0x"):
+                    data_hex = data_hex[2:]
+                if len(data_hex) >= 64:  # digest = first bytes32 of the encoded data
+                    digests.append(data_hex[:64])
         block = end
     return digests, block
 

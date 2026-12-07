@@ -103,3 +103,15 @@ The bridge between the relay mesh and this contract. CROPS for the daemon:
   onchain commitments simply stop being made until it resumes (checkpoint resumes).
 - **No deployment**: the daemon runs against a local anvil/boa sim in tests. Real
   operation waits for the scanner gate (see above).
+
+## Dual-audit findings on the contract itself (2026-12-07, Qwen4 + human fuzz)
+
+- **posted-set never shrinks** [med, accepted tradeoff]: any caller can post arbitrary
+  digests, each stored forever in `posted[bytes32]`. Ownerless means no purge authority;
+  mitigation is economic (32 gas-paid bytes per entry) not code. Revisit if a real
+  testnet shows griefing viability.
+- **ECDSA malleability** [low, accepted]: `ecrecover` accepts non-canonical `s`; a
+  malleated signature commits the SAME digest, so `posted[digest]` is already true and
+  the replay guard absorbs it. No state divergence possible.
+- **uint32 expiry** [low, documented]: expires_at overflows in 2106 — acceptable for a
+  mail commitment whose useful lifetime is months.
