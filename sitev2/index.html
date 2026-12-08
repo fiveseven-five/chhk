@@ -112,7 +112,7 @@
         <a class="text-link" href="#devices">Meet the devices <span aria-hidden="true">↓</span></a>
       </div>
 
-      <p class="hero-fact">Envelope v1.1 · 1,210 adversarial cases · zero forgeries accepted</p>
+      <p class="hero-fact">Envelope v1.1 · 16,600+ adversarial cases · zero forgeries accepted</p>
     </div>
 
     <figure class="hero-device">
@@ -197,7 +197,7 @@
       <article class="tier reveal">
         <h3>Relay</h3>
         <p>A neighbour’s node holds the envelope, checks the seal, and passes it on. Duplicates die by hash. TTL is the deadline; the next neighbour is the route.</p>
-        <p class="tier-spec">UDP. SHA-256 dedupe. Eight hops maximum.</p>
+        <p class="tier-spec">UDP. SHA-256 dedupe. Eight hops, checked at every relay.</p>
       </article>
       <article class="tier reveal">
         <h3>Post office</h3>
@@ -580,7 +580,7 @@
         <h3>Audit <span>audited 2026-12-07</span></h3>
         <dl>
           <div><dt>Fuzz batteries</dt><dd>five, clean after fixes</dd></div>
-          <div><dt>Adversarial cases</dt><dd>1,210+</dd></div>
+          <div><dt>Adversarial cases</dt><dd>16,600+</dd></div>
           <div><dt>Forgeries accepted</dt><dd>zero</dd></div>
           <div><dt>Findings</dt><dd>ten raised, eight real, all fixed</dd></div>
           <div><dt>Dependencies</dt><dd>cryptography, pytest</dd></div>
