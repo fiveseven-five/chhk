@@ -7,7 +7,9 @@ Tools:
   verify(envelope_hex) -> parsed + verification result (mandatory verify)
   announce_key(relay_host, relay_port) -> sends the self-certifying announcement
   send(envelope_hex, relay_host, relay_port) -> UDP delivery to a relay
-  check_status(relay_host, relay_port) -> relay status JSON
+  send_voice(path|data_hex, recipient_key_hash, relay_host, relay_port) ->
+      chunk + seal + send a whole voice mail in one call (VOICE-SPEC v0)
+  check_status(relay_host, relay_port) -> relay status JSON (+ voice note)
   my_key_id() -> this agent's key id (sha256 of its public key)
 
 Run: python3 chhk_mcp.py        (stdio MCP server)
@@ -38,7 +40,7 @@ server = MCPServer(
                  "its own Ed25519 keypair (auto-generated, persisted beside this "
                  "server). Verification is mandatory; the mesh is trust-on-first-use "
                  "via self-certifying announcements."),
-    version="0.1.0",
+    version="0.2.0",
 )
 
 _STATE = os.path.join(CHHK_DIR, ".chhk-mcp-state")
@@ -125,14 +127,127 @@ def send(envelope_hex: str, relay_host: str, relay_port: int) -> str:
     return json.dumps({"sent": len(env), "to": f"{relay_host}:{relay_port}"})
 
 
+VOICE_NOTE = {
+    "flag": "0x04",
+    "tool": "send_voice",
+    "payload": "VOIC + codec + chunk_index + chunk_total + total_bytes + session_id + frame",
+    "note": ("voice rides as a payload type of ordinary signed mail; each chunk "
+             "verifies on its own and reassembles by index. Loss -> VOICE-NACK."),
+}
+
+
 def check_status(relay_host: str, relay_port: int) -> str:
     import urllib.request
     try:
         with urllib.request.urlopen(f"http://{relay_host}:{int(relay_port) + 1}/status",
                                     timeout=5) as r:
-            return r.read().decode()
+            body = r.read().decode()
     except Exception as e:
-        return json.dumps({"error": f"relay unreachable: {e}"})
+        return json.dumps({"error": f"relay unreachable: {e}", "voice": VOICE_NOTE})
+    try:
+        status = json.loads(body)
+    except ValueError:
+        return json.dumps({"relay_raw": body, "voice": VOICE_NOTE})
+    if isinstance(status, dict):
+        status.setdefault("voice", VOICE_NOTE)
+        return json.dumps(status)
+    return json.dumps({"relay": status, "voice": VOICE_NOTE})
+
+
+def _read_voice_source(path, data_hex):
+    """Return (audio_bytes, meta). WAV is unwrapped with the stdlib wave module
+    (headers stripped, PCM frames kept); anything else is treated as raw
+    Opus/PCM. This tool does NOT transcode — the caller picks the codec."""
+    if data_hex:
+        try:
+            return bytes.fromhex(data_hex.replace("0x", "")), {"source": "hex"}
+        except ValueError:
+            raise ValueError("data_hex must be hex")
+    path = os.path.expanduser(os.path.expandvars(path))
+    with open(path, "rb") as fh:
+        blob = fh.read()
+    if blob[:4] == b"RIFF" and blob[8:12] == b"WAVE":
+        import io
+        import wave
+        with wave.open(io.BytesIO(blob), "rb") as w:
+            meta = {"source": "wav", "sample_rate": w.getframerate(),
+                    "channels": w.getnchannels(), "sample_width": w.getsampwidth(),
+                    "frames": w.getnframes()}
+            if meta["channels"] != 1:
+                raise ValueError(
+                    f"WAV has {meta['channels']} channels; CHHK voice is mono — "
+                    "downmix to mono before sending")
+            return w.readframes(w.getnframes()), meta
+    return blob, {"source": "raw", "path": path}
+
+
+def send_voice(path: str = "", recipient_key_hash: str = "",
+               relay_host: str = "127.0.0.1", relay_port: int = 9000,
+               data_hex: str = "", codec: int = 1,
+               chunk_bytes: int = 400, ttl_hours: int = 72,
+               check: bool = True) -> str:
+    """Chunk raw audio (or a WAV file), seal every chunk as VOICE mail, send all.
+
+    Provide either `path` (wav/pcm file) or `data_hex` (raw bytes hex).
+    Returns per-session counts, digests, and (check=True) relay status after send.
+    """
+    try:
+        ttl_hours = int(ttl_hours)
+        if not (1 <= ttl_hours <= 24 * 365):
+            return json.dumps({"error": "ttl_hours must be 1..8760"})
+        chunk_bytes = int(chunk_bytes)
+        if not (1 <= chunk_bytes <= 1024):
+            return json.dumps({"error": "chunk_bytes must be 1..1024"})
+        if codec not in env_mod.VOICE_CODECS:
+            return json.dumps({"error": "codec must be 1 (opus 16k) or 2 (mulaw 8k)"})
+        rkh = bytes.fromhex(recipient_key_hash.replace("0x", ""))
+        if len(rkh) != 32:
+            return json.dumps({"error": "recipient_key_hash must be 32 bytes hex"})
+        if not path and not data_hex:
+            return json.dumps({"error": "provide path (wav/pcm file) or data_hex"})
+        data, meta = _read_voice_source(path, data_hex)
+    except Exception as e:  # bad wav/hex/path must never crash the tool
+        return json.dumps({"error": f"{type(e).__name__}: {e}"})
+    if not data:
+        return json.dumps({"error": "voice source is empty"})
+    warm = None
+    if meta.get("source") == "wav":
+        want = 16000 if codec == env_mod.CODEC_OPUS_16K else 8000
+        if meta["sample_rate"] != want:
+            warm = (f"sample_rate {meta['sample_rate']}Hz but codec "
+                    f"{env_mod.VOICE_CODECS[codec]} expects {want}Hz — "
+                    "no transcoding is done here")
+    try:
+        chunks = env_mod.chunk_voice(data, chunk_bytes)
+    except ValueError as e:
+        return json.dumps({"error": str(e)})
+    priv = _get_priv()
+    pub = _pub(priv)
+    sid = os.urandom(8)
+    expires_at = int(time.time()) + ttl_hours * 3600
+    envelopes = env_mod.seal_voice(sid, codec, data, priv, pub, rkh,
+                                   expires_at, chunk_bytes=chunk_bytes)
+    digests = []
+    for env in envelopes:
+        _send_udp(env, relay_host, relay_port)
+        digests.append(hashlib.sha256(env).hexdigest())
+    out = {"sent": len(envelopes), "session_id": sid.hex(),
+           "codec": env_mod.VOICE_CODECS[codec], "chunk_bytes": chunk_bytes,
+           "total_bytes": len(data), "chunks": chunks[0]["chunk_total"],
+           "digests": digests, "to": f"{relay_host}:{relay_port}", "source": meta}
+    if warm:
+        out["warning"] = warm
+    if check:
+        time.sleep(0.15)
+        try:
+            import urllib.request
+            with urllib.request.urlopen(
+                    f"http://{relay_host}:{int(relay_port) + 1}/status",
+                    timeout=3) as r:
+                out["relay"] = json.loads(r.read().decode())
+        except Exception as e:
+            out["relay"] = {"error": f"status unavailable: {e}"}
+    return json.dumps(out)
 
 
 def my_key_id() -> str:
@@ -150,7 +265,12 @@ server.add_tool(announce_key, name="announce_key", description=(
 server.add_tool(send, name="send", description=(
     "Deliver a sealed envelope (hex) to a relay over UDP."))
 server.add_tool(check_status, name="check_status", description=(
-    "Read a relay's status endpoint (queue depth, pending, pins, drops)."))
+    "Read a relay's status endpoint (queue depth, pending, pins, drops) plus a "
+    "voice-mail note (flag 0x04, send_voice)."))
+server.add_tool(send_voice, name="send_voice", description=(
+    "Send a voice mail end to end: chunk a wav/pcm source into 400B VOICE "
+    "frames, seal EACH chunk as signed mail (flag 0x04), and deliver all to a "
+    "relay. Provide path= or data_hex=; returns session id and chunk digests."))
 server.add_tool(my_key_id, name="my_key_id", description=(
     "This agent's CHHK key id (sha256 of its public key)."))
 

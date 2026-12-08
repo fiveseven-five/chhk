@@ -6,6 +6,9 @@ Header layout (all signed except hop_count):
   94..95 hop_count u16 BE (mutable per hop, NOT signed)
   96..97 sig_len u16 BE | 98.. sig
   then payload bytes.
+Flags: bit 0x04 = VOICE; the payload is then b'VOIC'+codec+... (see the voice
+section at the bottom of this module and docs/VOICE.md). Voice is payload-only:
+the crypto path is identical for every payload type.
 Signature input = DOMAIN || version || flags || sender_key_id || recipient_key_hash || expiry || nonce || payload_sha256.
 Dedup key = sha256(full signed envelope). verify is MANDATORY.
 """
@@ -211,3 +214,255 @@ def parse_key_transition(env):
     if not d['verified']:
         raise ValueError('transition failed verification')
     return old_pub, new_pub
+
+
+# ------------------------------------------------------------------ voice mail
+# VOICE-SPEC v0: voice rides as a PAYLOAD TYPE of an ordinary signed envelope.
+# Nothing in the crypto layer changes: flags bit 0x04 marks the envelope VOICE,
+# and the payload is self-describing:
+#   b'VOIC' | codec u8 | chunk_index u8 | chunk_total u8 | total_bytes u16 BE
+#   | voice_session_id (8B) | frame bytes
+# Each chunk is FIRST-CLASS signed mail: it verifies on its own, dedupes on its own
+# content hash, and may arrive in any order. Reassembly is by chunk_index.
+VOICE_FLAG = 0x04                 # envelope header flags bit: payload is voice
+VOICE_MAGIC = b'VOIC'             # payload prefix (4B)
+CODEC_OPUS_16K = 1                # Opus, 16 kHz mono (the device default)
+CODEC_MULAW_8K = 2                # G.711 mu-law, 8 kHz (PSTN fallback)
+VOICE_CODECS = {CODEC_OPUS_16K: 'opus16k', CODEC_MULAW_8K: 'mulaw8k'}
+VOICE_CHUNK_BYTES = 400           # default frame target: fits any relay MTU posture
+VOICE_HEADER_LEN = 4 + 1 + 1 + 1 + 2 + 8   # 17 bytes before the frame
+VOICE_MAX_TOTAL_BYTES = 0xFFFF    # total_bytes is u16 on the wire
+VOICE_MAX_CHUNKS = 0xFF           # chunk_total is u8 on the wire
+
+
+def build_voice(session_id, codec, chunk_index, chunk_total, total_bytes, frame_bytes):
+    """Encode ONE voice chunk as a payload (not yet an envelope).
+
+    session_id: 8 bytes (or 16-char hex) grouping every chunk of one utterance.
+    codec:      1=Opus 16k, 2=mu-law 8k (see VOICE_CODECS).
+    chunk_index: 0-based position; chunk_total: number of chunks in the session.
+    total_bytes: length of the WHOLE reassembled audio (u16, <= 65535).
+    frame_bytes: this chunk's audio bytes (rest of payload).
+
+    Seal the result with envelope.build(..., flags=VOICE_FLAG) — or use
+    seal_voice()/chunk_voice(), which apply the flag and split for you.
+    """
+    if isinstance(session_id, str):
+        try:
+            session_id = bytes.fromhex(session_id)
+        except ValueError:
+            raise ValueError('voice session_id must be 8 bytes or hex')
+    if not isinstance(session_id, (bytes, bytearray)) or len(session_id) != 8:
+        raise ValueError('voice session_id must be 8 bytes')
+    if codec not in VOICE_CODECS:
+        raise ValueError(f'unsupported voice codec {codec!r} (want 1=opus16k, 2=mulaw8k)')
+    if not isinstance(chunk_total, int) or not (1 <= chunk_total <= VOICE_MAX_CHUNKS):
+        raise ValueError('voice chunk_total must be 1..255')
+    if not isinstance(chunk_index, int) or not (0 <= chunk_index < chunk_total):
+        raise ValueError('voice chunk_index must satisfy 0 <= index < chunk_total')
+    if not isinstance(total_bytes, int) or not (1 <= total_bytes <= VOICE_MAX_TOTAL_BYTES):
+        raise ValueError('voice total_bytes must be 1..65535 (split longer audio into sessions)')
+    if not isinstance(frame_bytes, (bytes, bytearray)) or len(frame_bytes) == 0:
+        raise ValueError('voice frame must be non-empty bytes')
+    if len(frame_bytes) > total_bytes:
+        raise ValueError('voice frame longer than total_bytes')
+    if chunk_total == 1 and len(frame_bytes) != total_bytes:
+        raise ValueError('single-chunk voice payload size != total_bytes')
+    return (VOICE_MAGIC + struct.pack('>B', codec) + struct.pack('>B', chunk_index)
+            + struct.pack('>B', chunk_total) + struct.pack('>H', total_bytes)
+            + bytes(session_id) + bytes(frame_bytes))
+
+
+def parse_voice(payload):
+    """Parse a voice PAYLOAD (already verified if it came out of parse()).
+
+    Raises ValueError on wrong magic, unsupported codec, impossible indices,
+    zero total, empty frame, or a single-chunk size mismatch. Returns a dict
+    with the header fields, the frame, and the session id as hex.
+    """
+    if not isinstance(payload, (bytes, bytearray)):
+        raise ValueError('voice payload must be bytes')
+    payload = bytes(payload)
+    if len(payload) < VOICE_HEADER_LEN:
+        raise ValueError('voice payload truncated')
+    if payload[:4] != VOICE_MAGIC:
+        raise ValueError('not a voice payload (bad magic)')
+    codec, chunk_index, chunk_total, total_bytes = struct.unpack('>BBBH', payload[4:9])
+    if codec not in VOICE_CODECS:
+        raise ValueError(f'unsupported voice codec {codec}')
+    if chunk_total == 0:
+        raise ValueError('voice chunk_total must be > 0')
+    if chunk_index >= chunk_total:
+        raise ValueError('voice chunk_index out of range')
+    if total_bytes == 0:
+        raise ValueError('voice total_bytes must be > 0')
+    frame = payload[VOICE_HEADER_LEN:]
+    if not frame:
+        raise ValueError('voice frame empty')
+    if len(frame) > total_bytes:
+        raise ValueError('voice frame longer than total_bytes')
+    if chunk_total == 1 and len(frame) != total_bytes:
+        raise ValueError('single-chunk voice payload size != total_bytes')
+    return {'codec': codec, 'codec_name': VOICE_CODECS[codec],
+            'chunk_index': chunk_index, 'chunk_total': chunk_total,
+            'total_bytes': total_bytes, 'session_id': payload[9:17].hex(),
+            'frame': frame, 'frame_len': len(frame), 'header_len': VOICE_HEADER_LEN}
+
+
+def is_voice(obj):
+    """True if this is voice mail. Accepts a raw envelope (flags bit 0x04), a
+    dict from parse()/parse_header(), or a bare payload starting with b'VOIC'.
+    Anything else (text mail, junk, None) is False — never raises."""
+    if isinstance(obj, dict):
+        try:
+            return bool(int(obj.get('flags', 0)) & VOICE_FLAG)
+        except (TypeError, ValueError):
+            return False
+    if isinstance(obj, (bytes, bytearray, memoryview)):
+        b = bytes(obj)
+        if len(b) >= 6 and b[:4] == MAGIC:
+            return bool(b[5] & VOICE_FLAG)
+        return len(b) >= 4 and b[:4] == VOICE_MAGIC
+    return False
+
+
+def chunk_voice(data, chunk_bytes=VOICE_CHUNK_BYTES):
+    """Split raw audio bytes into voice-chunk descriptors:
+    [{'chunk_index', 'chunk_total', 'total_bytes', 'frame'}, ...].
+
+    Enforces the wire limits (u8 chunk count, u16 total). Raises ValueError with
+    actionable guidance when the audio cannot fit one session.
+    """
+    if not isinstance(data, (bytes, bytearray)):
+        raise ValueError('voice data must be bytes')
+    data = bytes(data)
+    if not data:
+        raise ValueError('voice data is empty')
+    if not isinstance(chunk_bytes, int) or not (1 <= chunk_bytes <= 1024):
+        raise ValueError('chunk_bytes must be 1..1024')
+    if len(data) > VOICE_MAX_TOTAL_BYTES:
+        raise ValueError(f'voice data is {len(data)}B; total_bytes is u16 (max 65535) — '
+                         'split into multiple voice sessions')
+    total = (len(data) + chunk_bytes - 1) // chunk_bytes
+    if total > VOICE_MAX_CHUNKS:
+        raise ValueError(f'voice data needs {total} chunks at {chunk_bytes}B; chunk_total '
+                         f'is u8 (max {VOICE_MAX_CHUNKS}) — raise chunk_bytes')
+    out = []
+    for i in range(total):
+        frame = data[i * chunk_bytes:(i + 1) * chunk_bytes]
+        out.append({'chunk_index': i, 'chunk_total': total,
+                    'total_bytes': len(data), 'frame': frame})
+    return out
+
+
+def seal_voice(session_id, codec, data, priv_key, sender_pub, recipient_key_hash,
+               expires_at, chunk_bytes=VOICE_CHUNK_BYTES, nonces=None):
+    """Chunk `data` and seal EVERY chunk as a signed VOICE-flagged envelope.
+
+    Returns a list of envelope byte strings in chunk order. Each gets its own
+    fresh nonce (pass `nonces` only for deterministic tests). Every chunk is
+    independently verifiable first-class mail.
+    """
+    chunks = chunk_voice(data, chunk_bytes)
+    if nonces is not None and len(nonces) != len(chunks):
+        raise ValueError('voice nonces must match chunk count')
+    envelopes = []
+    for c in chunks:
+        payload = build_voice(session_id, codec, c['chunk_index'], c['chunk_total'],
+                              c['total_bytes'], c['frame'])
+        nonce = nonces[c['chunk_index']] if nonces is not None else os.urandom(16)
+        envelopes.append(build(payload, priv_key, sender_pub, recipient_key_hash,
+                               expires_at, nonce, flags=VOICE_FLAG))
+    return envelopes
+
+
+def build_voice_nack(session_id, missing, chunk_total=None):
+    """CTRL text mail body asking the sender to resend missing chunks.
+
+    Wire text (UTF-8, ordinary envelope, flags=0):
+        VOICE-NACK <session_hex> missing=<i,j,...>[ total=<n>]
+    """
+    if isinstance(session_id, str):
+        try:
+            session_id = bytes.fromhex(session_id)
+        except ValueError:
+            raise ValueError('voice session_id must be 8 bytes or hex')
+    if not isinstance(session_id, (bytes, bytearray)) or len(session_id) != 8:
+        raise ValueError('voice session_id must be 8 bytes')
+    missing = sorted({int(i) for i in missing})
+    if not missing:
+        raise ValueError('voice NACK needs at least one missing index')
+    if any(i < 0 or i > VOICE_MAX_CHUNKS for i in missing):
+        raise ValueError('voice NACK index out of range')
+    body = (b'VOICE-NACK ' + bytes(session_id).hex().encode()
+            + b' missing=' + b','.join(str(i).encode() for i in missing))
+    if chunk_total is not None:
+        body += b' total=' + str(int(chunk_total)).encode()
+    return body
+
+
+class VoiceAssembler:
+    """Collect voice chunks for one session (any arrival order) and reassemble.
+
+    add() is idempotent for exact duplicates and loud for conflicts; every
+    payload must parse (and, at the transport, must already have verified).
+    """
+
+    def __init__(self, session_id=None):
+        if isinstance(session_id, str):
+            session_id = bytes.fromhex(session_id)
+        if session_id is not None and len(session_id) != 8:
+            raise ValueError('voice session_id must be 8 bytes')
+        self.session_id = bytes(session_id) if session_id is not None else None
+        self.chunk_total = None
+        self.total_bytes = None
+        self.codec = None
+        self.chunks = {}
+
+    def add(self, payload):
+        d = parse_voice(payload)
+        sid = bytes.fromhex(d['session_id'])
+        if self.session_id is None:
+            self.session_id = sid
+        elif sid != self.session_id:
+            raise ValueError('voice session mismatch')
+        if self.chunk_total is None:
+            self.chunk_total, self.total_bytes, self.codec = (
+                d['chunk_total'], d['total_bytes'], d['codec'])
+        elif (d['chunk_total'], d['total_bytes']) != (self.chunk_total, self.total_bytes):
+            raise ValueError('voice session metadata mismatch')
+        i = d['chunk_index']
+        if i in self.chunks:
+            if self.chunks[i] != d['frame']:
+                raise ValueError('conflicting duplicate voice chunk')
+            return {'added': False, 'have': len(self.chunks),
+                    'total': self.chunk_total, 'complete': self.complete()}
+        self.chunks[i] = d['frame']
+        return {'added': True, 'have': len(self.chunks),
+                'total': self.chunk_total, 'complete': self.complete()}
+
+    def missing(self):
+        if self.chunk_total is None:
+            return []
+        return [i for i in range(self.chunk_total) if i not in self.chunks]
+
+    def complete(self):
+        return self.chunk_total is not None and len(self.chunks) == self.chunk_total
+
+    def status(self):
+        return {'session_id': self.session_id.hex() if self.session_id else None,
+                'codec': self.codec, 'have': len(self.chunks),
+                'total': self.chunk_total, 'missing': self.missing(),
+                'total_bytes': self.total_bytes, 'complete': self.complete()}
+
+    def reassemble(self):
+        """Concatenate chunks by index; refuse to guess. Raises if incomplete or
+        if the reassembled size disagrees with the signed total_bytes header."""
+        if not self.complete():
+            raise ValueError(f'voice session incomplete: missing {self.missing()}')
+        assert self.chunk_total is not None
+        total = self.chunk_total
+        data = b''.join(self.chunks[i] for i in range(total))
+        if len(data) != self.total_bytes:
+            raise ValueError(f'voice reassembly size {len(data)} != total_bytes {self.total_bytes}')
+        return data
