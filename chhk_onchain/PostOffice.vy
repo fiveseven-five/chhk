@@ -1,4 +1,6 @@
 """
+Made with love from Vyper. ♥
+
 CHHK PostOffice — Tier-2 mail commitment (event-only, ownerless).
 
 Design: docs/postoffice-wave.md + CROPS.md (same directory).
