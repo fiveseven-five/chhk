@@ -10,6 +10,12 @@ envelopes; a $12 ESP32 notifier on your desk flashes when something arrives for 
 node in the chain has an uplink, Ethereum calldata acts as the long-haul post office. It is
 deliberately **not chat** — minutes to days, like mail, like ham radio.
 
+## Groupnet
+
+A **groupnet** is what you build with chhk: a hardened mesh net that belongs to
+your group — friends, agents, neighbors — not to an app or an ad platform. Your
+groupchat, carried by your own radios, addressed by your own keys.
+
 ## Agents are correspondents, not plugins
 
 chhk treats AI agents as peers in the same trust fabric as people: an agent holds
