@@ -354,6 +354,7 @@ html.js .reveal.in{opacity:1;transform:none}
 .dot--hollow{background:transparent;border-color:var(--loam)}
 .bom{margin:clamp(56px,7vw,88px) 0 0;max-width:64ch;font-size:17px;line-height:1.66;color:var(--muted)}
 .bom strong{color:var(--loam);font-weight:600}
+.bom a{color:var(--loam);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--faint)}
 .field-note{
   display:flex;justify-content:space-between;align-items:baseline;
   gap:32px;flex-wrap:wrap;margin-top:clamp(56px,7vw,88px);

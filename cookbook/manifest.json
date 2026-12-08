@@ -1,0 +1,680 @@
+{
+ "generated": "2026-12-08",
+ "units": "mm",
+ "wall_mm": 1.6,
+ "source": "study/device/device.py",
+ "skus": {
+  "hail": {
+   "dims_mm": [
+    56.0,
+    95.0,
+    19.0
+   ],
+   "band_mm": 7.6,
+   "faceplate_mm": 2.4,
+   "body_print_mm": 16.6,
+   "parts": [
+    "body",
+    "band",
+    "faceplate",
+    "cap",
+    "door"
+   ],
+   "mass_g": 24.4,
+   "time_min": 109,
+   "bom_usd": 20.6,
+   "voice_kit_usd": 2.9,
+   "bom_usd_with_voice": 23.5,
+   "ceiling_usd": 39.0,
+   "bom_lines": 12,
+   "rows": [
+    {
+     "part": "body",
+     "mass_g": 9.9,
+     "time_min": 39,
+     "bbox": [
+      -28.0,
+      -45.6,
+      0.0,
+      28.0,
+      59.5,
+      16.62
+     ]
+    },
+    {
+     "part": "band",
+     "mass_g": 2.2,
+     "time_min": 13,
+     "bbox": [
+      -28.0,
+      -47.5,
+      0.0,
+      28.0,
+      -39.9,
+      19.0
+     ]
+    },
+    {
+     "part": "faceplate",
+     "mass_g": 8.6,
+     "time_min": 35,
+     "bbox": [
+      -28.0,
+      -39.9,
+      0.0,
+      28.0,
+      47.5,
+      3.4
+     ]
+    },
+    {
+     "part": "cap",
+     "mass_g": 1.5,
+     "time_min": 10,
+     "bbox": [
+      -10.95,
+      -10.95,
+      0.0,
+      10.95,
+      10.95,
+      7.0
+     ]
+    },
+    {
+     "part": "door",
+     "mass_g": 2.2,
+     "time_min": 12,
+     "bbox": [
+      -24.2,
+      -12.4,
+      0.0,
+      24.2,
+      12.4,
+      2.1
+     ]
+    }
+   ]
+  },
+  "t3": {
+   "dims_mm": [
+    66.0,
+    116.0,
+    27.0
+   ],
+   "band_mm": 8.7,
+   "faceplate_mm": 4.2,
+   "body_print_mm": 22.8,
+   "parts": [
+    "body",
+    "band",
+    "faceplate",
+    "cap",
+    "door"
+   ],
+   "mass_g": 55.2,
+   "time_min": 216,
+   "bom_usd": 21.5,
+   "voice_kit_usd": 2.9,
+   "bom_usd_with_voice": 24.4,
+   "ceiling_usd": 39.0,
+   "bom_lines": 12,
+   "rows": [
+    {
+     "part": "body",
+     "mass_g": 15.6,
+     "time_min": 59,
+     "bbox": [
+      -33.0,
+      -56.1,
+      0.0,
+      33.0,
+      64.38,
+      22.82
+     ]
+    },
+    {
+     "part": "band",
+     "mass_g": 3.2,
+     "time_min": 16,
+     "bbox": [
+      -33.0,
+      -58.0,
+      0.0,
+      33.0,
+      -49.3,
+      27.0
+     ]
+    },
+    {
+     "part": "faceplate",
+     "mass_g": 20.2,
+     "time_min": 75,
+     "bbox": [
+      -33.0,
+      -49.3,
+      0.0,
+      33.0,
+      58.0,
+      5.2
+     ]
+    },
+    {
+     "part": "cap",
+     "mass_g": 13.5,
+     "time_min": 52,
+     "bbox": [
+      -20.95,
+      -20.95,
+      0.0,
+      20.95,
+      20.95,
+      13.4
+     ]
+    },
+    {
+     "part": "door",
+     "mass_g": 2.7,
+     "time_min": 14,
+     "bbox": [
+      -24.05,
+      -15.2,
+      0.0,
+      24.05,
+      15.2,
+      2.1
+     ]
+    }
+   ]
+  },
+  "field": {
+   "dims_mm": [
+    68.0,
+    118.0,
+    27.0
+   ],
+   "band_mm": 9.6,
+   "faceplate_mm": 2.6,
+   "body_print_mm": 24.4,
+   "parts": [
+    "body",
+    "band",
+    "faceplate",
+    "cap",
+    "door"
+   ],
+   "mass_g": 42.3,
+   "time_min": 172,
+   "bom_usd": 26.0,
+   "voice_kit_usd": 2.9,
+   "bom_usd_with_voice": 28.9,
+   "ceiling_usd": 39.0,
+   "bom_lines": 15,
+   "rows": [
+    {
+     "part": "body",
+     "mass_g": 16.3,
+     "time_min": 62,
+     "bbox": [
+      -34.0,
+      -57.1,
+      0.0,
+      34.0,
+      59.0,
+      24.42
+     ]
+    },
+    {
+     "part": "band",
+     "mass_g": 3.6,
+     "time_min": 17,
+     "bbox": [
+      -34.0,
+      -59.0,
+      0.0,
+      34.0,
+      -49.4,
+      27.0
+     ]
+    },
+    {
+     "part": "faceplate",
+     "mass_g": 13.5,
+     "time_min": 52,
+     "bbox": [
+      -34.0,
+      -49.4,
+      0.0,
+      34.0,
+      59.0,
+      3.6
+     ]
+    },
+    {
+     "part": "cap",
+     "mass_g": 6.1,
+     "time_min": 26,
+     "bbox": [
+      -20.45,
+      -20.45,
+      0.0,
+      20.45,
+      20.45,
+      7.2
+     ]
+    },
+    {
+     "part": "door",
+     "mass_g": 2.8,
+     "time_min": 15,
+     "bbox": [
+      -31.2,
+      -12.4,
+      0.0,
+      31.2,
+      12.4,
+      2.1
+     ]
+    }
+   ]
+  }
+ },
+ "audit": [
+  {
+   "part": "hail-body",
+   "vertices": 1188,
+   "edges": 3576,
+   "faces": 2384,
+   "euler_characteristic": -4,
+   "genus": 3.0,
+   "kernel_genus": 3,
+   "non_manifold_edges": 0,
+   "inconsistent_directed_edges": 0,
+   "degenerate_triangles": 0,
+   "volume_cm3": 14.166,
+   "bbox_mm": [
+    -28.0,
+    -45.6,
+    0.0,
+    28.0,
+    59.5,
+    16.62
+   ],
+   "bed_area_mm2": 3521.3,
+   "status": "NoError",
+   "fails": []
+  },
+  {
+   "part": "hail-band",
+   "vertices": 176,
+   "edges": 528,
+   "faces": 352,
+   "euler_characteristic": 0,
+   "genus": 1.0,
+   "kernel_genus": 1,
+   "non_manifold_edges": 0,
+   "inconsistent_directed_edges": 0,
+   "degenerate_triangles": 0,
+   "volume_cm3": 1.842,
+   "bbox_mm": [
+    -28.0,
+    -47.5,
+    0.0,
+    28.0,
+    -39.9,
+    19.0
+   ],
+   "bed_area_mm2": 407.4,
+   "status": "NoError",
+   "fails": []
+  },
+  {
+   "part": "hail-faceplate",
+   "vertices": 765,
+   "edges": 2301,
+   "faces": 1534,
+   "euler_characteristic": -2,
+   "genus": 2.0,
+   "kernel_genus": 2,
+   "non_manifold_edges": 0,
+   "inconsistent_directed_edges": 0,
+   "degenerate_triangles": 0,
+   "volume_cm3": 9.396,
+   "bbox_mm": [
+    -28.0,
+    -39.9,
+    0.0,
+    28.0,
+    47.5,
+    3.4
+   ],
+   "bed_area_mm2": 2943.3,
+   "status": "NoError",
+   "fails": []
+  },
+  {
+   "part": "hail-cap",
+   "vertices": 616,
+   "edges": 1842,
+   "faces": 1228,
+   "euler_characteristic": 2,
+   "genus": 0.0,
+   "kernel_genus": 0,
+   "non_manifold_edges": 0,
+   "inconsistent_directed_edges": 0,
+   "degenerate_triangles": 0,
+   "volume_cm3": 1.456,
+   "bbox_mm": [
+    -10.95,
+    -10.95,
+    0.0,
+    10.95,
+    10.95,
+    7.0
+   ],
+   "bed_area_mm2": 95.2,
+   "status": "NoError",
+   "fails": []
+  },
+  {
+   "part": "hail-door",
+   "vertices": 392,
+   "edges": 1170,
+   "faces": 780,
+   "euler_characteristic": 2,
+   "genus": 0.0,
+   "kernel_genus": 0,
+   "non_manifold_edges": 0,
+   "inconsistent_directed_edges": 0,
+   "degenerate_triangles": 0,
+   "volume_cm3": 2.185,
+   "bbox_mm": [
+    -24.2,
+    -12.4,
+    0.0,
+    24.2,
+    12.4,
+    2.1
+   ],
+   "bed_area_mm2": 1168.9,
+   "status": "NoError",
+   "fails": []
+  },
+  {
+   "part": "t3-body",
+   "vertices": 1052,
+   "edges": 3174,
+   "faces": 2116,
+   "euler_characteristic": -6,
+   "genus": 4.0,
+   "kernel_genus": 4,
+   "non_manifold_edges": 0,
+   "inconsistent_directed_edges": 0,
+   "degenerate_triangles": 0,
+   "volume_cm3": 22.328,
+   "bbox_mm": [
+    -33.0,
+    -56.1,
+    0.0,
+    33.0,
+    64.38,
+    22.82
+   ],
+   "bed_area_mm2": 5325.8,
+   "status": "NoError",
+   "fails": []
+  },
+  {
+   "part": "t3-band",
+   "vertices": 176,
+   "edges": 528,
+   "faces": 352,
+   "euler_characteristic": 0,
+   "genus": 1.0,
+   "kernel_genus": 1,
+   "non_manifold_edges": 0,
+   "inconsistent_directed_edges": 0,
+   "degenerate_triangles": 0,
+   "volume_cm3": 2.641,
+   "bbox_mm": [
+    -33.0,
+    -58.0,
+    0.0,
+    33.0,
+    -49.3,
+    27.0
+   ],
+   "bed_area_mm2": 553.3,
+   "status": "NoError",
+   "fails": []
+  },
+  {
+   "part": "t3-faceplate",
+   "vertices": 4629,
+   "edges": 14895,
+   "faces": 9930,
+   "euler_characteristic": -336,
+   "genus": 169.0,
+   "kernel_genus": 169,
+   "non_manifold_edges": 0,
+   "inconsistent_directed_edges": 0,
+   "degenerate_triangles": 0,
+   "volume_cm3": 22.065,
+   "bbox_mm": [
+    -33.0,
+    -49.3,
+    0.0,
+    33.0,
+    58.0,
+    5.2
+   ],
+   "bed_area_mm2": 5505.9,
+   "status": "NoError",
+   "fails": []
+  },
+  {
+   "part": "t3-cap",
+   "vertices": 888,
+   "edges": 2658,
+   "faces": 1772,
+   "euler_characteristic": 2,
+   "genus": 0.0,
+   "kernel_genus": 0,
+   "non_manifold_edges": 0,
+   "inconsistent_directed_edges": 0,
+   "degenerate_triangles": 0,
+   "volume_cm3": 12.916,
+   "bbox_mm": [
+    -20.95,
+    -20.95,
+    0.0,
+    20.95,
+    20.95,
+    13.4
+   ],
+   "bed_area_mm2": 760.3,
+   "status": "NoError",
+   "fails": []
+  },
+  {
+   "part": "t3-door",
+   "vertices": 392,
+   "edges": 1170,
+   "faces": 780,
+   "euler_characteristic": 2,
+   "genus": 0.0,
+   "kernel_genus": 0,
+   "non_manifold_edges": 0,
+   "inconsistent_directed_edges": 0,
+   "degenerate_triangles": 0,
+   "volume_cm3": 2.714,
+   "bbox_mm": [
+    -24.05,
+    -15.2,
+    0.0,
+    24.05,
+    15.2,
+    2.1
+   ],
+   "bed_area_mm2": 1430.8,
+   "status": "NoError",
+   "fails": []
+  },
+  {
+   "part": "field-body",
+   "vertices": 1152,
+   "edges": 3480,
+   "faces": 2320,
+   "euler_characteristic": -8,
+   "genus": 5.0,
+   "kernel_genus": 5,
+   "non_manifold_edges": 0,
+   "inconsistent_directed_edges": 0,
+   "degenerate_triangles": 0,
+   "volume_cm3": 23.382,
+   "bbox_mm": [
+    -34.0,
+    -57.1,
+    0.0,
+    34.0,
+    59.0,
+    24.42
+   ],
+   "bed_area_mm2": 5656.1,
+   "status": "NoError",
+   "fails": []
+  },
+  {
+   "part": "field-band",
+   "vertices": 176,
+   "edges": 528,
+   "faces": 352,
+   "euler_characteristic": 0,
+   "genus": 1.0,
+   "kernel_genus": 1,
+   "non_manifold_edges": 0,
+   "inconsistent_directed_edges": 0,
+   "degenerate_triangles": 0,
+   "volume_cm3": 2.979,
+   "bbox_mm": [
+    -34.0,
+    -59.0,
+    0.0,
+    34.0,
+    -49.4,
+    27.0
+   ],
+   "bed_area_mm2": 629.8,
+   "status": "NoError",
+   "fails": []
+  },
+  {
+   "part": "field-faceplate",
+   "vertices": 1010,
+   "edges": 3036,
+   "faces": 2024,
+   "euler_characteristic": -2,
+   "genus": 2.0,
+   "kernel_genus": 2,
+   "non_manifold_edges": 0,
+   "inconsistent_directed_edges": 0,
+   "degenerate_triangles": 0,
+   "volume_cm3": 14.797,
+   "bbox_mm": [
+    -34.0,
+    -49.4,
+    0.0,
+    34.0,
+    59.0,
+    3.6
+   ],
+   "bed_area_mm2": 5058.2,
+   "status": "NoError",
+   "fails": []
+  },
+  {
+   "part": "field-cap",
+   "vertices": 616,
+   "edges": 1842,
+   "faces": 1228,
+   "euler_characteristic": 2,
+   "genus": 0.0,
+   "kernel_genus": 0,
+   "non_manifold_edges": 0,
+   "inconsistent_directed_edges": 0,
+   "degenerate_triangles": 0,
+   "volume_cm3": 5.818,
+   "bbox_mm": [
+    -20.45,
+    -20.45,
+    0.0,
+    20.45,
+    20.45,
+    7.2
+   ],
+   "bed_area_mm2": 380.7,
+   "status": "NoError",
+   "fails": []
+  },
+  {
+   "part": "field-door",
+   "vertices": 392,
+   "edges": 1170,
+   "faces": 780,
+   "euler_characteristic": 2,
+   "genus": 0.0,
+   "kernel_genus": 0,
+   "non_manifold_edges": 0,
+   "inconsistent_directed_edges": 0,
+   "degenerate_triangles": 0,
+   "volume_cm3": 2.857,
+   "bbox_mm": [
+    -31.2,
+    -12.4,
+    0.0,
+    31.2,
+    12.4,
+    2.1
+   ],
+   "bed_area_mm2": 1516.1,
+   "status": "NoError",
+   "fails": []
+  }
+ ],
+ "license": {
+  "hardware": "CERN-OHL-S-2.0",
+  "firmware": "GPL-3.0-only",
+  "docs": "CC-BY-SA-4.0"
+ },
+ "voice_kit": {
+  "status": "accepted; the STLs in this folder are PRE-VOICE (no mic port, no speaker slots) and the re-print is pending with the $39 device-redesign wave. VOICE-KIT.md carries the placement table.",
+  "price_usd": 2.9,
+  "ceiling_usd": 39.0,
+  "contains": [
+   "MAX9814 electret microphone amplifier module (AGC, 40/50/60 dB gain strap)",
+   "MAX98357A I2S mono class-D amplifier module (3 W into 4 ohm)",
+   "8 ohm 1 W speaker, 20 mm frame, 100 mm leads"
+  ],
+  "pins": {
+   "MIC_OUT": "GPIO1 (ADC1_CH1), direct-coupled, module biases at ~1.25 V",
+   "MIC_SD": "GPIO5 (high = mic live, driven low in sleep)",
+   "I2S_BCLK": "GPIO6",
+   "I2S_LRC": "GPIO7",
+   "I2S_DIN": "GPIO2 (strapping pin, sampled only at reset)",
+   "AMP_VIN": "3V3",
+   "SPEAKER": "8 ohm on the amplifier's screw terminal"
+  },
+  "placement_mm": {
+   "mic_port_d": 1.5,
+   "mic_port_from_right_edge": 6.0,
+   "mic_port_below_cap_centre": 12.0,
+   "speaker_d": 15.0,
+   "speaker_from_left_edge": 9.0,
+   "speaker_below_cap_centre": 12.0,
+   "mic_to_speaker_centre": 31.0,
+   "speaker_slots": "3 x 12 x 1.6 through the faceplate, 2.6 pitch",
+   "gasket": "1.0 mm closed-cell foam ring, 8 mm ID at the mic; 2.0 mm bead around the speaker chamber"
+  },
+  "reprint_pending": true
+ },
+ "exporter": "export.py 1.1"
+}

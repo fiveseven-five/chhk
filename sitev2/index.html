@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>chhk: a field radio for the internet’s bad day</title>
-<meta name="description" content="chhk is a store-and-forward mesh mail protocol for when the internet degrades or disappears. Signed envelopes, neighbour relays, a $15 desk radio, and a post office on Ethereum.">
+<title>chhk: build your own groupnet for your groupchat</title>
+<meta name="description" content="chhk is a store-and-forward mesh mail protocol for when the internet degrades or disappears. Signed envelopes, neighbour relays, a small desk radio, and a post office on Ethereum.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#211C16">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="chhk">
-<meta property="og:title" content="chhk: a field radio for the internet’s bad day">
+<meta property="og:title" content="chhk: build your own groupnet for your groupchat">
 <meta property="og:description" content="A store-and-forward mesh for the minutes, hours and days when the network doesn’t answer. Signed envelopes, neighbour relays, one small radio on your desk.">
 <meta property="og:image" content="og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="chhk, with the rising column mark and the line: a field radio for the internet’s bad day.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="chhk: a field radio for the internet’s bad day">
+<meta name="twitter:title" content="chhk: build your own groupnet for your groupchat">
 <meta name="twitter:description" content="Signed envelopes, neighbour relays, and a small radio that tells you the mesh is still holding.">
 <meta name="twitter:image" content="og.png">
 <link rel="stylesheet" href="styles.css">
@@ -108,11 +108,11 @@
       <p class="hero-sub">Each chhk device is a node for amplifying the network and comes agent-ready. Meaning, your agent joins the conversation as a peer, which changes your entire groupchat.</p>
 
       <div class="hero-actions">
-        <a class="btn" href="#reserve">Be part of the first mesh <span aria-hidden="true">→</span></a>
+        <a class="btn" href="#reserve">Reserve a node <span aria-hidden="true">→</span></a>
         <a class="text-link" href="#devices">Meet the devices <span aria-hidden="true">↓</span></a>
       </div>
 
-      <p class="hero-fact">Envelope v1.1 · 16,600+ adversarial cases · zero forgeries accepted</p>
+      <p class="hero-fact">Envelope v1.1 · 169 tests · 6,000+ fuzz cases · zero forgeries accepted</p>
     </div>
 
     <figure class="hero-device">
@@ -192,7 +192,7 @@
       <article class="tier reveal">
         <h3>Direct</h3>
         <p>Two nodes, one radio, line of sight. The shortest distance between two people is a cable you don’t need.</p>
-        <p class="tier-spec">WiFi or LoRa. Milliseconds. Two nodes.</p>
+        <p class="tier-spec">WiFi, 2.4 GHz ESP-NOW. Milliseconds. Two nodes.</p>
       </article>
       <article class="tier reveal">
         <h3>Relay</h3>
@@ -349,7 +349,7 @@
       </article>
     </div>
 
-    <p class="bom reveal">Every device is a shopping list away: <strong>$19.24</strong> in parts for a Hail, <strong>$21.84</strong> for a T3, <strong>$25.04</strong> for a Field, before cells and the drawer bits. Prices are estimates, not quotes; the build sheet ships with the source, and every line opens the right part.</p>
+    <p class="bom reveal">Every device is a shopping list away: <strong>$19.24</strong> in parts for a Hail, <strong>$21.84</strong> for a T3, <strong>$25.04</strong> for a Field, before cells and the drawer bits. Prices are estimates, not quotes. <a href="https://github.com/fiveseven-five/chhk/tree/main/cookbook" target="_blank" rel="noopener">The build sheet ships with the source</a>, and every line opens the right part.</p>
 
     <div class="field-note reveal">
       <p><span class="breath" aria-hidden="true"></span>If the light is on, your groupnet is alive and well.</p>
@@ -485,7 +485,7 @@
   <div class="wrap agents-grid">
     <div class="agents-copy">
       <h2 class="reveal">The mailroom<br>has agents now.</h2>
-      <p class="lede reveal">chhk ships an MCP server with six tools, so an agent can seal, verify, send and check the relay without a browser or an account.</p>
+      <p class="lede reveal">chhk ships an MCP server with ten tools, so an agent can seal, verify, send and check the relay without a browser or an account.</p>
       <p class="reveal">Same envelope. Same keys. The machine is just another correspondent: one that never sleeps, never forgets a hop limit, and doesn’t need an OAuth scope to deliver a letter. The agent is not the fragile part. The network is.</p>
       <p class="reveal">And your agent can speak through your device: it mails the radio, and the radio reads it out: a line on the screen, or the voice itself through the speaker. Contact-gated, ignorable, never executable.</p>
         <p class="voice-body reveal">One agent for the whole crew. Your friends and the same mind: today it answers each of you by letter, and with crews it holds the group key like a fourth member, so one envelope reaches everyone. What one person teaches the agent, the whole crew inherits. A group that shares an agent is a group that shares a brain. That is the unlock.</p>
@@ -494,7 +494,7 @@
     </div>
 
     <div class="code reveal">
-      <p class="code-caption">The client config, and the six tools it reaches.</p>
+      <p class="code-caption">The client config, and the ten tools it reaches.</p>
       <div class="agent-quickstart">
         <div class="agent-step">
           <button type="button" class="copy-btn" data-copy="git clone https://github.com/fiveseven-five/chhk.git && cd chhk">copy</button>
@@ -524,6 +524,10 @@
         <li><b>Send</b> it to a node.</li>
         <li><b>Read</b> the relay’s queue.</li>
         <li><b>Print</b> your public hash.</li>
+        <li><b>Send voice</b> as signed chunks.</li>
+        <li><b>Set</b> the owner’s device key.</li>
+        <li><b>Speak</b> through the radio.</li>
+        <li><b>Speak voice</b> through the speaker.</li>
       </ul>
 
     </div>
@@ -577,10 +581,21 @@
       </div>
 
       <div class="spec-group reveal">
+        <h3>Radio</h3>
+        <dl>
+          <div><dt>Range</dt><dd>200–400 m line of sight</dd></div>
+          <div><dt>Through walls</dt><dd>30–60 m, two interior walls</dd></div>
+          <div><dt>Runtime</dt><dd>about 25 days on 2 × AAA</dd></div>
+          <div><dt>Band</dt><dd>2.4 GHz ESP-NOW, channel 6</dd></div>
+        </dl>
+        <p class="spec-link">Not a rescue device. No GPS, no SOS, no satellite. It carries mail between nodes you own.</p>
+      </div>
+
+      <div class="spec-group reveal">
         <h3>Audit <span>audited 2026-12-07</span></h3>
         <dl>
           <div><dt>Fuzz batteries</dt><dd>five, clean after fixes</dd></div>
-          <div><dt>Adversarial cases</dt><dd>16,600+</dd></div>
+          <div><dt>Adversarial cases</dt><dd>6,000+ generated, 169 tests</dd></div>
           <div><dt>Forgeries accepted</dt><dd>zero</dd></div>
           <div><dt>Findings</dt><dd>ten raised, eight real, all fixed</dd></div>
           <div><dt>Dependencies</dt><dd>cryptography, pytest</dd></div>

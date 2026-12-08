@@ -98,9 +98,19 @@ assert d["verified"] and d["payload"] == b"hello, degraded internet"
 
 ```bash
 git clone https://github.com/fiveseven-five/chhk && cd chhk
-python3 -m pip install cryptography pytest
-python3 -m pytest tests/ chhk/ chhk_onchain/ -q
+python3 -m pip install cryptography pytest hypothesis
+python3 -m pytest tests/ chhk/ -q                 # protocol + voice + fuzz: fast
+python3 -m pip install titanoboa                  # only for the onchain tests
+python3 -m pytest tests/ chhk/ chhk_onchain/ -q   # full suite incl. sim-only EVM
 ```
+
+## Build the radio (the cookbook)
+
+`cookbook/` is the complete build manual: `ASSEMBLY.md` (every step, every
+torque, every gasket), `stl/` + `3mf/` (printable shells), `print-settings.json`,
+`export.py --check` (verifies the doc's numbers against the model), and
+`VOICE-KIT.md` (the mic + speaker wiring). Eleven parts, about $23.50 with
+voice, reversibly assembled.
 
 ## Mesh battle simulation (the twelve-node claim)
 

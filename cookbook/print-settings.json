@@ -1,0 +1,732 @@
+{
+ "generated": "2026-12-08",
+ "printer_assumptions": {
+  "nozzle_mm": 0.4,
+  "bed": "220 x 220 or larger",
+  "surface": "textured PEI (the sand face is the plate face)",
+  "firmware": "PrusaSlicer 2.8 / Orca 2.2 class; any slicer that reads the mesh as it lies",
+  "flow_mm3_s": 6.4
+ },
+ "voice_kit": {
+  "status": "accepted; the STLs in this folder are PRE-VOICE (no mic port, no speaker slots) and the re-print is pending with the $39 device-redesign wave. VOICE-KIT.md carries the placement table.",
+  "price_usd": 2.9,
+  "ceiling_usd": 39.0,
+  "contains": [
+   "MAX9814 electret microphone amplifier module (AGC, 40/50/60 dB gain strap)",
+   "MAX98357A I2S mono class-D amplifier module (3 W into 4 ohm)",
+   "8 ohm 1 W speaker, 20 mm frame, 100 mm leads"
+  ],
+  "pins": {
+   "MIC_OUT": "GPIO1 (ADC1_CH1), direct-coupled, module biases at ~1.25 V",
+   "MIC_SD": "GPIO5 (high = mic live, driven low in sleep)",
+   "I2S_BCLK": "GPIO6",
+   "I2S_LRC": "GPIO7",
+   "I2S_DIN": "GPIO2 (strapping pin, sampled only at reset)",
+   "AMP_VIN": "3V3",
+   "SPEAKER": "8 ohm on the amplifier's screw terminal"
+  },
+  "placement_mm": {
+   "mic_port_d": 1.5,
+   "mic_port_from_right_edge": 6.0,
+   "mic_port_below_cap_centre": 12.0,
+   "speaker_d": 15.0,
+   "speaker_from_left_edge": 9.0,
+   "speaker_below_cap_centre": 12.0,
+   "mic_to_speaker_centre": 31.0,
+   "speaker_slots": "3 x 12 x 1.6 through the faceplate, 2.6 pitch",
+   "gasket": "1.0 mm closed-cell foam ring, 8 mm ID at the mic; 2.0 mm bead around the speaker chamber"
+  },
+  "reprint_pending": true
+ },
+ "parts_by_sku": {
+  "hail": {
+   "parts": [
+    {
+     "file": "stl/hail-body.stl",
+     "part": "body",
+     "colour_hex": "#EFE3D0",
+     "colour_name": "sand",
+     "material": "PETG",
+     "nozzle_mm": 0.4,
+     "layer_mm": 0.2,
+     "first_layer_mm": 0.2,
+     "perimeters": 4,
+     "wall_mm": 1.6,
+     "top_layers": 4,
+     "bottom_layers": 4,
+     "infill": "15% gyroid",
+     "supports": false,
+     "brim_mm": 0,
+     "raft": false,
+     "orientation": "back face on the bed, rim up. The foot, the bay and the bores all print as vertical walls; the rim's 0.5 chamfer is the only slope.",
+     "temperature": {
+      "nozzle_first": 245,
+      "nozzle_other": 240,
+      "bed_first": 85,
+      "bed_other": 80
+     },
+     "cooling": {
+      "fan_min_pct": 30,
+      "fan_max_pct": 60,
+      "disable_first_layers": 3
+     },
+     "retraction_mm": 0.8,
+     "z_hop_mm": 0.4,
+     "speed": {
+      "perimeter": 45,
+      "infill": 60,
+      "travel": 180
+     },
+     "volume_cm3": 14.17,
+     "est_mass_g": 9.9,
+     "est_time_min": 39,
+     "notes": [
+      "Bay and foot print without support: every wall is vertical in this orientation."
+     ]
+    },
+    {
+     "file": "stl/hail-band.stl",
+     "part": "band",
+     "colour_hex": "#211C16",
+     "colour_name": "loam",
+     "material": "PETG",
+     "nozzle_mm": 0.4,
+     "layer_mm": 0.2,
+     "first_layer_mm": 0.2,
+     "perimeters": 4,
+     "wall_mm": 1.6,
+     "top_layers": 4,
+     "bottom_layers": 4,
+     "infill": "0% - the walls are the part",
+     "supports": false,
+     "brim_mm": 0,
+     "raft": false,
+     "orientation": "flat on the bed, ring axis vertical. Colour changes are layer changes here - that is why the band is a ring.",
+     "temperature": {
+      "nozzle_first": 245,
+      "nozzle_other": 240,
+      "bed_first": 85,
+      "bed_other": 80
+     },
+     "cooling": {
+      "fan_min_pct": 30,
+      "fan_max_pct": 60,
+      "disable_first_layers": 3
+     },
+     "retraction_mm": 0.8,
+     "z_hop_mm": 0.4,
+     "speed": {
+      "perimeter": 45,
+      "infill": 60,
+      "travel": 180
+     },
+     "volume_cm3": 1.84,
+     "est_mass_g": 2.2,
+     "est_time_min": 13,
+     "notes": [
+      "Print all bands of the family in one job: the swaps are the same three heights."
+     ],
+     "colour_swaps": [
+      {
+       "at_mm": 2.09,
+       "to": "spark"
+      },
+      {
+       "at_mm": 5.51,
+       "to": "loam"
+      }
+     ]
+    },
+    {
+     "file": "stl/hail-faceplate.stl",
+     "part": "faceplate",
+     "colour_hex": "#EFE3D0",
+     "colour_name": "sand",
+     "material": "PETG (matte)",
+     "nozzle_mm": 0.4,
+     "layer_mm": 0.16,
+     "first_layer_mm": 0.2,
+     "perimeters": 4,
+     "wall_mm": 1.6,
+     "top_layers": 5,
+     "bottom_layers": 4,
+     "infill": "25% gyroid",
+     "supports": false,
+     "brim_mm": 0,
+     "raft": false,
+     "orientation": "front face on the bed, inner face up. Every aperture is a vertical bore; the console recess is a pocket in the first 0.7 mm. Textured plate gives the matte sand face.",
+     "temperature": {
+      "nozzle_first": 245,
+      "nozzle_other": 240,
+      "bed_first": 85,
+      "bed_other": 80
+     },
+     "cooling": {
+      "fan_min_pct": 30,
+      "fan_max_pct": 60,
+      "disable_first_layers": 3
+     },
+     "retraction_mm": 0.8,
+     "z_hop_mm": 0.4,
+     "speed": {
+      "perimeter": 45,
+      "infill": 60,
+      "travel": 180
+     },
+     "volume_cm3": 9.4,
+     "est_mass_g": 8.6,
+     "est_time_min": 35,
+     "notes": [
+      "Console recess is the first 0.7 mm: if you want the loam console, swap after layer 4."
+     ]
+    },
+    {
+     "file": "stl/hail-cap.stl",
+     "part": "cap",
+     "colour_hex": "#D8FF00",
+     "colour_name": "spark",
+     "material": "PETG (matte)",
+     "nozzle_mm": 0.4,
+     "layer_mm": 0.16,
+     "first_layer_mm": 0.2,
+     "perimeters": 4,
+     "wall_mm": 1.6,
+     "top_layers": 5,
+     "bottom_layers": 4,
+     "infill": "25% gyroid",
+     "supports": false,
+     "brim_mm": 0,
+     "raft": false,
+     "orientation": "visible face on the bed, stem up. The bed face is the face you look at and press; a textured PEI plate is the sand finish.",
+     "temperature": {
+      "nozzle_first": 245,
+      "nozzle_other": 240,
+      "bed_first": 85,
+      "bed_other": 80
+     },
+     "cooling": {
+      "fan_min_pct": 30,
+      "fan_max_pct": 60,
+      "disable_first_layers": 3
+     },
+     "retraction_mm": 0.8,
+     "z_hop_mm": 0.4,
+     "speed": {
+      "perimeter": 45,
+      "infill": 60,
+      "travel": 180
+     },
+     "volume_cm3": 1.46,
+     "est_mass_g": 1.5,
+     "est_time_min": 10,
+     "notes": [
+      "Bed face is the visible face. Do not sand it."
+     ]
+    },
+    {
+     "file": "stl/hail-door.stl",
+     "part": "door",
+     "colour_hex": "#211C16",
+     "colour_name": "loam",
+     "material": "PETG",
+     "nozzle_mm": 0.4,
+     "layer_mm": 0.16,
+     "first_layer_mm": 0.2,
+     "perimeters": 4,
+     "wall_mm": 1.6,
+     "top_layers": 5,
+     "bottom_layers": 4,
+     "infill": "25% gyroid",
+     "supports": false,
+     "brim_mm": 0,
+     "raft": false,
+     "orientation": "outer face on the bed, plug up. 0.6 mm first layer, 1.4 mm plug standing on it.",
+     "temperature": {
+      "nozzle_first": 245,
+      "nozzle_other": 240,
+      "bed_first": 85,
+      "bed_other": 80
+     },
+     "cooling": {
+      "fan_min_pct": 30,
+      "fan_max_pct": 60,
+      "disable_first_layers": 3
+     },
+     "retraction_mm": 0.8,
+     "z_hop_mm": 0.4,
+     "speed": {
+      "perimeter": 45,
+      "infill": 60,
+      "travel": 180
+     },
+     "volume_cm3": 2.19,
+     "est_mass_g": 2.2,
+     "est_time_min": 12,
+     "notes": []
+    }
+   ]
+  },
+  "t3": {
+   "parts": [
+    {
+     "file": "stl/t3-body.stl",
+     "part": "body",
+     "colour_hex": "#EFE3D0",
+     "colour_name": "sand",
+     "material": "PETG",
+     "nozzle_mm": 0.4,
+     "layer_mm": 0.2,
+     "first_layer_mm": 0.2,
+     "perimeters": 4,
+     "wall_mm": 1.6,
+     "top_layers": 4,
+     "bottom_layers": 4,
+     "infill": "15% gyroid",
+     "supports": false,
+     "brim_mm": 0,
+     "raft": false,
+     "orientation": "back face on the bed, rim up. The foot, the bay and the bores all print as vertical walls; the rim's 0.5 chamfer is the only slope.",
+     "temperature": {
+      "nozzle_first": 245,
+      "nozzle_other": 240,
+      "bed_first": 85,
+      "bed_other": 80
+     },
+     "cooling": {
+      "fan_min_pct": 30,
+      "fan_max_pct": 60,
+      "disable_first_layers": 3
+     },
+     "retraction_mm": 0.8,
+     "z_hop_mm": 0.4,
+     "speed": {
+      "perimeter": 45,
+      "infill": 60,
+      "travel": 180
+     },
+     "volume_cm3": 22.33,
+     "est_mass_g": 15.6,
+     "est_time_min": 59,
+     "notes": [
+      "Bay and foot print without support: every wall is vertical in this orientation."
+     ]
+    },
+    {
+     "file": "stl/t3-band.stl",
+     "part": "band",
+     "colour_hex": "#211C16",
+     "colour_name": "loam",
+     "material": "PETG",
+     "nozzle_mm": 0.4,
+     "layer_mm": 0.2,
+     "first_layer_mm": 0.2,
+     "perimeters": 4,
+     "wall_mm": 1.6,
+     "top_layers": 4,
+     "bottom_layers": 4,
+     "infill": "0% - the walls are the part",
+     "supports": false,
+     "brim_mm": 0,
+     "raft": false,
+     "orientation": "flat on the bed, ring axis vertical. Colour changes are layer changes here - that is why the band is a ring.",
+     "temperature": {
+      "nozzle_first": 245,
+      "nozzle_other": 240,
+      "bed_first": 85,
+      "bed_other": 80
+     },
+     "cooling": {
+      "fan_min_pct": 30,
+      "fan_max_pct": 60,
+      "disable_first_layers": 3
+     },
+     "retraction_mm": 0.8,
+     "z_hop_mm": 0.4,
+     "speed": {
+      "perimeter": 45,
+      "infill": 60,
+      "travel": 180
+     },
+     "volume_cm3": 2.64,
+     "est_mass_g": 3.2,
+     "est_time_min": 16,
+     "notes": [
+      "Print all bands of the family in one job: the swaps are the same three heights."
+     ],
+     "colour_swaps": [
+      {
+       "at_mm": 2.26,
+       "to": "spark"
+      },
+      {
+       "at_mm": 6.44,
+       "to": "loam"
+      }
+     ]
+    },
+    {
+     "file": "stl/t3-faceplate.stl",
+     "part": "faceplate",
+     "colour_hex": "#EFE3D0",
+     "colour_name": "sand",
+     "material": "PETG (matte)",
+     "nozzle_mm": 0.4,
+     "layer_mm": 0.16,
+     "first_layer_mm": 0.2,
+     "perimeters": 4,
+     "wall_mm": 1.6,
+     "top_layers": 5,
+     "bottom_layers": 4,
+     "infill": "25% gyroid",
+     "supports": false,
+     "brim_mm": 3,
+     "raft": false,
+     "orientation": "front face on the bed, inner face up. Every aperture is a vertical bore; the console recess is a pocket in the first 0.7 mm. Textured plate gives the matte sand face.",
+     "temperature": {
+      "nozzle_first": 245,
+      "nozzle_other": 240,
+      "bed_first": 85,
+      "bed_other": 80
+     },
+     "cooling": {
+      "fan_min_pct": 30,
+      "fan_max_pct": 60,
+      "disable_first_layers": 3
+     },
+     "retraction_mm": 0.8,
+     "z_hop_mm": 0.4,
+     "speed": {
+      "perimeter": 45,
+      "infill": 60,
+      "travel": 180
+     },
+     "volume_cm3": 22.07,
+     "est_mass_g": 20.2,
+     "est_time_min": 75,
+     "notes": [
+      "380 x 1.2 holes: print this plate first as a 40 x 40 coupon; a grille failure is a whole-plate reprint.",
+      "Console recess is the first 0.7 mm: if you want the loam console, swap after layer 4."
+     ]
+    },
+    {
+     "file": "stl/t3-cap.stl",
+     "part": "cap",
+     "colour_hex": "#211C16",
+     "colour_name": "loam",
+     "material": "PETG (matte)",
+     "nozzle_mm": 0.4,
+     "layer_mm": 0.16,
+     "first_layer_mm": 0.2,
+     "perimeters": 4,
+     "wall_mm": 1.6,
+     "top_layers": 5,
+     "bottom_layers": 4,
+     "infill": "25% gyroid",
+     "supports": false,
+     "brim_mm": 0,
+     "raft": false,
+     "orientation": "visible face on the bed, stem up. The bed face is the face you look at and press; a textured PEI plate is the sand finish.",
+     "temperature": {
+      "nozzle_first": 245,
+      "nozzle_other": 240,
+      "bed_first": 85,
+      "bed_other": 80
+     },
+     "cooling": {
+      "fan_min_pct": 30,
+      "fan_max_pct": 60,
+      "disable_first_layers": 3
+     },
+     "retraction_mm": 0.8,
+     "z_hop_mm": 0.4,
+     "speed": {
+      "perimeter": 45,
+      "infill": 60,
+      "travel": 180
+     },
+     "volume_cm3": 12.92,
+     "est_mass_g": 13.5,
+     "est_time_min": 52,
+     "notes": [
+      "Bed face is the visible face. Do not sand it."
+     ]
+    },
+    {
+     "file": "stl/t3-door.stl",
+     "part": "door",
+     "colour_hex": "#211C16",
+     "colour_name": "loam",
+     "material": "PETG",
+     "nozzle_mm": 0.4,
+     "layer_mm": 0.16,
+     "first_layer_mm": 0.2,
+     "perimeters": 4,
+     "wall_mm": 1.6,
+     "top_layers": 5,
+     "bottom_layers": 4,
+     "infill": "25% gyroid",
+     "supports": false,
+     "brim_mm": 0,
+     "raft": false,
+     "orientation": "outer face on the bed, plug up. 0.6 mm first layer, 1.4 mm plug standing on it.",
+     "temperature": {
+      "nozzle_first": 245,
+      "nozzle_other": 240,
+      "bed_first": 85,
+      "bed_other": 80
+     },
+     "cooling": {
+      "fan_min_pct": 30,
+      "fan_max_pct": 60,
+      "disable_first_layers": 3
+     },
+     "retraction_mm": 0.8,
+     "z_hop_mm": 0.4,
+     "speed": {
+      "perimeter": 45,
+      "infill": 60,
+      "travel": 180
+     },
+     "volume_cm3": 2.71,
+     "est_mass_g": 2.7,
+     "est_time_min": 14,
+     "notes": []
+    }
+   ]
+  },
+  "field": {
+   "parts": [
+    {
+     "file": "stl/field-body.stl",
+     "part": "body",
+     "colour_hex": "#EFE3D0",
+     "colour_name": "sand",
+     "material": "PETG",
+     "nozzle_mm": 0.4,
+     "layer_mm": 0.2,
+     "first_layer_mm": 0.2,
+     "perimeters": 4,
+     "wall_mm": 1.6,
+     "top_layers": 4,
+     "bottom_layers": 4,
+     "infill": "15% gyroid",
+     "supports": false,
+     "brim_mm": 0,
+     "raft": false,
+     "orientation": "back face on the bed, rim up. The foot, the bay and the bores all print as vertical walls; the rim's 0.5 chamfer is the only slope.",
+     "temperature": {
+      "nozzle_first": 245,
+      "nozzle_other": 240,
+      "bed_first": 85,
+      "bed_other": 80
+     },
+     "cooling": {
+      "fan_min_pct": 30,
+      "fan_max_pct": 60,
+      "disable_first_layers": 3
+     },
+     "retraction_mm": 0.8,
+     "z_hop_mm": 0.4,
+     "speed": {
+      "perimeter": 45,
+      "infill": 60,
+      "travel": 180
+     },
+     "volume_cm3": 23.38,
+     "est_mass_g": 16.3,
+     "est_time_min": 62,
+     "notes": [
+      "Bay and foot print without support: every wall is vertical in this orientation.",
+      "Print the gasket groove at 0.16 mm layers or the groove floor strings and the seal is cosmetic."
+     ]
+    },
+    {
+     "file": "stl/field-band.stl",
+     "part": "band",
+     "colour_hex": "#211C16",
+     "colour_name": "loam",
+     "material": "PETG",
+     "nozzle_mm": 0.4,
+     "layer_mm": 0.2,
+     "first_layer_mm": 0.2,
+     "perimeters": 4,
+     "wall_mm": 1.6,
+     "top_layers": 4,
+     "bottom_layers": 4,
+     "infill": "0% - the walls are the part",
+     "supports": false,
+     "brim_mm": 0,
+     "raft": false,
+     "orientation": "flat on the bed, ring axis vertical. Colour changes are layer changes here - that is why the band is a ring.",
+     "temperature": {
+      "nozzle_first": 245,
+      "nozzle_other": 240,
+      "bed_first": 85,
+      "bed_other": 80
+     },
+     "cooling": {
+      "fan_min_pct": 30,
+      "fan_max_pct": 60,
+      "disable_first_layers": 3
+     },
+     "retraction_mm": 0.8,
+     "z_hop_mm": 0.4,
+     "speed": {
+      "perimeter": 45,
+      "infill": 60,
+      "travel": 180
+     },
+     "volume_cm3": 2.98,
+     "est_mass_g": 3.6,
+     "est_time_min": 17,
+     "notes": [
+      "Print all bands of the family in one job: the swaps are the same three heights."
+     ],
+     "colour_swaps": [
+      {
+       "at_mm": 4.8,
+       "to": "safety orange"
+      },
+      {
+       "at_mm": 4.8,
+       "to": "loam"
+      },
+      {
+       "at_mm": 5.08,
+       "to": "spark"
+      },
+      {
+       "at_mm": 9.32,
+       "to": "loam"
+      }
+     ]
+    },
+    {
+     "file": "stl/field-faceplate.stl",
+     "part": "faceplate",
+     "colour_hex": "#211C16",
+     "colour_name": "loam",
+     "material": "PETG (matte)",
+     "nozzle_mm": 0.4,
+     "layer_mm": 0.16,
+     "first_layer_mm": 0.2,
+     "perimeters": 4,
+     "wall_mm": 1.6,
+     "top_layers": 5,
+     "bottom_layers": 4,
+     "infill": "25% gyroid",
+     "supports": false,
+     "brim_mm": 0,
+     "raft": false,
+     "orientation": "front face on the bed, inner face up. Every aperture is a vertical bore; the console recess is a pocket in the first 0.7 mm. Textured plate gives the matte sand face.",
+     "temperature": {
+      "nozzle_first": 245,
+      "nozzle_other": 240,
+      "bed_first": 85,
+      "bed_other": 80
+     },
+     "cooling": {
+      "fan_min_pct": 30,
+      "fan_max_pct": 60,
+      "disable_first_layers": 3
+     },
+     "retraction_mm": 0.8,
+     "z_hop_mm": 0.4,
+     "speed": {
+      "perimeter": 45,
+      "infill": 60,
+      "travel": 180
+     },
+     "volume_cm3": 14.8,
+     "est_mass_g": 13.5,
+     "est_time_min": 52,
+     "notes": []
+    },
+    {
+     "file": "stl/field-cap.stl",
+     "part": "cap",
+     "colour_hex": "#FF6600",
+     "colour_name": "safety orange",
+     "material": "PETG (matte)",
+     "nozzle_mm": 0.4,
+     "layer_mm": 0.16,
+     "first_layer_mm": 0.2,
+     "perimeters": 4,
+     "wall_mm": 1.6,
+     "top_layers": 5,
+     "bottom_layers": 4,
+     "infill": "25% gyroid",
+     "supports": false,
+     "brim_mm": 0,
+     "raft": false,
+     "orientation": "visible face on the bed, stem up. The bed face is the face you look at and press; a textured PEI plate is the sand finish.",
+     "temperature": {
+      "nozzle_first": 245,
+      "nozzle_other": 240,
+      "bed_first": 85,
+      "bed_other": 80
+     },
+     "cooling": {
+      "fan_min_pct": 30,
+      "fan_max_pct": 60,
+      "disable_first_layers": 3
+     },
+     "retraction_mm": 0.8,
+     "z_hop_mm": 0.4,
+     "speed": {
+      "perimeter": 45,
+      "infill": 60,
+      "travel": 180
+     },
+     "volume_cm3": 5.82,
+     "est_mass_g": 6.1,
+     "est_time_min": 26,
+     "notes": [
+      "Bed face is the visible face. Do not sand it."
+     ]
+    },
+    {
+     "file": "stl/field-door.stl",
+     "part": "door",
+     "colour_hex": "#FF6600",
+     "colour_name": "safety orange",
+     "material": "PETG",
+     "nozzle_mm": 0.4,
+     "layer_mm": 0.16,
+     "first_layer_mm": 0.2,
+     "perimeters": 4,
+     "wall_mm": 1.6,
+     "top_layers": 5,
+     "bottom_layers": 4,
+     "infill": "25% gyroid",
+     "supports": false,
+     "brim_mm": 0,
+     "raft": false,
+     "orientation": "outer face on the bed, plug up. 0.6 mm first layer, 1.4 mm plug standing on it.",
+     "temperature": {
+      "nozzle_first": 245,
+      "nozzle_other": 240,
+      "bed_first": 85,
+      "bed_other": 80
+     },
+     "cooling": {
+      "fan_min_pct": 30,
+      "fan_max_pct": 60,
+      "disable_first_layers": 3
+     },
+     "retraction_mm": 0.8,
+     "z_hop_mm": 0.4,
+     "speed": {
+      "perimeter": 45,
+      "infill": 60,
+      "travel": 180
+     },
+     "volume_cm3": 2.86,
+     "est_mass_g": 2.8,
+     "est_time_min": 15,
+     "notes": []
+    }
+   ]
+  }
+ }
+}

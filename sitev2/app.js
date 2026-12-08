@@ -192,7 +192,7 @@
           state.textContent = '';
         }, 2400);
       }).catch(() => {
-        state.textContent = 'Copy blocked — select the list instead.';
+        state.textContent = 'Copy blocked. Select the list instead.';
       });
     });
   });
@@ -228,7 +228,7 @@
       note.classList.add('ok');
       const btn = form.querySelector('button');
       if (btn) {
-        btn.textContent = 'Held ✓';
+        btn.textContent = 'Held here ✓';
         btn.style.background = 'var(--sand)';
       }
     });
