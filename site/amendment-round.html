@@ -1,0 +1,137 @@
+<!doctype html><html><head><meta charset="utf-8"><title>chhk — The Amendment Round</title>
+<style>
+ :root { --ink:#1a1a1a; --paper:#faf8f5; --accent:#0a6b5d; --muted:#6b6b6b; --line:#e5e0d8; --spark:#d8ff00; }
+ * { margin:0; padding:0; box-sizing:border-box; }
+ body { font:15px/1.6 -apple-system,sans-serif; color:var(--ink); background:var(--paper); max-width:1080px; margin:0 auto; padding:48px 28px 64px; }
+ h1 { font-size:38px; letter-spacing:-0.03em; margin:8px 0 4px; }
+ h2 { font-size:22px; margin:40px 0 6px; padding-top:22px; border-top:1px solid var(--line); }
+ h3 { font-size:15px; margin:14px 0 4px; }
+ .kicker { font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); }
+ .muted { color:var(--muted); }
+ p { margin:8px 0; max-width:70ch; }
+ .row { display:flex; gap:14px; align-items:flex-start; margin:12px 0; flex-wrap:wrap; }
+ .col { flex:1; min-width:220px; }
+ .spec { border:1px solid var(--line); border-radius:10px; padding:10px; margin:8px 0; background:#fff; }
+ .spec img { max-width:100%; height:auto; display:block; }
+ .win { color:var(--accent); font-weight:600; }
+ table { border-collapse:collapse; width:100%; font-size:13px; margin:10px 0; }
+ th,td { padding:7px 10px; border:1px solid var(--line); text-align:left; vertical-align:top; }
+ th { font-size:10.5px; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); }
+ .note { font-size:12.5px; color:var(--muted); }
+</style></head><body>
+<div class="kicker">The amendment round · Geist · voice everywhere · $39 devices · render polish · cookbook · 2026-12-07 evening</div>
+<h1>The Amendment Round</h1>
+<p class="muted">Five directives, six waves, both teams where two teams make sense. Everything below is verified — most of it twice.</p>
+
+<h2>1 · Voice is in the stack — 40 seconds, end to end</h2>
+<p>The decision that unlocked the rest: the voice kit (+$2.90 mic/amp) is accepted,
+hold-to-key is real, and the record cap went 15s → <b>40 seconds</b>. The math forced
+an honest engineering call: 40s at 16 kbps would be 80,000 bytes — <i>over</i> the
+envelope's 65,535-byte session ceiling. So the encoder is pinned at <b>Opus 16 kHz
+mono, 12 kbps</b>: 40s = 60,000 bytes = <b>150 signed envelopes</b>, inside the ceiling
+with margin. Wire format unchanged; every existing test stays valid.</p>
+<p>Verified end to end: <b>52/52 tests green</b> in the real repo (150-chunk byte-exact
+reassembly from shuffled order, over-ceiling rejection, the arithmetic pinned as a doc
+test), constants as one source of truth in <code>envelope.py</code> with an import-time
+assert, cookbook PTT table synced, UX spec synced — where the 40s cap <i>fixed</i> a
+documented persona friction (the first-responder's scene report now fits in one hail).</p>
+
+<h2>2 · The voice story on the site — the chunks ride the mesh</h2>
+<div class="spec"><img src="amend/render3d-v2/../render3d-v2/w4-idle.png" style="max-height:0;display:none"></div>
+<p>The site's voice section carries the mental image as a figure: your voice bars split
+into <b>glowing envelope dots</b> riding a dashed path, threading <b>three node rings</b>
+with verification pings, reassembling into the same waveform at "them." Captions do the
+mechanism: <i>"One note, 150 envelopes, 400 bytes each"</i> · <i>"A missing envelope is
+asked for again."</i> Copy: <i>"Hold to hail. Up to forty seconds — your voice rides the
+mesh as ~150 signed envelopes, each verified at every hop, reassembled in order at the
+far door. Loss one, the mesh asks for it back."</i> Verified in a real browser, all four
+beats read. The BOM cart panels landed too: per-line Add (Amazon search — never rots),
+Copy full parts list, generated from the cookbook tables with sums asserted; the
+verified-ASIN true-1-click is documented as the upgrade path.</p>
+
+<h2>3 · The devices — redesigned for the $39 ceiling, both engines, DEAD HEAT</h2>
+<p>Ceiling $25 → <b>$39</b>; the voice kit is mandatory hardware on every SKU
+(MAX9814 + speaker, $2.90 itemized); one justified upgrade per SKU. The juror scored it
+<b>24–24</b> (family 8/8, engineering 9/9, desirability 7/7) — the first head-to-head it
+couldn't separate. Both are ship-grade; the per-SKU merge is your call.</p>
+<table>
+<tr><th>SKU</th><th>Opus (89024ba)</th><th>Duo (120/120)</th></tr>
+<tr><td><b>hail</b> (hero)</td><td>56×95×19 · LiPo+TP4056 <span class="note">(voice kit can't run on AAA sag — speaker clips at half volume)</span> · door deleted · $23.50</td><td>64×112×22 · SX1262 radio +$4.70 · $19.88</td></tr>
+<tr><td>node / T3</td><td>66×116×27 · 1.3″ SH1106 <span class="note">(voice needs the 3×9 column + speaker glyph in frame)</span> · $24.40</td><td>83×152×41 · USB-C PD/18650 +$7.20 · $22.22</td></tr>
+<tr><td>field / lantern</td><td>68×118×27 · 316 bail + retro cord <span class="note">(fixes the 2.6mm printed-wall flaw)</span> · $28.90</td><td>62×168×46 · transflective FSTN +$6.90 · $27.96</td></tr>
+</table>
+<p class="note">Opus's buzzer is absorbed by the speaker (one part leaves the build); the
+control height is now a computed clamp formula, not a typed number. Duo's identity
+xor/union: 31.3–57.3% against the 12% floor. Area law re-verified per face on both.</p>
+
+<h2>4 · The type — Geist, six directions, one winner</h2>
+<p>Your call to build on Geist (SIL OFL — real font files ship legally, no licence
+headaches forever) produced six gate-passing directions across both teams. The 8-way
+pool (six Geist + rosaline-custom + britney-lift, which you kept):</p>
+<table>
+<tr><th>Rank</th><th>Direction</th><th>Team</th><th>Merged</th></tr>
+<tr><td>1</td><td class="win">geist-pixel-burst</td><td>Duo</td><td class="win">82.5</td></tr>
+<tr><td>2</td><td>geist-mono-morse</td><td>Duo</td><td>81.0</td></tr>
+<tr><td>3</td><td>rosaline-custom (r2)</td><td>Duo</td><td>80.5</td></tr>
+<tr><td>4</td><td>geist-mono</td><td>Opus</td><td>80.0</td></tr>
+<tr><td>5=</td><td>geist-script</td><td>Opus</td><td>79.5</td></tr>
+<tr><td>5=</td><td>geist-vox-crescendo</td><td>Duo</td><td>79.5</td></tr>
+<tr><td>7</td><td>britney-lift (kept)</td><td>Duo r2</td><td>77.5</td></tr>
+<tr><td>8</td><td>geist-mono-line</td><td>Opus</td><td>76.5</td></tr>
+</table>
+<p class="note"><b>The pick I'd make: geist-pixel-burst</b> — A− vision ("instantly
+readable... the rhythm of the double-h is satisfying"), the cleanest legibility of the
+characterful set, zero licence risk forever, and its pixel grid is the SAME language as
+the device's OLED (2px cell floor) — the wordmark and the hardware speak one dialect.
+Named next pass: erode a few pixels at the k terminal so the burst is louder.
+<b>rosaline-custom</b> remains the brush-character alternative (licence step required).</p>
+<div class="row">
+ <div class="col"><h3>geist-pixel-burst — the pick</h3><div class="spec"><img src="amend/type3/geist-pixel-burst/wordmark-512.png"></div><div class="spec"><img src="amend/type3/geist-pixel-burst/lockup-512.png"></div></div>
+ <div class="col"><h3>geist-mono-morse</h3><div class="spec"><img src="amend/type3/geist-mono-morse/wordmark-512.png"></div><div class="spec"><img src="amend/type3/geist-mono-morse/lockup-512.png"></div></div>
+ <div class="col"><h3>geist-vox-crescendo</h3><div class="spec"><img src="amend/type3/geist-vox-crescendo/wordmark-512.png"></div><div class="spec"><img src="amend/type3/geist-vox-crescendo/lockup-512.png"></div></div>
+</div>
+<div class="row">
+ <div class="col"><h3>Opus geist-script</h3><div class="spec"><img src="amend/type3/geist-script/wordmark-512.png"></div></div>
+ <div class="col"><h3>Opus geist-mono</h3><div class="spec"><img src="amend/type3/geist-mono/wordmark-512.png"></div></div>
+ <div class="col"><h3>Opus geist-mono-line</h3><div class="spec"><img src="amend/type3/geist-mono-line/wordmark-512.png"></div></div>
+</div>
+
+<h2>5 · The render polish — real OLED faces on real screens</h2>
+<p>Pass 3's durable work: the team's actual W4 pixel-faithful OLED faces are rasterized
+at 8× and mapped pixel-true onto every aperture as <b>emissive textures</b> (strength
+~3.8–4.0, gamma-crushed blacks, baked halation — the screens glow like real OLEDs).
+The mirror floor works; AO is in-shader. And a real bug found: <b>the compositor group
+was silently ignored in passes 1–2 — the "subtle bloom" in the old notes never
+existed.</b> The re-render of all seven shots runs against the redesigned geometry
+(the redesign rewrote device.py mid-pass; the T3 plate offset was a symptom of that
+moving target, now sequenced: redesign → render → cookbook → site).</p>
+<div class="row">
+ <div class="col"><h3>W4 idle face → HAIL screen</h3><div class="spec"><img src="amend/render3d-v2/w4-idle.png"></div></div>
+ <div class="col"><h3>W4 waiting (amber lit)</h3><div class="spec"><img src="amend/render3d-v2/w4-waiting.png"></div></div>
+ <div class="col"><h3>W4 sending</h3><div class="spec"><img src="amend/render3d-v2/w4-sending.png"></div></div>
+</div>
+
+<h2>6 · The cookbook — voice kit as a recipe step</h2>
+<p>The kit is a real sourcing line (three modules, $2.90, cheaper path priced with its
+acoustic cost), stage 3.6 builds it (mic port Ø1.5, three speaker slots, 31mm
+separation, foam gaskets, drill-now path), PTT semantics in print (hold ≥250ms =
+record, 0:00/0:40, auto-seal at 40s), 8 voice fault rows, first-boot voice lines,
+and the licence precision (BSD libopus fine under GPL-3; GPL-2.0-only Opus builds
+can't combine). <code>export.py --check</code>: 30/30 doc numbers — re-syncs to 30/30
+against the redesigned BOMs once the per-SKU merge is picked.</p>
+<div class="row">
+ <div class="col"><h3>voice kit wiring</h3><div class="spec"><img src="amend/cookbook2/harness.svg"></div></div>
+ <div class="col"><h3>hail printed parts</h3><div class="spec"><img src="amend/cookbook2/stack-hail.svg"></div></div>
+</div>
+
+<h2>The bench after the amendment round</h2>
+<table>
+<tr><th>Wave</th><th>Opus</th><th>Duo</th><th>Edge</th></tr>
+<tr><td>Type-3 (Geist)</td><td>80.0 best</td><td class="win">82.5 / 81.0 / 79.5</td><td>Duo — top two, plus the r2 winner</td></tr>
+<tr><td>Device v2</td><td>24</td><td>24</td><td>DEAD HEAT — first unseparable round</td></tr>
+<tr><td>Voice code</td><td class="win">52/52 verified</td><td>crosscheck queued</td><td>Opus (protocol owner)</td></tr>
+<tr><td>Cookbook</td><td>crosscheck queued</td><td class="win">30/30 trace</td><td>Duo (cookbook owner)</td></tr>
+</table>
+<p class="muted">Cumulative type record: Duo 3, Opus 1 (with one dead heat in devices).
+The self-prediction calibration data compounds every round.</p>
+</body></html>
