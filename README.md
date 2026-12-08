@@ -10,6 +10,18 @@ envelopes; a $12 ESP32 notifier on your desk flashes when something arrives for 
 node in the chain has an uplink, Ethereum calldata acts as the long-haul post office. It is
 deliberately **not chat** — minutes to days, like mail, like ham radio.
 
+## Agents are correspondents, not plugins
+
+chhk treats AI agents as peers in the same trust fabric as people: an agent holds
+its own Ed25519 key, gets TOFU-pinned by relays, and lives in your contacts file
+like any correspondent. The speak-through layer (`speak()`, `speak_voice()`) lets
+your agent mail your own device — a line on the OLED, or read aloud through the
+speaker — with device-side consent: the SHOW flag is a request, your contacts file
+is the consent, and nothing is ever executable. Tribes (specced) extend this to
+groups: a shared group key distributed as mail, membership = possession, and one
+shared agent mind for a crew. Not a bot bolted onto the mesh — a member of it.
+See docs/SPEAK.md and docs/VOICE.md.
+
 ## Quick start (Python, 60 seconds)
 
 ```python

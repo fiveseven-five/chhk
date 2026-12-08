@@ -125,3 +125,28 @@ mail); key changes after pinning require operator action (no silent key rotation
 rotating id looks like a new unpinned sender and must re-announce through a channel the
 operator audits). Implemented in `envelope.build_key_announce` / `parse_key_announce`,
 relay pinning, and `chhk/test_tofu.py`.
+## Agents as peer correspondents (implemented: SHOW + speak-through; specced: tribes)
+
+chhk's trust fabric treats AI agents the same way it treats people, and this is a
+deliberate architectural position, not a feature: existing agent-over-mesh work
+bridges a *bot* (a service you talk at); chhk admits the agent *into the fabric*.
+
+* **Peer identity (implemented)** — an agent holds its own Ed25519 key, is TOFU-pinned
+  by relays, and appears in a contacts file like any correspondent. Same rules, same
+  verification, same audit trail.
+* **Device-side consent (implemented, `SHOW` flag 0x08)** — an agent may ASK a device
+  to surface mail on the idle screen (or read it aloud via the voice kit). The flag is
+  signed but ignorable; consent lives in the device's contacts file
+  (`display_authorized()`); payloads are data, never executable. A stranger cannot
+  flash your screen; a correspondent you added can.
+* **The shared mind (specced, `SOCIAL-LAYER-SPEC.md`)** — tribes distribute a group key
+  AS MAIL: membership = possession. Group mail is ordinary mail addressed to the group
+  key hash (no protocol change). An agent holding the tribe's key is the crew's shared
+  correspondent: one envelope reaches every member, and what one member teaches the
+  agent, the whole crew inherits. Rekeying (epoch bump) is revocation.
+* **@tags (specced)** — relay-local, first-claim-at-boot, expiry by non-announcement:
+  human-vision names without a global registry. Attendance is the claim.
+
+Design consequence: there is no "agent channel" and no bot service. Every interaction
+between a human, an agent, and a device is ordinary signed mail, auditable by the same
+tools, gated by the same contacts, carried by the same three tiers.
