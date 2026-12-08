@@ -184,12 +184,16 @@ if is_voice(d):                     # flags bit 0x04 (also accepts raw env/paylo
 - same index, different bytes → `ValueError` (a signature-valid conflict is a bug
   or a malicious sender; never pick one silently);
 - different `session_id` / `chunk_total` / `total_bytes` → `ValueError`;
+- a chunk whose frame would push the buffered total past the signed
+  `total_bytes` → `ValueError` (the ceiling is enforced on the SUM of frames,
+  not just per chunk, so 255 × 1024 B cannot buffer 4× the u16 claim);
 - `reassemble()` refuses incomplete sessions and refuses a total length that
   disagrees with the signed header.
 
 Play-side gate: `is_voice_session_complete(asm)` is True only for a fully
 assembled session whose signed `total_bytes` is within `MAX_SESSION_BYTES`
-(65 535). It accepts a `VoiceAssembler` or a `status()` dict, never raises, and
+(65 535) and whose buffered bytes equal that signed total. It accepts a
+`VoiceAssembler` or a `status()` dict, never raises, and
 returns False for incomplete, forged over-ceiling, or non-session input — so a
 caller can play-or-NACK on one boolean instead of hand-checking three fields.
 

@@ -108,7 +108,7 @@ an envelope beyond the treatment its payload type already gets.
 |---|---|
 | forged sender | Ed25519 signature over header + payload hash; `parse()` is mandatory |
 | tampered flags/text/audio | flags and payload are signed; any flip fails verification |
-| replay | per-envelope nonce, `expires_at`, and relay dedupe on the full envelope hash |
+| replay | `expires_at` + per-relay dedupe on (sender, recipient, payload hash); the dedupe set is bounded, so heavy churn can re-admit an unexpired envelope |
 | screen griefing | contact gate + `hold_s <= 300` + user dismissal |
 | huge text / voice bomb | 512 B text cap; VOICE chunk/session caps; contact gate |
 | stranger takeover | `display_authorized()` False: queued, never rendered |

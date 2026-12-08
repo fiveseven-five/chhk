@@ -189,9 +189,12 @@ def test_chaos_announce_flood_keydir_bounded(alice):
     for ann in announces:
         r._ingest(ann)
     assert len(r.keydir) == 32, f"keydir flood pinned {len(r.keydir)} keys"
-    # 1 operator-pinned key + 31 TOFU slots == the keydir_max ceiling
-    assert r.tofu_pins == 31
-    assert r.dropped_unpinned == 500 - 31
+    # redteam fix: a full keydir evicts the oldest NON-operator TOFU pin instead
+    # of hard-refusing every new correspondent until restart. All 500 announces
+    # therefore pin (churning slots); the operator key is never a victim.
+    assert r.tofu_pins == 500
+    assert r.dropped_unpinned == 0
+    assert _id(pub) in r.keydir, "operator pin was evicted by the flood"
     assert len(r.queue) == 0            # announcements are control traffic
     _check_invariants(r, "announce flood")
 

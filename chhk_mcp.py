@@ -169,7 +169,10 @@ def announce_key(relay_host: str, relay_port: int) -> str:
     priv = _get_priv()
     pub = _pub(priv)
     ann = env_mod.build_key_announce(priv, pub)
-    _send_udp(ann, relay_host, relay_port)
+    try:
+        _send_udp(ann, relay_host, relay_port)
+    except OSError as e:
+        return json.dumps({"error": f"announce failed: {e}"})
     return json.dumps({"announced": hashlib.sha256(pub).hexdigest(),
                        "to": f"{relay_host}:{relay_port}"})
 
@@ -179,7 +182,10 @@ def send(envelope_hex: str, relay_host: str, relay_port: int) -> str:
         env = bytes.fromhex(envelope_hex.replace("0x", ""))
     except ValueError:
         return json.dumps({"error": "envelope must be hex"})
-    _send_udp(env, relay_host, relay_port)
+    try:
+        _send_udp(env, relay_host, relay_port)
+    except OSError as e:  # e.g. EMSGSIZE for an over-UDP-limit envelope
+        return json.dumps({"error": f"send failed: {e}"})
     return json.dumps({"sent": len(env), "to": f"{relay_host}:{relay_port}"})
 
 

@@ -51,7 +51,11 @@ def parse(env, verify_key, now=None):
     if verify_key is None:
         raise ValueError('verify_key is mandatory')
     if isinstance(verify_key, (bytes, bytearray)):
-        verify_key = Ed25519PublicKey.from_public_bytes(verify_key)
+        raw_verify_key = bytes(verify_key)
+        verify_key = Ed25519PublicKey.from_public_bytes(raw_verify_key)
+    else:
+        from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
+        raw_verify_key = verify_key.public_bytes(Encoding.Raw, PublicFormat.Raw)
     now = int(time.time()) if now is None else now
     o = 0
     def take(n):
@@ -68,6 +72,12 @@ def parse(env, verify_key, now=None):
         raise ValueError('unsupported version')
     flags = take(1)[0]
     sender_key_id = take(32)
+    # The verifier's key MUST be the key the header names. Without this binding a
+    # caller (or an MCP verify) could check the signature against an attacker key
+    # while the parsed result still reports the victim's sender_key_id — a forged
+    # "verified" result attributed to someone who never signed anything.
+    if hashlib.sha256(raw_verify_key).digest() != sender_key_id:
+        raise ValueError('signature verification failed: verify key is not the sender')
     recipient_key_hash = take(32)
     expires_at = struct.unpack('>Q', take(8))[0]
     if now >= expires_at:
@@ -510,18 +520,22 @@ def is_display(obj):
 def display_authorized(parsed_or_sender, contacts):
     """Reference DEVICE policy for SHOW: honor it only for a CONTACTS sender.
 
-    parsed_or_sender: a dict from parse()/parse_header() (uses 'sender_key_id')
-                      or a sender_key_id hex string.
+    parsed_or_sender: a dict from parse() (uses 'sender_key_id'), or a
+                      sender_key_id hex string. A dict that did not come out of
+                      full verification is refused: parse_header() output has no
+                      signature behind its sender id and must never consent.
     contacts: an iterable/set of trusted sender_key_id hex strings, or a mapping
               whose keys are those ids (the device's contacts file).
 
     Returns True only for a well-formed id present in contacts; False for
-    strangers, empty contacts, malformed input. This is deliberately SEPARATE
-    from is_display(): the flag is the ask, this is the consent. A device must
-    call it AFTER mandatory signature verification, against its own contacts
-    file, and must default to silence on any error.
+    strangers, empty contacts, malformed input, and unverified dicts. This is
+    deliberately SEPARATE from is_display(): the flag is the ask, this is the
+    consent. A device must call it AFTER mandatory signature verification,
+    against its own contacts file, and must default to silence on any error.
     """
     if isinstance(parsed_or_sender, dict):
+        if parsed_or_sender.get('verified') is not True:
+            return False
         sid = parsed_or_sender.get('sender_key_id')
     elif isinstance(parsed_or_sender, (bytes, bytearray, memoryview)):
         try:
@@ -655,6 +669,10 @@ class VoiceAssembler:
         self.codec = None
         self.chunks = {}
 
+    def bytes_have(self):
+        """Audio bytes buffered so far (never more than the signed total_bytes)."""
+        return sum(len(f) for f in self.chunks.values())
+
     def add(self, payload, sender_key_id=None):
         d = parse_voice(payload)
         if self.sender_key_id is not None:
@@ -683,6 +701,12 @@ class VoiceAssembler:
                 raise ValueError('conflicting duplicate voice chunk')
             return {'added': False, 'have': len(self.chunks),
                     'total': self.chunk_total, 'complete': self.complete()}
+        # The per-chunk check (frame <= total_bytes) is not enough: nothing bound
+        # the SUM, so 255 x 1024 B chunks could buffer 261 kB under a 65 535 B
+        # claim, report 'complete', then fail reassembly. Cap at ingest.
+        if self.bytes_have() + len(d['frame']) > self.total_bytes:
+            raise ValueError(
+                f'voice session overruns its signed total_bytes ({self.total_bytes})')
         self.chunks[i] = d['frame']
         return {'added': True, 'have': len(self.chunks),
                 'total': self.chunk_total, 'complete': self.complete()}
@@ -700,7 +724,8 @@ class VoiceAssembler:
                 'sender_key_id': self.sender_key_id,
                 'codec': self.codec, 'have': len(self.chunks),
                 'total': self.chunk_total, 'missing': self.missing(),
-                'total_bytes': self.total_bytes, 'complete': self.complete()}
+                'total_bytes': self.total_bytes, 'bytes_have': self.bytes_have(),
+                'complete': self.complete()}
 
     def reassemble(self):
         """Concatenate chunks by index; refuse to guess. Raises if incomplete or
@@ -745,4 +770,14 @@ def is_voice_session_complete(obj, max_bytes=MAX_SESSION_BYTES):
     if total is not None and (not isinstance(total, int)
                               or not (1 <= total <= VOICE_MAX_CHUNKS)):
         return False
+    # A complete-by-index session is not playable if the buffered bytes disagree
+    # with the signed total_bytes (the old overrun lie: 255 x 1024 B under a
+    # 65 535 B claim). Assemblers always report bytes_have; plain status dicts
+    # without it keep the previous semantics.
+    bytes_have = status.get('bytes_have')
+    if bytes_have is not None:
+        if not isinstance(bytes_have, int) or isinstance(bytes_have, bool):
+            return False
+        if bytes_have != total_bytes:
+            return False
     return True

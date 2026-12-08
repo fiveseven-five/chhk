@@ -35,7 +35,13 @@ key hash, absolute expiry, nonce, payload SHA-256). hop_count remains mutable pe
 
 Verification is mandatory: envelope.parse(env, verify_key) rejects missing/invalid
 signatures, expired envelopes, and hop-limit violations, and returns verified=true.
-Deduplication keys on the SHA-256 of the full signed envelope.
+The verify key must also hash to the header's sender_key_id — a signature checked
+against some other key is refused, so a parser can never report "verified" for a
+sender who did not sign.
+Deduplication keys on (sender key id, recipient key hash, payload SHA-256) — not the
+unsigned hop byte — so a hop rewrite cannot re-inject the same mail through the same
+relay. The seen set is bounded memory: a prolonged churn can evict an unexpired entry
+and re-admit a replay (see redteam/REDTEAM-REPORT.md).
 
 
 > **How to read this document:** each section opens with a one-sentence takeaway in *italics*.
@@ -121,10 +127,15 @@ pins always take precedence.
 their own announcement (the TOFU bargain every mesh protocol makes: SSH's
 `accept-new`, Noise's first-message trust). Mitigations at the protocol level: operator
 pins beat announcements; announcements are control traffic (never stored/forwarded as
-mail); key changes after pinning require operator action (no silent key rotation: a
-rotating id looks like a new unpinned sender and must re-announce through a channel the
-operator audits). Implemented in `envelope.build_key_announce` / `parse_key_announce`,
-relay pinning, and `chhk/test_tofu.py`.
+mail); a rotation is accepted only from the OLD pinned key and is forward-only — the
+first recorded successor wins, so a replayed or stale transition is ignored
+(`rotation_conflicts`), and a key change after pinning cannot be forged without the
+old key. A second rotation of the same identity needs operator action. The key
+directory is bounded: a full directory evicts the oldest non-operator TOFU pin
+rather than refusing every new correspondent forever (operator pins are never
+evicted); a sustained announce flood can still churn slots — see
+redteam/REDTEAM-REPORT.md. Implemented in `envelope.build_key_announce` /
+`parse_key_announce`, relay pinning, and `chhk/test_tofu.py`.
 ## Agents as peer correspondents (implemented: SHOW + speak-through; specced: crews)
 
 chhk's trust fabric treats AI agents the same way it treats people, and this is a

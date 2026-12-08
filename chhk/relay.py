@@ -30,9 +30,15 @@ class Relay:
         self.ttl_hours = ttl_hours
         self.hops_max = hops_max
         self.keydir = dict(keydir or {})   # sender_key_id(hex) -> Ed25519PublicKey
+        # Operator pins (the seed keydir) are never evicted. TOFU pins are
+        # evictable oldest-first: without eviction a 4096-datagram announce flood
+        # permanently locks every NEW correspondent out until the relay restarts.
+        self._operator_ids = set(self.keydir)
+        self._tofu_order = OrderedDict()
         self.dropped_unpinned = 0
         self.tofu_pins = 0                 # keys pinned via self-certifying announcement
         self.rotations = {}                # old_id(hex) -> new_id(hex), old-key-signed
+        self.rotation_conflicts = 0        # replayed/stale transitions ignored
         self.verify_failures = 0           # envelopes that failed mandatory verification
         self.last_verify_error = ""
         self.forward_overflows = 0         # forwards skipped when the thread budget was full
@@ -71,9 +77,21 @@ class Relay:
                 self.keydir[key_id] = Ed25519PublicKey.from_public_bytes(pub_bytes)
                 return True
             if len(self.keydir) >= self.keydir_max:
-                self.dropped_unpinned += 1
-                return False
+                # Evict the oldest NON-operator TOFU pin instead of refusing the
+                # new key forever. A full directory must degrade (churn) rather
+                # than permanently deny onboarding to every new correspondent.
+                victim = None
+                for cand in self._tofu_order:
+                    if cand not in self._operator_ids and cand in self.keydir:
+                        victim = cand
+                        break
+                if victim is None:
+                    self.dropped_unpinned += 1
+                    return False
+                self.keydir.pop(victim, None)
+                self._tofu_order.pop(victim, None)
             self.keydir[key_id] = Ed25519PublicKey.from_public_bytes(pub_bytes)
+            self._tofu_order[key_id] = True
             return True
 
     def _ingest(self, data):
@@ -128,6 +146,14 @@ class Relay:
             old_id = hashlib.sha256(old_pub).hexdigest()
             new_id = hashlib.sha256(new_pub).hexdigest()
             if old_id in self.keydir:  # only pinned keys can rotate
+                with self.lock:
+                    already = self.rotations.get(old_id)
+                    if already is not None and already != new_id:
+                        # Trust only moves forward: a replayed (or stale) old
+                        # transition must not rewind an identity that already
+                        # rotated to a successor.
+                        self.rotation_conflicts += 1
+                        return
                 if not self._pin_key(new_id, new_pub):
                     return  # keydir full: cannot follow this rotation safely
                 with self.lock:
@@ -193,6 +219,7 @@ class Relay:
                     'digests': digests,
                     'dropped_unpinned': self.dropped_unpinned,
                     'tofu_pins': self.tofu_pins,
+                    'rotation_conflicts': self.rotation_conflicts,
                     'forward_overflows': self.forward_overflows,
                     'verify_failures': self.verify_failures}
 
