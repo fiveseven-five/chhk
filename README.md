@@ -2,6 +2,9 @@
 
 *a resilient coordination layer in case we go dark. over. chhk*
 
+**Live site: https://chhk-site.fivesevenfive.workers.dev** · cookbook, device renders,
+simulator and the builder-cohort form, all served from the edge.
+
 ## TL;DR
 
 CHHK is a store-and-forward mesh mail protocol for when the internet degrades or disappears.
@@ -105,6 +108,11 @@ python3 -m pytest tests/ chhk/ chhk_onchain/ -q   # full suite incl. sim-only EV
 ```
 
 ## Build the radio (the cookbook)
+
+Building one? Say so. The builder cohort is the list behind this project:
+cookbook updates, firmware drops, and a @handle claim when your node first
+boots. No preorder, no ship date — the mesh grows one kitchen table at a time.
+
 
 `cookbook/` is the complete build manual: `ASSEMBLY.md` (every step, every
 torque, every gasket), `stl/` + `3mf/` (printable shells), `print-settings.json`,
