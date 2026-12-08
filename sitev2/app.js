@@ -1,0 +1,253 @@
+/* chhk — launch site behaviour, revision 2
+   Reveal, menu, relay token, reservation stub.
+   No dependencies, no network calls. */
+
+(function () {
+  'use strict';
+
+  document.documentElement.classList.add('js');
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+
+  /* ---------- top bar ---------- */
+  const bar = $('#topbar');
+  if (bar) {
+    const onScroll = () => bar.classList.toggle('scrolled', (window.scrollY || 0) > 10);
+    onScroll();
+    addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  /* ---------- mobile menu ---------- */
+  const menu = $('.menu');
+  if (menu) {
+    menu.addEventListener('click', (e) => {
+      if (e.target.closest('a')) menu.open = false;
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu.open) {
+        menu.open = false;
+        const summary = $('summary', menu);
+        if (summary) summary.focus();
+      }
+    });
+  }
+
+  /* ---------- current section in the nav ---------- */
+  const navLinks = $$('.nav a');
+  if (navLinks.length && 'IntersectionObserver' in window) {
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        navLinks.forEach((l) => l.classList.toggle('on', l.getAttribute('href') === '#' + e.target.id));
+      });
+    }, { rootMargin: '-42% 0px -52% 0px', threshold: 0 });
+    ['mark', 'devices', 'mesh', 'voice', 'agents', 'specs'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) spy.observe(el);
+    });
+  }
+
+  /* ---------- reveal ---------- */
+  const revealEls = $$('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    revealEls.forEach((el) => el.classList.add('in'));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+    revealEls.forEach((el) => io.observe(el));
+    // Content must never stay hidden: reveal anything left after 1.5 s.
+    setTimeout(() => {
+      revealEls.forEach((el) => {
+        if (!el.classList.contains('in')) {
+          el.classList.add('in');
+          io.unobserve(el);
+        }
+      });
+    }, 1500);
+  }
+
+  /* ---------- ticker ---------- */
+  const track = $('.band-track');
+  if (track) {
+    Array.from(track.children).forEach((child) => track.appendChild(child.cloneNode(true)));
+  }
+
+  /* ---------- relay token ---------- */
+  const token = $('#hopToken');
+  const halo = $('#hopHalo');
+  const route = $('#route');
+  const stage = $('#meshStage');
+
+  if (token && halo && route && typeof route.getTotalLength === 'function') {
+    const len = route.getTotalLength();
+    const place = (d) => {
+      const p = route.getPointAtLength(d);
+      token.setAttribute('cx', p.x);
+      token.setAttribute('cy', p.y);
+      halo.setAttribute('cx', p.x);
+      halo.setAttribute('cy', p.y);
+    };
+
+    if (reduce) {
+      place(len);
+    } else {
+      const hop = 640, hold = 170, endHold = 1900;
+      const cycle = hop * 3 + hold * 2 + endHold;
+      let start = performance.now();
+      let running = true;
+
+      const frame = (now) => {
+        if (!running) return;
+        const t = (now - start) % cycle;
+        let d;
+        const travel = hop * 3 + hold * 2;
+        if (t < travel) {
+          const unit = hop + hold;
+          const i = Math.floor(t / unit);
+          const local = t - i * unit;
+          const frac = Math.min(3, i + Math.min(1, local / hop));
+          d = (frac / 3) * len;
+        } else {
+          d = len;
+        }
+        place(d);
+        requestAnimationFrame(frame);
+      };
+
+      requestAnimationFrame(frame);
+
+      if ('IntersectionObserver' in window && stage) {
+        new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            running = e.isIntersecting;
+            if (running) {
+              start = performance.now();
+              requestAnimationFrame(frame);
+            }
+          });
+        }, { threshold: 0.05 }).observe(stage);
+      }
+    }
+  }
+
+
+  /* ---------- parts list to clipboard ---------- */
+  const copyButtons = $$('.copy-list');
+
+  const copyText = (text) => {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise((resolve, reject) => {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.top = '-1000px';
+      document.body.appendChild(area);
+      area.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(area);
+      ok ? resolve() : reject(new Error('copy blocked'));
+    });
+  };
+
+  copyButtons.forEach((btn) => {
+    const panel = btn.closest('.build');
+    const card = btn.closest('.device-card');
+    const state = $('.copy-state', panel);
+    if (!panel || !card || !state) return;
+    const label = btn.textContent;
+    let reset = 0;
+
+    btn.addEventListener('click', () => {
+      const name = $('h3', card).textContent.trim();
+      const total = $('.build-total', panel).textContent.trim();
+      const lines = $$('.build-list li', panel).map((li) =>
+        $('.bl-name', li).textContent.trim() + ' \u2014 ' + $('.bl-price', li).textContent.trim() +
+        '\n' + $('.bl-add', li).href
+      );
+      const text = 'chhk ' + name + ' \u2014 full parts list (' + total + ' in parts)\n\n' +
+        lines.join('\n') +
+        '\n\nPrices are estimates. Each link is an Amazon search, not a cart.';
+
+      copyText(text).then(() => {
+        state.textContent = 'Parts list copied.';
+        btn.textContent = 'Copied \u2713';
+        clearTimeout(reset);
+        reset = setTimeout(() => {
+          btn.textContent = label;
+          state.textContent = '';
+        }, 2400);
+      }).catch(() => {
+        state.textContent = 'Copy blocked — select the list instead.';
+      });
+    });
+  });
+
+  /* ---------- reservation (this browser only) ---------- */
+  const form = $('#reserveForm');
+  const note = $('#formNote');
+  const email = $('#email');
+
+  if (form && note && email) {
+    try {
+      const saved = localStorage.getItem('chhk-reserve');
+      if (saved) {
+        note.textContent = 'A place is held in this browser for ' + saved + '. Nothing was sent.';
+        note.classList.add('ok');
+      }
+    } catch (e) { /* private mode */ }
+
+    form.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      const value = (email.value || '').trim();
+      const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      if (!valid) {
+        note.textContent = 'That address does not look like it would survive a hop. Try again.';
+        note.classList.remove('ok');
+        email.setAttribute('aria-invalid', 'true');
+        email.focus();
+        return;
+      }
+      email.removeAttribute('aria-invalid');
+      try { localStorage.setItem('chhk-reserve', value); } catch (e) { /* private mode */ }
+      note.textContent = 'A place is held in this browser for ' + value + '. The real list opens with the first batch; nothing left this page.';
+      note.classList.add('ok');
+      const btn = form.querySelector('button');
+      if (btn) {
+        btn.textContent = 'Held ✓';
+        btn.style.background = 'var(--sand)';
+      }
+    });
+  }
+
+  /* ---------- quiet pointer parallax on the hero device ---------- */
+  const device = $('.device-wrap');
+  if (device && !reduce && matchMedia('(pointer:fine)').matches) {
+    let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+    const loop = () => {
+      cx += (tx - cx) * 0.06;
+      cy += (ty - cy) * 0.06;
+      device.style.transform = 'translate3d(' + cx.toFixed(2) + 'px,' + cy.toFixed(2) + 'px,0)';
+      raf = (Math.abs(tx - cx) > 0.05 || Math.abs(ty - cy) > 0.05) ? requestAnimationFrame(loop) : 0;
+    };
+    addEventListener('pointermove', (e) => {
+      const r = device.getBoundingClientRect();
+      const dx = (e.clientX - (r.left + r.width / 2)) / innerWidth;
+      const dy = (e.clientY - (r.top + r.height / 2)) / innerHeight;
+      tx = Math.max(-6, Math.min(6, dx * 12));
+      ty = Math.max(-6, Math.min(6, dy * 12));
+      if (!raf) raf = requestAnimationFrame(loop);
+    }, { passive: true });
+  }
+})();

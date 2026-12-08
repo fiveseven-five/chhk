@@ -1,0 +1,59 @@
+<!doctype html><html><head><meta charset="utf-8"><title>chhk — The Shipped Set</title>
+<style>
+ :root { --ink:#1a1a1a; --paper:#faf8f5; --accent:#0a6b5d; --muted:#6b6b6b; --line:#e5e0d8; --spark:#d8ff00; }
+ * { margin:0; padding:0; box-sizing:border-box; }
+ body { font:15px/1.6 -apple-system,sans-serif; color:var(--ink); background:var(--paper); max-width:1080px; margin:0 auto; padding:48px 28px 64px; }
+ h1 { font-size:38px; letter-spacing:-0.03em; margin:8px 0 4px; }
+ h2 { font-size:22px; margin:40px 0 6px; padding-top:22px; border-top:1px solid var(--line); }
+ h3 { font-size:15px; margin:12px 0 4px; }
+ .kicker { font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); }
+ .muted { color:var(--muted); }
+ p { margin:8px 0; max-width:70ch; }
+ .row { display:flex; gap:14px; align-items:flex-start; margin:12px 0; flex-wrap:wrap; }
+ .col { flex:1; min-width:240px; }
+ .spec { border:1px solid var(--line); border-radius:10px; padding:10px; margin:8px 0; background:#fff; }
+ .spec img { max-width:100%; height:auto; display:block; }
+ .win { color:var(--accent); font-weight:600; }
+ a { color:var(--accent); }
+ .live { border:2px solid var(--accent); }
+</style></head><body>
+<div class="kicker">The shipped set · final renders · the live site · the cookbook · audit in flight</div>
+<h1>The Shipped Set</h1>
+<p class="muted">Type locked (geist-pixel-burst, OFL) · device line locked (opus hail + duo node + duo lantern, $39 ceiling, voice kit in) · voice 40s in the stack · site updated. Duo audit running below.</p>
+
+<h2>1 · The final renders</h2>
+<div class="row">
+ <div class="col"><h3>hail — hero (3/4)</h3><div class="spec"><img src="final/hail-hero.png"></div></div>
+ <div class="col"><h3>hail — front (voice well visible)</h3><div class="spec"><img src="final/hail-front.png"></div></div>
+</div>
+<div class="row">
+ <div class="col"><h3>node — hero (grille + punched window)</h3><div class="spec"><img src="final/t3-hero.png"></div></div>
+ <div class="col"><h3>node — front</h3><div class="spec"><img src="final/t3-front.png"></div></div>
+</div>
+<div class="row">
+ <div class="col"><h3>lantern — hero (bail + retro cord)</h3><div class="spec"><img src="final/field-hero.png"></div></div>
+ <div class="col"><h3>lantern — front</h3><div class="spec"><img src="final/field-front.png"></div></div>
+</div>
+<h3>The family</h3>
+<div class="spec"><img src="final/family-group.png"></div>
+<p class="note">All seven regenerated from the redesigned device.py — dims imported, not typed. The W4 emissive OLED faces are the screen textures. Honest residual: the lantern's coral reads warm under AgX (documented in render-notes.md).</p>
+
+<h2>2 · The live site — updated</h2>
+<p><a href="http://localhost:8102/">Open the updated site v2 →</a> (served at :8102). What changed: the hero wordmark is <b>live Geist Pixel Square type</b> (OFL font file ships with the repo + licence file), the device cards carry the picked dims (hail 56×95×19 LiPo / node 66×116×27 / lantern 62×168×46 transflective), the voice section tells the 150-envelope story with the ride-the-mesh figure, and every device card has the Build-it-yourself panel with per-line parts links.</p>
+<div class="spec"><img src="final/hail-front.png" style="max-height:0;display:none"></div>
+
+<h2>3 · The cookbook — regenerated for the picked line</h2>
+<p><code>export.py --check</code>: 30/30 doc numbers against the redesigned geometry. The diagrams below are regenerated from the picked SKUs.</p>
+<div class="row">
+ <div class="col"><h3>hail — printed parts (stack)</h3><div class="spec"><img src="final/cookbook/stack-hail.svg"></div></div>
+ <div class="col"><h3>hail — parts sheet</h3><div class="spec"><img src="final/cookbook/parts-hail.svg"></div></div>
+</div>
+<div class="row">
+ <div class="col"><h3>node — parts sheet</h3><div class="spec"><img src="final/cookbook/parts-t3.svg"></div></div>
+ <div class="col"><h3>lantern — parts sheet</h3><div class="spec"><img src="final/cookbook/parts-field.svg"></div></div>
+</div>
+<p class="note">The full manual: <code>cookbook/ASSEMBLY.md</code> · voice kit wiring in <code>VOICE-KIT.md</code> · CERN-OHL-S v2 hardware / GPL-3 firmware / CC-BY-SA docs.</p>
+
+<h2>4 · The audit — running now</h2>
+<p>Duo is deployed on three fronts: <b>(a) everything audit</b> — the stack end to end (protocol, voice layer, MCP, site, cookbook, renders); <b>(b) bug hunt</b> — adversarial pass over the code and the artifacts; <b>(c) first-ten-users</b> — approaching the project cold from the <a href="http://localhost:8102/">live site</a> and the <a href="https://github.com/fiveseven-five/chhk">public git repo</a>, as a first-time user would. Findings land in the ledger and get fixed before this set is called final.</p>
+</body></html>
