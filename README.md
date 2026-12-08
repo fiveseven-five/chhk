@@ -99,8 +99,41 @@ assert d["verified"] and d["payload"] == b"hello, degraded internet"
 ```bash
 git clone https://github.com/fiveseven-five/chhk && cd chhk
 python3 -m pip install cryptography pytest
-python3 -m pytest chhk/ -q
+python3 -m pytest tests/ chhk/ chhk_onchain/ -q
 ```
+
+## Mesh battle simulation (the twelve-node claim)
+
+The site says *"A simulated mesh of twelve nodes. Three hops. No server in the
+middle."* That claim is executable, not decorative:
+
+```bash
+python3 scripts/mesh_sim.py --nodes 12 --chaos 0.2 --duration 60
+```
+
+One command spawns twelve relay processes on loopback and twelve endpoint
+daemons, wires them in a random connected topology through per-link UDP chaos
+proxies (20% nominal loss, plus duplication, reordering, truncation, jitter and
+byte corruption), and runs a battle for sixty seconds:
+
+- 100 signed envelopes from random senders to random recipients, retried until
+  acknowledged by delivery or provably still queued (no silent loss)
+- two relays killed mid-battle and restarted on the same ports
+- every cross-link dropped for a partition window, then healed
+- a 40-second voice mail (60 000 B, 150 signed chunks) end to end through the
+  chaos, reassembled or cleanly NACKed with an exact missing-chunk list
+- one AI agent joining as a real MCP stdio client: sealed, sent and received
+
+It then prints a battle report and exits non-zero unless every check holds:
+all mail delivered or in flight, zero forged deliveries, every delivery
+re-verified against the sender's key, all relays alive, queue depths bounded,
+`hop_count <= 8`, and the chaos/partition/corruption genuinely occurred.
+`--json` emits the same report as data; `--seed` changes the battle.
+
+This is a loopback simulation of the protocol's failure behaviour, not a radio
+range test: it proves the store-and-forward and verification paths survive
+loss, partitions and node deaths, not that any particular antenna reaches
+any particular hill.
 
 ## Status & versioning
 
