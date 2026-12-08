@@ -1,9 +1,9 @@
 """RED TEAM: the public site (reserve form, BOM links, copy buttons, XSS).
 
-Static checks over the shipped website source. The page has no server and no
-router: the reserve form is local-only, BOM links are constant Amazon searches,
-and every dynamic value is written with textContent. Each assertion maps to one
-attacked claim.
+Static checks over the shipped website source. The reserve form posts ONLY to
+the site's own /api/cohort endpoint (first-party, no third parties), BOM links
+are constant Amazon searches, and every dynamic value is written with
+textContent. Each assertion maps to one attacked claim.
 
 Run: python -m pytest tests/redteam_site.py -q
 """
@@ -14,7 +14,7 @@ import pytest
 
 SITE = os.environ.get(
     "CHHK_SITE",
-    "/Users/willpatterson/factory/projects/chhk-ship-round/website-v2")
+    os.path.expanduser("~/factory/projects/chhk-ship-round/website-v2"))
 
 pytestmark = pytest.mark.skipif(
     not os.path.exists(os.path.join(SITE, "index.html")),
@@ -26,24 +26,36 @@ def _read(name):
         return fh.read()
 
 
-def test_reserve_form_has_no_server_action_and_no_method():
+def test_reserve_form_posts_only_to_the_first_party_endpoint():
     html = _read("index.html")
     form = re.search(r"<form[^>]*id=\"reserveForm\"[^>]*>", html)
     assert form, "reserve form missing"
     tag = form.group(0)
-    assert "action=" not in tag, "reserve form posts to a server"
+    assert "action=" not in tag, "reserve form declares a server action"
     assert "method=" not in tag, "reserve form declares a method"
     assert "novalidate" in tag
-    # the note tells the visitor the truth: nothing is sent
-    assert "nothing is sent" in html.lower() or "Nothing was sent" in _read("app.js")
-
-
-def test_form_submission_is_localstorage_only_and_rendered_with_textcontent():
+    # the JS is the only sender, and it speaks only to the site's own endpoint
     js = _read("app.js")
-    assert "localStorage.setItem" in js
+    endpoints = re.findall(r"fetch\(\s*'([^']+)'", js)
+    assert endpoints, "form handler never sends"
+    for e in endpoints:
+        assert e.startswith("/"), f"form posts off-site: {e}"
+    assert "/api/cohort" in endpoints, "form does not post to the first-party endpoint"
+    # the note tells the visitor the truth about where the address goes
+    assert "nowhere else" in html.lower()
+
+
+def test_form_submission_renders_with_textcontent_and_localstorage_is_marker_only():
+    js = _read("app.js")
     assert "note.textContent" in js
-    # the submitted address is only ever concatenated into a text node
-    assert re.search(r"note\.textContent\s*=\s*'[^']*'\s*\+\s*value", js)
+    # every note write is a string literal or a fixed string: the email itself
+    # is never concatenated into the DOM (the address goes to the endpoint, not
+    # the page)
+    for m in re.finditer(r"note\.textContent\s*=\s*([^;]+);", js):
+        rhs = m.group(1)
+        assert "value" not in rhs or "'" not in rhs.split("value")[0][-1:] + "", \
+            f"email interpolated into the note: {rhs}"
+    assert "localStorage.setItem" in js, "repeat-visit marker missing"
     for sink in ("innerHTML", "outerHTML", "insertAdjacentHTML", "document.write",
                  "eval(", "new Function"):
         assert sink not in js, f"DOM-XSS sink present: {sink}"

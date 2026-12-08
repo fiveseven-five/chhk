@@ -10,6 +10,7 @@ Tools:
   seal(message, recipient_key_hash)        -> {"envelope","sha256"}
   send(envelope, relay_host, relay_port)   -> {"sent": n}
   verify(envelope, sender_pub_hex)         -> {"verified": bool, ...}
+  kb_search(query, k)                      -> {"results": [...], "index"}
 
 The key comes from CHHK_AGENT_SEED (32-byte hex). Nothing here changes the
 envelope crypto: seal() is envelope.build, send() is one UDP datagram, exactly
@@ -87,6 +88,39 @@ def tool_verify(args):
             "sha256": d["sha256"], "payload": d["payload"].decode("utf-8", "replace")}
 
 
+def tool_kb_search(args):
+    """Search a configured offline knowledge base (FTS5 index).
+
+    KB_INDEX names a sqlite file with a `pages` FTS5 table of shape
+    (doc_id, title, collection, category, path, page, body). The Lastbook
+    medium pack's library-data/search.sqlite is exactly that shape. With no
+    index configured the tool answers honestly: configured for nothing yet.
+    """
+    query = str(args.get("query", "")).strip()
+    k = max(1, min(int(args.get("k", 5) or 5), 20))
+    if not query:
+        return {"error": "kb_search needs a query"}
+    index = os.environ.get("KB_INDEX", "").strip()
+    if not index or not os.path.isfile(index):
+        return {"results": [], "index": None,
+                "note": "no knowledge base configured (set KB_INDEX to a search.sqlite)"}
+    import sqlite3
+    try:
+        db = sqlite3.connect("file:%s?mode=ro" % index, uri=True)
+        rows = db.execute(
+            "SELECT title, collection, page, body FROM pages WHERE pages MATCH ? "
+            "LIMIT ?", (query, k)).fetchall()
+        db.close()
+    except Exception as e:
+        return {"results": [], "index": index, "error": "index unreadable: %s" % e}
+    out = []
+    for title, collection, page, body in rows:
+        body = (body or "").replace("\n", " ").strip()
+        out.append({"title": title, "collection": collection,
+                    "page": page, "snippet": body[:280]})
+    return {"results": out, "index": index, "n": len(out)}
+
+
 TOOLS = [
     ("my_key_id", "This agent's key id and public key", {},
      tool_my_key_id),
@@ -100,6 +134,9 @@ TOOLS = [
     ("verify", "Verify an envelope against the sender's public key",
      {"envelope": {"type": "string"},
       "sender_pub_hex": {"type": "string"}}, tool_verify),
+    ("kb_search", "Search the offline knowledge base (Lastbook pack when configured)",
+     {"query": {"type": "string"},
+      "k": {"type": "integer", "default": 5}}, tool_kb_search),
 ]
 TOOL_MAP = {name: fn for name, _desc, _schema, fn in TOOLS}
 
