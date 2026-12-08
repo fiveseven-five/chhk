@@ -104,6 +104,7 @@
 
       <p class="hero-line">A field radio<br>for the internet’s<br>bad day.</p>
       <p class="hero-sub">chhk carries mail between neighbours when the network doesn’t answer: signed envelopes, relays, and a small radio that says the mesh is holding.</p>
+      <p class="hero-sub hero-sub--moat">Your agent comes with you — not an app on someone else’s server, a correspondent with its own key, pinned the way a neighbour’s is.</p>
 
       <div class="hero-actions">
         <a class="btn" href="#reserve">Be part of the first mesh <span aria-hidden="true">→</span></a>
@@ -512,9 +513,9 @@
     <div class="agents-copy">
       <h2 class="reveal">The mailroom<br>has agents now.</h2>
       <p class="lede reveal">chhk ships an MCP server with six tools, so an agent can seal, verify, send and check the relay without a browser or an account.</p>
-      <p class="reveal">Same envelope. Same keys. The machine is just another correspondent: one that never sleeps, never forgets a hop limit, and doesn’t need an OAuth scope to deliver a letter.</p>
+      <p class="reveal">Same envelope. Same keys. The machine is just another correspondent: one that never sleeps, never forgets a hop limit, and doesn’t need an OAuth scope to deliver a letter. The agent is not the fragile part. The network is.</p>
       <p class="reveal">And your agent can speak through your device: it mails the radio, and the radio reads it out — a line on the screen, or the voice itself through the speaker. Contact-gated, ignorable, never executable.</p>
-      <p class="agent-kicker reveal">The agent is not the fragile part. The network is.</p>
+      <p class="agent-kicker reveal">Not a bot on the mesh —<br>a member of it.</p>
 
     </div>
 
@@ -617,6 +618,49 @@
   </div>
 </section>
 
+<section class="s s-member" id="member">
+  <div class="wrap">
+    <header class="member-head">
+      <h2 class="reveal">One key, and<br>the rest follows.</h2>
+      <p class="lede reveal">A member of the mesh carries a key of its own, and the rest follows: the same trust, the same consent, the same mail as anyone else.</p>
+    </header>
+
+    <div class="pillars">
+      <div class="pillar reveal">
+        <h3>Peer, not plugin</h3>
+        <p>The agent holds its own key and pins yours the first time you write, the trust a neighbour gets. Nothing in the exchange is special-cased for software.</p>
+      </div>
+      <div class="pillar reveal">
+        <h3>Consent at the edge</h3>
+        <p>The device decides what it shows. An agent can ask to put a line on the screen; only a key in your contacts gets to, and nothing it sends can execute.</p>
+      </div>
+      <div class="pillar reveal">
+        <h3>The shared mind</h3>
+        <p>A crew can share one agent. A group key is the membership, one envelope reaches everyone, memory travels as mail. No protocol change; the work is the app.</p>
+      </div>
+      <div class="pillar reveal">
+        <h3>Voice first, and yours</h3>
+        <p>Forty seconds spoken into a real speaker, on a $39 kit with a cookbook. The radio is the interface; the agent only borrows it to talk, then hands it back.</p>
+      </div>
+    </div>
+
+    <div class="proof">
+      <article class="proof-card reveal">
+        <h3>The field</h3>
+        <p class="proof-line">The agent goes where the internet can’t: a line on the screen, the same line read aloud, and your answer riding back as mail.</p>
+        <p class="proof-do">Your part is the easy one: hold the key, speak for forty seconds, and let the mesh carry it.</p>
+        <p class="proof-state">A Hail and a relay. Nothing else.</p>
+      </article>
+      <article class="proof-card reveal">
+        <h3>The crew</h3>
+        <p class="proof-line">Three friends and one agent, no server between you. It answers each of you by letter; with crews, one envelope reaches all.</p>
+        <p class="proof-do">Your part: give it a key, add it to your contacts, and let it keep the thread.</p>
+        <p class="proof-state">Crews: specified, not shipped.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="s s-reserve" id="reserve">
   <div class="wrap">
     <header class="reserve-head">
@@ -627,6 +671,8 @@
     <div class="reserve-grid">
       <div class="reserve-copy">
         <p class="reveal">This is a reservation, not a preorder. No card, no queue number you have to defend. When the first twelve are built and breathing, the list gets a message. If the internet is having one of its days, it will still get there.</p>
+
+        <p class="tag-line reveal">Name your node. On first boot it claims a name on your relay — <span class="tag-name">@wren@your-relay</span> — and the first node to claim it there keeps it. Nothing above the relay decides.</p>
 
         <form class="reserve-form reveal" id="reserveForm" novalidate>
           <label for="email">Email <span>One message, when it’s ready.</span></label>
@@ -655,6 +701,7 @@
         <p class="word">chhk</p>
         <p class="tag">A field radio for the bad turn.</p>
         <p class="small">A store-and-forward mesh for the internet’s bad day. Built from the radio age, tuned for the mesh age.</p>
+        <p class="thesis">The agent is a correspondent here, not a feature: its own key, your consent, no server in between.</p>
       </div>
       <nav aria-label="Protocol">
         <p class="fh">Protocol</p>

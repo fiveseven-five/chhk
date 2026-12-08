@@ -254,3 +254,20 @@
     }, { passive: true });
   }
 })();
+
+  /* ---------- copy buttons (agent quickstart) ---------- */
+  document.querySelectorAll('.copy-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const text = btn.getAttribute('data-copy') || '';
+      try { await navigator.clipboard.writeText(text); }
+      catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (e2) {}
+        ta.remove();
+      }
+      const was = btn.textContent;
+      btn.textContent = 'copied'; btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = was; btn.classList.remove('copied'); }, 1400);
+    });
+  });

@@ -131,6 +131,7 @@ button,input{font:inherit}
   letter-spacing:-.01em;font-weight:600;
 }
 .hero-sub{margin:0 0 30px;max-width:46ch;color:var(--muted);font-size:19px;line-height:1.62}
+.hero-sub--moat{margin-top:0;margin-bottom:24px;padding-top:20px;color:var(--sand)}
 .hero-actions{display:flex;align-items:center;gap:26px;flex-wrap:wrap;margin-bottom:26px}
 .hero-fact{white-space:nowrap;margin:0;max-width:none;color:var(--muted);font-size:13px;line-height:1.6}
 .hero-device{
@@ -382,6 +383,28 @@ html.js .reveal.in{opacity:1;transform:none}
 .spec-group dt{font-size:13px;line-height:1.4;color:var(--muted)}
 .spec-group dd{margin:4px 0 0;font-size:17px;line-height:1.45}
 
+/* ---------- 06 member of the mesh ---------- */
+.s-member{background:var(--deep)}
+.member-head{display:grid;grid-template-columns:7fr 4fr;gap:40px;align-items:end}
+.member-head .lede{padding-bottom:8px}
+.pillars{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:clamp(34px,3.2vw,48px) clamp(26px,3vw,44px);
+  margin-top:clamp(56px,7vw,88px);
+}
+.pillar h3{font-size:clamp(21px,1.9vw,25px);line-height:1.2;margin-bottom:12px;color:var(--sand);letter-spacing:-.01em}
+.pillar p{margin:0;max-width:38ch;font-size:16.5px;line-height:1.62;color:var(--muted);text-wrap:pretty}
+.proof{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:clamp(14px,1.8vw,24px);
+  margin-top:clamp(34px,4vw,56px);
+}
+.proof-card{background:var(--loam);padding:clamp(26px,3vw,38px)}
+.proof-card h3{font-size:clamp(22px,2vw,26px);line-height:1.1;margin-bottom:14px}
+.proof-card .proof-line{margin:0;max-width:46ch;font-size:17px;line-height:1.6;color:var(--sand);text-wrap:pretty}
+.proof-card .proof-do{margin:14px 0 0;max-width:46ch;font-size:15.5px;line-height:1.6;color:var(--muted)}
+.proof-state{margin:20px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted)}
+
 /* ---------- 07 reserve ---------- */
 .s-reserve{background:var(--loam);padding-bottom:clamp(96px,11vw,160px)}
 .reserve-head{display:grid;grid-template-columns:8fr 3fr;gap:40px;align-items:end}
@@ -393,6 +416,8 @@ html.js .reveal.in{opacity:1;transform:none}
   align-items:start;margin-top:clamp(40px,5vw,64px);
 }
 .reserve-copy p{margin:0 0 30px;max-width:54ch;font-size:17px;color:var(--muted)}
+.tag-line{margin:-4px 0 32px;max-width:52ch;font-size:16px;line-height:1.6;color:var(--muted)}
+.tag-name{font-family:var(--mono);font-size:.92em;color:var(--sand);white-space:nowrap}
 .reserve-form{margin:0;max-width:580px}
 .reserve-form label{display:block;font-size:14px;color:var(--sand);margin-bottom:8px}
 .reserve-form label span{color:var(--faint);margin-left:6px}
@@ -428,6 +453,7 @@ html.js .reveal.in{opacity:1;transform:none}
 .footer .word{margin:0;font-size:clamp(34px,3.4vw,44px);font-weight:600;letter-spacing:-.01em;line-height:1}
 .footer .tag{margin:10px 0 14px;font-size:17px}
 .footer .small{margin:0;max-width:34ch;font-size:13px;line-height:1.7;color:var(--faint)}
+.footer .thesis{margin:16px 0 0;max-width:36ch;font-size:13.5px;line-height:1.6;color:var(--muted)}
 .footer .fh{margin:2px 0 16px;font-size:13px;color:var(--faint)}
 .footer nav a{display:block;width:fit-content;padding:6px 0;font-size:15px;color:var(--sand);text-decoration:none}
 .footer nav a:hover{text-decoration:underline;text-underline-offset:4px}
@@ -485,6 +511,7 @@ html.js .reveal.in{opacity:1;transform:none}
   .hero-device{grid-column:8/13}
   .tier{grid-template-columns:3fr 5fr}
   .tier .tier-spec{grid-column:2}
+  .pillars{grid-template-columns:1fr 1fr;gap:36px clamp(26px,4vw,48px)}
 }
 @media(max-width:1000px){
   .nav{display:none}
@@ -498,8 +525,10 @@ html.js .reveal.in{opacity:1;transform:none}
   .hero-copy{max-width:640px;padding-bottom:0}
   .hero-device{margin:36px auto -30px;justify-content:center;max-width:520px}
   .device-wrap{width:min(82vw,440px)}
-  .stack-head,.devices-head,.mesh-head,.voice-head,.specs-head,.reserve-head{grid-template-columns:1fr;gap:26px}
-  .stack-head .lede,.devices-head .lede,.mesh-head .lede,.voice-head .lede,.specs-head .lede,.reserve-head .lede{padding-bottom:0}
+  .stack-head,.devices-head,.mesh-head,.voice-head,.specs-head,.reserve-head,.member-head{grid-template-columns:1fr;gap:26px}
+  .stack-head .lede,.devices-head .lede,.mesh-head .lede,.voice-head .lede,.specs-head .lede,.reserve-head .lede,.member-head .lede{padding-bottom:0}
+  .pillars{grid-template-columns:1fr 1fr}
+  .proof{grid-template-columns:1fr;gap:24px}
   .mark-grid{grid-template-columns:1fr;gap:44px}
   .mark-visual{justify-content:center}
   .mark-hero{height:clamp(240px,48vw,340px)}
@@ -547,6 +576,8 @@ html.js .reveal.in{opacity:1;transform:none}
   .voice-svg--wide{display:none}
   .voice-svg--tall{display:block;max-width:400px;margin:0 auto}
   .tools{grid-template-columns:1fr}
+  .pillars{grid-template-columns:1fr;gap:30px}
+  .proof-card{padding:26px 22px}
   .field-row{display:block}
   .reserve-form input{width:100%}
   .reserve-form button{width:100%;justify-content:center;margin-top:14px}
@@ -592,5 +623,17 @@ html.js .reveal.in{opacity:1;transform:none}
   .tools li::before,.dot{background:#000;border-color:#000}
   a{text-decoration:underline}
   pre{color:#000!important;white-space:pre-wrap}
+  .proof-card{background:none!important;padding:0 0 8mm}
+  .proof-card h3,.footer .thesis,.tag-name{color:#000!important}
   .footer{background:#fff!important;padding:10mm 0 0}
 }
+
+/* agent quickstart — a real space: generous padding, stacked steps, copy buttons */
+.agent-quickstart{display:flex;flex-direction:column;gap:16px;padding:22px;border:1px solid rgba(243,228,200,.18);border-radius:10px;background:rgba(0,0,0,.25);margin:18px 0}
+.agent-step{position:relative;display:flex;align-items:center;gap:14px}
+.agent-step pre{margin:0;padding:14px 18px;background:rgba(0,0,0,.35);border-radius:8px;overflow-x:auto;flex:1;min-width:0}
+.agent-step code{font-size:13px;color:var(--sand,#F3E4C8);white-space:pre}
+.copy-btn{flex:none;padding:8px 14px;border-radius:6px;border:1px solid rgba(216,255,0,.4);background:transparent;color:var(--spark,#D8FF00);font:600 11px/1 monospace;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background .15s,color .15s}
+.copy-btn:hover{background:var(--spark,#D8FF00);color:#1a1a1a}
+.copy-btn.copied{background:var(--spark,#D8FF00);color:#1a1a1a}
+@media (prefers-reduced-motion: reduce){.copy-btn{transition:none}}
