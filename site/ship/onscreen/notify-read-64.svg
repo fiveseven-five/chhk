@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" shape-rendering="geometricPrecision" data-form="notify" data-state="read" data-cell="4" data-grid="16x16" data-seed="1337">
+<rect x="0" y="0" width="64" height="64" fill="#211C16" data-role="field"/>
+<rect x="28" y="28" width="8" height="16" rx="4" fill="#EFE3D0" data-role="column" data-units="2"/>
+</svg>

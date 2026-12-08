@@ -1,0 +1,46 @@
+{
+  "direction": "PLOTTER",
+  "concept": "machine monoline",
+  "seed": 20261207,
+  "aspect": 2.95,
+  "min_stroke_units": 27,
+  "checks": {
+    "legibility_min_stroke_px_64": {
+      "value": 5.8,
+      "pass": true
+    },
+    "legibility_letter_runs_64": {
+      "value": 4,
+      "pass": true
+    },
+    "wordmark_ink_ratio_512": {
+      "value": 0.1874,
+      "pass": true
+    },
+    "lockup_spark_frac": {
+      "value": 0.0039,
+      "pass": true
+    },
+    "spark_vs_loam_contrast": {
+      "value": 14.67,
+      "pass": true
+    }
+  },
+  "all_pass": true,
+  "sha256_512": "871ab8db7484dc3d",
+  "artifacts": [
+    "dark-lockup-512.png",
+    "dark-lockup-512.svg",
+    "dark-wordmark-512.png",
+    "legibility-64.png",
+    "lockup-1024.png",
+    "lockup-1024.svg",
+    "lockup-512.png",
+    "lockup-512.svg",
+    "metrics.json",
+    "wordmark-1024.png",
+    "wordmark-1024.svg",
+    "wordmark-512.png",
+    "wordmark-512.svg"
+  ]
+}

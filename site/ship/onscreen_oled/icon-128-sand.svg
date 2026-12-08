@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" data-mark="rising-column" data-form="app-icon" data-scheme="sand" data-size="128" data-cell="13" data-seed="1337" role="img" aria-label="chhk app icon, the rising column">
+<defs><clipPath id="sq128"><rect x="0" y="0" width="128" height="128" rx="28.63"/></clipPath></defs>
+<g clip-path="url(#sq128)">
+<rect x="0" y="0" width="128" height="128" fill="#EFE3D0" data-role="field"/>
+<rect x="44" y="13" width="20" height="41" fill="#211C16" data-role="hoist" data-seg="top"/>
+<rect x="44" y="76" width="20" height="39" fill="#D8FF00" data-role="hoist" data-seg="bottom"/>
+<rect x="71" y="37" width="13" height="39" rx="6.5" fill="#211C16" data-role="column" data-cells="3"/>
+</g>
+</svg>

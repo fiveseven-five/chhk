@@ -1,0 +1,1213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>chhk — a radio for the long way round</title>
+<meta name="description" content="chhk is a hand-held mesh radio: press once to say all well, press again when the day needs a different word. No accounts, no cloud, no feed. Three hops deep, six months on two batteries.">
+<meta name="theme-color" content="#211C16">
+<meta property="og:title" content="chhk — a radio for the long way round">
+<meta property="og:description" content="A hand-held mesh radio. One button, three tiers, zero accounts. Be part of the first mesh.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23211C16'/%3E%3Crect x='0' y='0' width='20' height='40' fill='%23EFE3D0'/%3E%3Crect x='0' y='62' width='20' height='38' fill='%23EFE3D0'/%3E%3Crect x='26' y='24.5' width='12.5' height='37.5' rx='6.25' fill='%23D8FF00'/%3E%3C/svg%3E">
+<style>
+/* ---------------------------------------------------------------- tokens */
+:root{
+  --sand:#EFE3D0; --sand-2:#E2D1B6; --loam:#211C16; --loam-0:#171410;
+  --loam-1:#262019; --loam-2:#2E271E; --clay:#D09272; --moss:#A0AC9E;
+  --spark:#D8FF00; --spark-ink:#4E5C00; --amber:#FFB020;
+  --dim:rgba(239,227,208,.68); --dim2:rgba(239,227,208,.58);
+  --hair:rgba(239,227,208,.15); --hair2:rgba(239,227,208,.075);
+  --sans:"Helvetica Neue",Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,serif;
+  --max:1240px; --pad:clamp(20px,4.2vw,44px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--loam)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background:var(--loam);color:var(--sand);
+  font-family:var(--sans);font-size:17px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+::selection{background:var(--spark);color:var(--loam)}
+h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--spark);outline-offset:3px}
+.skip{position:absolute;left:-9999px;top:0;padding:10px 16px;background:var(--spark);color:var(--loam);z-index:200}
+.skip:focus{left:12px;top:12px}
+.wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--dim)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim2);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--spark)}
+section{position:relative;scroll-margin-top:92px}
+.sect{padding:clamp(72px,9.5vw,132px) 0}
+.sect--alt{background:var(--loam-1)}
+h2{font-size:clamp(34px,4.9vw,68px);line-height:.98;letter-spacing:-.035em;font-weight:700}
+h2 em{font-family:var(--serif);font-style:italic;font-weight:700;letter-spacing:-.01em}
+h3{font-size:clamp(22px,2.2vw,30px);line-height:1.08;letter-spacing:-.02em;font-weight:700}
+.lead{font-size:clamp(19px,1.6vw,23px);line-height:1.4;color:var(--sand);letter-spacing:-.012em}
+.body{color:var(--dim);max-width:58ch}
+.body strong{color:var(--sand);font-weight:600}
+
+/* ---------------------------------------------------------------- log line (spark) */
+.logline{
+  display:flex;align-items:center;gap:14px;
+  height:46px;margin-bottom:clamp(38px,5.4vw,64px);
+  margin-inline:calc(50% - 50vw);
+  padding-inline:max(var(--pad),calc((100vw - var(--max)) / 2 + var(--pad)));
+  background:var(--spark);color:var(--loam);border-radius:0;
+  font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  white-space:nowrap;overflow:hidden;
+}
+.logline .lg-n{border:1px solid rgba(33,28,22,.38);padding:4px 8px 3px;border-radius:1px;letter-spacing:.08em}
+.logline .lg-t{font-weight:700}
+.logline .lg-rule{flex:1;height:1px;background:rgba(33,28,22,.26);min-width:24px}
+.logline .lg-m{color:rgba(33,28,22,.66);letter-spacing:.12em}
+@media (max-width:640px){.logline .lg-m{display:none}}
+@media (max-width:900px){.logline{height:52px}}
+
+/* ---------------------------------------------------------------- header */
+.hdr{
+  position:fixed;inset:0 0 auto 0;z-index:100;height:76px;
+  background:rgba(23,20,16,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+}
+.hdr.scrolled{background:rgba(23,20,16,.9)}
+.hdr-line{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--spark)}
+.hdr .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--sand)}
+.brand .mk{width:30px;height:30px;flex:none;color:var(--sand)}
+.brand .wm{width:104px;height:auto;color:var(--sand)}
+.nav{display:flex;align-items:center;gap:clamp(16px,2vw,30px)}
+.nav a{
+  text-decoration:none;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--dim);padding:6px 0;position:relative;
+  transition:color .15s linear;
+}
+.nav a:hover{color:var(--sand)}
+.nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--sand);transition:right .2s linear}
+.nav a:hover::after,.nav a.active::after{right:0}
+.nav a.active{color:var(--sand)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  height:52px;padding:0 24px;border:1px solid transparent;border-radius:2px;
+  font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  text-decoration:none;cursor:pointer;transition:background .16s linear,color .16s linear,border-color .16s linear,transform .16s linear;
+}
+.btn:active{transform:translateY(1px)}
+.btn--spark{background:var(--spark);color:var(--loam)}
+.btn--spark:hover{background:var(--sand);color:var(--loam)}
+.btn--ghost{border-color:rgba(239,227,208,.44);color:var(--sand);background:transparent}
+.btn--ghost:hover{border-color:rgba(239,227,208,.6);background:rgba(239,227,208,.05)}
+.btn--loam{background:var(--loam);color:var(--sand)}
+.btn--loam:hover{background:#171410}
+.hdr .btn{height:38px;padding:0 16px;font-size:10.5px}
+@media (max-width:880px){.nav{display:none}.hdr .btn{display:none}}
+@media (max-width:520px){.brand .wm{width:86px}}
+
+/* ---------------------------------------------------------------- hero */
+.hero{
+  min-height:100svh;padding-top:clamp(104px,12vh,140px);padding-bottom:56px;
+  display:flex;align-items:center;overflow:hidden;
+  background:
+    radial-gradient(120% 80% at 78% 18%,rgba(239,227,208,.07),transparent 55%),
+    radial-gradient(90% 70% at 20% 110%,rgba(142,82,50,.16),transparent 60%),
+    linear-gradient(180deg,#1B1712 0%,#211C16 62%,#1D1813 100%);
+}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:
+    linear-gradient(rgba(239,227,208,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(239,227,208,.035) 1px,transparent 1px);
+  background-size:80px 80px;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent);
+  mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent);
+}
+.hero .wrap{position:relative;z-index:2}
+.hero-grid{display:grid;grid-template-columns:1.22fr .78fr;gap:clamp(24px,3vw,36px);align-items:center}
+.hero-copy{position:relative;z-index:3}
+.hero h1{
+  font-size:clamp(40px,4.6vw,66px);line-height:.95;letter-spacing:-.04em;font-weight:700;
+  margin:22px 0 26px;
+}
+.hero h1 em{font-family:var(--serif);font-style:italic;font-weight:700;letter-spacing:-.025em;font-size:1.08em}
+.hero .lead{max-width:36ch}
+.hero .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero .facts{
+  display:grid;grid-template-columns:repeat(3,auto);justify-content:start;column-gap:36px;
+  margin-top:36px;padding-top:20px;width:max-content;max-width:100%;
+  border-top:1px solid var(--hair);
+}
+.hero .facts div{display:flex;flex-direction:column;gap:3px;padding:2px 0;min-width:120px}
+.hero .facts b{font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--sand)}
+.hero .facts span{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim2)}
+
+/* stage / device */
+.stage{position:relative;display:flex;justify-content:flex-end;align-items:center;min-height:0;padding:46px 0 30px}
+.stage .halo{
+  position:absolute;left:50%;top:24%;width:120%;height:80%;transform:translateX(-50%);
+  background:radial-gradient(50% 50% at 50% 45%,rgba(239,227,208,.13),rgba(239,227,208,.03) 55%,transparent 72%);
+  filter:blur(2px);pointer-events:none;
+}
+.stage .fig{
+  position:absolute;left:0;bottom:0;max-width:100%;
+  font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(239,227,208,.42);line-height:1.6;
+}
+.stage .cross{position:absolute;width:12px;height:12px;border:0;pointer-events:none;opacity:.5}
+.stage .cross::before,.stage .cross::after{content:"";position:absolute;background:rgba(239,227,208,.4)}
+.stage .cross::before{left:5px;top:0;width:1px;height:12px}
+.stage .cross::after{top:5px;left:0;height:1px;width:12px}
+.stage .c1{left:8%;top:6%}.stage .c2{right:8%;top:6%}.stage .c3{left:8%;bottom:8%}.stage .c4{right:8%;bottom:8%}
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  .stage{min-height:0;padding-top:12px;margin-bottom:-24px}
+  .stage .fig,.stage .cross{display:none}
+  .hero .facts{gap:0 18px}
+}
+
+.device{
+  --dw:clamp(270px,25.5vw,368px);--u:calc(var(--dw) / 52);
+  width:var(--dw);height:calc(var(--u) * 88);position:relative;
+  border-radius:calc(var(--u) * 3.1);
+  background:linear-gradient(158deg,#3B3327 0%,#2B251D 16%,#211C16 54%,#191510 100%);
+  border:1px solid rgba(239,227,208,.12);
+  box-shadow:
+    inset 0 1px 0 rgba(239,227,208,.22),
+    inset 0 -1px 0 rgba(0,0,0,.7),
+    0 50px 90px -24px rgba(0,0,0,.85),
+    0 18px 30px -12px rgba(0,0,0,.9),
+    0 3px 6px rgba(0,0,0,.6),
+    inset calc(var(--u)*1.5) 0 calc(var(--u)*3.2) rgba(0,0,0,.55),
+    inset calc(var(--u)*-1.5) 0 calc(var(--u)*3.2) rgba(0,0,0,.55);
+  transform:translateY(28px);opacity:0;
+  animation:dev-in .62s steps(9,end) .12s forwards;
+}
+@keyframes dev-in{to{transform:none;opacity:1}}
+.device::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:16%;
+  border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg,rgba(239,227,208,.11),rgba(239,227,208,.02) 45%,transparent);
+  mix-blend-mode:screen;
+}
+.device::after{
+  content:"";position:absolute;inset:calc(var(--u)*.55);border-radius:calc(var(--u)*2.7);
+  border:1px solid rgba(0,0,0,.55);pointer-events:none;
+}
+.device .stub{
+  position:absolute;left:calc(var(--u)*6.4);top:calc(var(--u)*-8.6);
+  width:calc(var(--u)*3.6);height:calc(var(--u)*11.4);border-radius:calc(var(--u)*1.8) calc(var(--u)*1.8) calc(var(--u)*.6) calc(var(--u)*.6);
+  background:linear-gradient(90deg,#181510,#3A3226 42%,#241F18 100%);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.5),0 6px 10px rgba(0,0,0,.4);
+}
+.device .stub::after{
+  content:"";position:absolute;left:0;right:0;top:calc(var(--u)*1.8);bottom:calc(var(--u)*2.4);
+  background:repeating-linear-gradient(180deg,rgba(0,0,0,.34) 0 calc(var(--u)*.55),transparent calc(var(--u)*.55) calc(var(--u)*1.05));
+  box-shadow:0 0 0 1px rgba(0,0,0,.3) inset;
+}
+.device .stub::before{
+  content:"";position:absolute;left:50%;bottom:calc(var(--u)*-.7);transform:translateX(-50%);z-index:1;
+  width:calc(var(--u)*5.6);height:calc(var(--u)*2.4);border-radius:calc(var(--u)*1) calc(var(--u)*1) calc(var(--u)*.4) calc(var(--u)*.4);
+  background:linear-gradient(#3C3428,#211C16 70%);
+  box-shadow:0 1px 0 rgba(0,0,0,.7),inset 0 1px 0 rgba(239,227,208,.14);
+  z-index:-1;
+}
+.device .face{
+  position:absolute;inset:calc(var(--u)*1.15);border-radius:calc(var(--u)*2.5);
+  background:linear-gradient(172deg,#2C261E 0%,#231E18 58%,#1E1913 100%);
+  border:1px solid rgba(0,0,0,.62);
+  box-shadow:
+    0 0 0 1px rgba(239,227,208,.07),
+    inset 0 1px 0 rgba(239,227,208,.10),
+    inset 0 3px 12px rgba(0,0,0,.5);
+}
+.device .screen{
+  position:absolute;left:calc(var(--u)*11);top:calc(var(--u)*12);width:calc(var(--u)*30);height:calc(var(--u)*15);
+  background:#070605;border-radius:calc(var(--u)*.9);overflow:hidden;
+  box-shadow:
+    inset 0 0 0 calc(var(--u)*.55) #0F0D09,
+    inset 0 0 calc(var(--u)*2.6) rgba(0,0,0,.95),
+    0 0 0 calc(var(--u)*1.35) #17130F,
+    0 0 0 calc(var(--u)*1.45) rgba(239,227,208,.10),
+    0 0 calc(var(--u)*7) rgba(239,227,208,.10);
+  animation:screen-on .14s steps(2,end) .38s both;
+}
+@keyframes screen-on{from{filter:brightness(.05)}to{filter:none}}
+.device .glare{
+  position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:linear-gradient(112deg,rgba(239,227,208,.13) 0%,rgba(239,227,208,.03) 26%,transparent 42%,transparent 100%);
+  mix-blend-mode:screen;opacity:.65;
+}
+.device .screen::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(180deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px);
+  opacity:.55;
+}
+.oled{
+  position:absolute;inset:0;padding:calc(var(--u)*1.15) calc(var(--u)*1.35);
+  display:flex;flex-direction:column;justify-content:space-between;
+  font-family:var(--mono);color:#EFE3D0;
+  text-shadow:0 0 3px rgba(239,227,208,.45);
+}
+.oled-top{display:flex;justify-content:space-between;align-items:baseline;font-size:calc(var(--u)*1.55);letter-spacing:.14em;opacity:.9}
+.oled-top b{font-weight:600}
+.oled-mid{display:flex;flex-direction:column;gap:calc(var(--u)*.5)}
+.oled-state{font-size:calc(var(--u)*3.1);line-height:1;font-weight:700;letter-spacing:.12em;animation:block-in .02s steps(1,end) .58s both}
+.oled-sub{font-size:calc(var(--u)*1.18);letter-spacing:.14em;opacity:.66;animation:block-in .02s steps(1,end) .62s both}
+@keyframes block-in{from{opacity:0}to{opacity:1}}
+.rail{display:flex;gap:calc(var(--u)*.26);height:calc(var(--u)*1.15);align-items:stretch;margin-top:calc(var(--u)*.5)}
+.rail i{flex:1;background:#EFE3D0;transform-origin:left center;transform:scaleX(0);border-radius:0}
+.rail i.off{background:rgba(239,227,208,.13);transform:none}
+.rail i:not(.off){animation:unit-in .06s steps(1,end) both;animation-delay:calc(.62s + var(--i) * .06s)}
+@keyframes unit-in{to{transform:scaleX(1)}}
+.device .ptt{
+  position:absolute;left:calc(var(--u)*17);top:calc(var(--u)*36.5);
+  width:calc(var(--u)*18);height:calc(var(--u)*18);border-radius:50%;
+  background:radial-gradient(120% 120% at 34% 26%,#4C4132 0%,#332C22 44%,#241F18 100%);
+  box-shadow:
+    inset 0 calc(var(--u)*.35) 0 rgba(239,227,208,.16),
+    inset 0 calc(var(--u)*-.5) calc(var(--u)*1.4) rgba(0,0,0,.7),
+    0 calc(var(--u)*.7) calc(var(--u)*1.6) rgba(0,0,0,.55),
+    0 0 0 calc(var(--u)*1.7) #1A1611,
+    0 0 0 calc(var(--u)*1.9) rgba(239,227,208,.10),
+    0 0 0 calc(var(--u)*2.1) rgba(0,0,0,.7);
+}
+.device .ptt::after{
+  content:"";position:absolute;inset:calc(var(--u)*2.9);border-radius:50%;
+  background:radial-gradient(120% 90% at 50% 6%,rgba(239,227,208,.14),rgba(239,227,208,.02) 46%,transparent 72%);
+  box-shadow:inset 0 calc(var(--u)*.8) calc(var(--u)*1.6) rgba(0,0,0,.35);
+}
+.device .ptt .flat{
+  position:absolute;left:50%;bottom:calc(var(--u)*-.6);transform:translateX(-50%);
+  width:calc(var(--u)*9);height:calc(var(--u)*2.4);border-radius:0 0 calc(var(--u)*1.6) calc(var(--u)*1.6);
+  background:linear-gradient(#221D17,#191510);
+  box-shadow:inset 0 1px 0 rgba(239,227,208,.10),0 -1px 0 rgba(0,0,0,.6);
+}
+.device .ptt::before{
+  content:"";position:absolute;inset:calc(var(--u)*2.1);border-radius:50%;
+  border:1px solid rgba(0,0,0,.5);box-shadow:inset 0 1px 0 rgba(239,227,208,.08);
+}
+.device .ptt .glyph{
+  position:absolute;inset:0;display:grid;place-items:center;
+  font-family:var(--mono);font-size:calc(var(--u)*2.2);letter-spacing:.1em;
+  color:rgba(239,227,208,.30);text-shadow:0 -1px 0 rgba(0,0,0,.7);
+}
+.device .led{
+  position:absolute;left:74%;top:16%;width:calc(var(--u)*2.2);height:calc(var(--u)*2.2);border-radius:50%;
+  background:var(--amber);box-shadow:0 0 0 calc(var(--u)*.55) #100D09,0 0 0 calc(var(--u)*.75) rgba(239,227,208,.14),0 0 calc(var(--u)*1.4) rgba(255,176,32,.7),0 0 calc(var(--u)*3.4) rgba(255,176,32,.22);
+  opacity:.35;animation:led-on .09s steps(2,end) .22s both, breathe 4s ease-in-out 3.4s infinite;
+}
+@keyframes led-on{to{opacity:1}}
+@keyframes breathe{0%,100%{opacity:.34}50%{opacity:1}}
+.device .pttlabel{
+  position:absolute;left:calc(var(--u)*11);top:calc(var(--u)*31);width:calc(var(--u)*30);text-align:center;
+  font-family:var(--mono);font-size:calc(var(--u)*1.15);letter-spacing:.24em;color:rgba(239,227,208,.40);
+  text-transform:uppercase;text-shadow:0 1px 0 rgba(0,0,0,.6);
+}
+.device .grille{
+  position:absolute;left:calc(var(--u)*5.6);top:calc(var(--u)*56.4);
+  display:flex;flex-direction:column;gap:calc(var(--u)*.7);
+  padding:calc(var(--u)*1.2);border-radius:calc(var(--u)*1.4);
+  background:#1B1712;box-shadow:inset 0 1px 3px rgba(0,0,0,.85),0 1px 0 rgba(239,227,208,.06);
+}
+.device .grille i{width:calc(var(--u)*9.6);height:calc(var(--u)*.8);border-radius:calc(var(--u)*.5);background:#070605;box-shadow:inset 0 1px 1px #000,0 1px 0 rgba(239,227,208,.05)}
+.device .mic{position:absolute;right:calc(var(--u)*7.4);top:calc(var(--u)*58.2);display:flex;gap:calc(var(--u)*1.5)}
+.device .mic i{width:calc(var(--u)*1.5);height:calc(var(--u)*1.5);border-radius:50%;background:#12100C;box-shadow:inset 0 1px 1px rgba(0,0,0,.9),0 1px 0 rgba(239,227,208,.08)}
+.device .door{
+  position:absolute;left:calc(var(--u)*5.4);right:calc(var(--u)*5.4);bottom:calc(var(--u)*4);height:calc(var(--u)*17);
+  border:1px solid rgba(0,0,0,.55);border-radius:calc(var(--u)*1.4);
+  box-shadow:inset 0 1px 0 rgba(239,227,208,.06),0 1px 0 rgba(0,0,0,.35);
+  display:flex;align-items:flex-end;justify-content:space-between;padding:0 calc(var(--u)*1.6) calc(var(--u)*1.4);
+  font-family:var(--mono);font-size:calc(var(--u)*1.1);letter-spacing:.18em;color:rgba(239,227,208,.38);
+  text-transform:uppercase;text-shadow:0 1px 0 rgba(0,0,0,.6);
+}
+.device .door .mid{letter-spacing:.12em;opacity:.7}
+.device .door::before{
+  content:"";position:absolute;left:50%;top:-1px;transform:translateX(-50%);
+  width:calc(var(--u)*8);height:calc(var(--u)*2.6);
+  background:linear-gradient(#221D17,#2B251D);border:1px solid rgba(0,0,0,.5);border-top:0;
+  border-radius:0 0 calc(var(--u)*1.8) calc(var(--u)*1.8);
+  box-shadow:inset 0 -1px 0 rgba(239,227,208,.07);
+}
+
+/* ticker */
+.ticker{
+  position:absolute;left:0;right:0;bottom:0;z-index:4;height:30px;overflow:hidden;
+  background:var(--spark);color:var(--loam);border-top:1px solid rgba(33,28,22,.35);
+}
+.ticker-track{
+  display:flex;width:max-content;height:100%;align-items:center;
+  animation:marquee 46s linear infinite;
+}
+.ticker-track span{
+  display:flex;gap:34px;padding-right:34px;white-space:nowrap;
+  font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;opacity:.9;
+}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@media (max-width:980px){.ticker{height:30px}.hero{padding-bottom:44px}.stage{justify-content:center;padding-bottom:30px}}
+@media (prefers-reduced-motion:reduce){.ticker-track{animation:none}}
+
+/* ---------------------------------------------------------------- mark */
+.mark-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(32px,5vw,72px);align-items:start}
+.mark-copy .lead{margin-bottom:20px}
+.mark-copy .body+.body{margin-top:16px}
+.mark-note{
+  margin-top:34px;padding-top:18px;border-top:1px solid var(--hair);
+  display:grid;gap:12px;
+}
+.mark-note div{display:grid;grid-template-columns:88px 1fr;gap:14px;align-items:baseline}
+.mark-note dt{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--sand);display:flex;align-items:center;gap:8px}
+.mark-note dt::before{content:"";width:8px;height:2px;background:var(--spark);flex:none}
+.mark-note dd{font-size:14.5px;color:var(--dim)}
+.mark-fig{border:1px solid var(--hair2);background:
+  linear-gradient(rgba(239,227,208,.04) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(239,227,208,.04) 1px,transparent 1px);
+  background-size:40px 40px;border-radius:2px;padding:clamp(10px,2vw,24px)}
+.mark-fig svg{width:100%;height:auto}
+.figcap{display:flex;justify-content:space-between;gap:16px;margin-top:14px;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim2)}
+@media (max-width:900px){.mark-grid{grid-template-columns:1fr}.mark-fig{order:-1}}
+
+.callsign{margin-top:clamp(40px,6vw,72px);border-top:1px solid var(--hair);padding-top:22px}
+.callsign .cs-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.callsign .units{display:flex;gap:4px;height:26px}
+.callsign .units i{flex:1;border-radius:1px;background:rgba(239,227,208,.10)}
+.callsign .units i.on{background:var(--spark)}
+.callsign .letters{display:flex;margin-top:10px}
+.callsign .letters span{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--dim2);padding-left:2px}
+.cs-legend{display:flex;flex-wrap:wrap;gap:22px;margin-top:16px}
+.cs-legend span{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim2)}
+.cs-legend b{color:var(--sand);font-weight:600}
+
+.quote{
+  margin-top:clamp(48px,7vw,88px);padding:clamp(26px,4vw,44px) 0;
+  border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);
+  display:grid;grid-template-columns:1fr;gap:18px;
+}
+.quote p{font-family:var(--serif);font-style:italic;font-size:clamp(24px,3.2vw,42px);line-height:1.18;letter-spacing:-.01em;max-width:24ch}
+.quote cite{font-family:var(--mono);font-style:normal;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim2)}
+
+/* ---------------------------------------------------------------- stack */
+.stack-head{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,64px);align-items:end;margin-bottom:clamp(34px,5vw,56px)}
+.stack-head .lead{color:var(--dim)}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tier{
+  position:relative;display:flex;flex-direction:column;
+  border:1px solid rgba(239,227,208,.20);border-radius:3px;padding:26px 24px 22px;
+  background:linear-gradient(180deg,rgba(239,227,208,.035),rgba(239,227,208,.008));
+  transition:border-color .2s linear,transform .2s linear;
+}
+.tier:hover{border-color:rgba(239,227,208,.32);transform:translateY(-2px)}
+.tier header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:26px}
+.tier .tnum{font-family:var(--mono);font-size:34px;line-height:1;letter-spacing:-.03em;color:var(--sand)}
+.tier .tbadge{display:inline-flex;align-items:center;height:24px;font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim2);border:1px solid var(--hair);padding:0 8px;border-radius:1px;white-space:nowrap}
+.tier.is-lead .tbadge{background:var(--spark);color:var(--loam);border-color:var(--spark);font-weight:700}
+.tier h3{margin-bottom:4px}
+.tier .tdesc{font-size:14px;color:var(--dim);margin-bottom:22px}
+.tier .tspec{display:grid;gap:8px;margin-top:auto;padding-top:18px;border-top:1px solid var(--hair2)}
+.tier .tspec li{display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:9.8px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim2)}
+.tier .tspec b{color:var(--sand);font-weight:500;letter-spacing:.04em;text-align:right}
+.tier .tprice{margin-top:18px;padding-top:14px;border-top:1px solid var(--hair2);display:flex;align-items:baseline;justify-content:space-between}
+.tier .tprice b{font-size:19px;letter-spacing:-.01em;font-weight:600}
+.tier .tprice span{font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim2)}
+.stack-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;margin-top:22px;padding-top:16px;border-top:1px solid var(--hair2)}
+@media (max-width:900px){.stack-head{grid-template-columns:1fr}.tiers{grid-template-columns:1fr}}
+
+/* ---------------------------------------------------------------- hardware */
+.hw-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,5vw,64px);align-items:center}
+.hw-copy .lead{margin-bottom:18px}
+.pins{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--hair);margin-top:30px;border:1px solid var(--hair)}
+.pins div{background:var(--loam);padding:14px 12px}
+.sect--alt .pins div{background:var(--loam-1)}
+.pins b{display:block;font-family:var(--mono);font-size:17px;font-weight:600;letter-spacing:-.01em}
+.pins span{font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim2)}
+.hw-note{margin-top:26px;padding-left:16px;border-left:2px solid var(--clay);color:var(--dim);font-size:14.5px}
+.hw-fig{border:1px solid var(--hair2);border-radius:2px;padding:clamp(12px,2vw,22px);background:
+  linear-gradient(rgba(239,227,208,.022) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(239,227,208,.022) 1px,transparent 1px);
+  background-size:32px 32px;
+}
+.hw-fig svg{width:100%;height:auto}
+@media (max-width:900px){.hw-grid{grid-template-columns:1fr}.pins{grid-template-columns:repeat(3,1fr)}}
+
+/* ---------------------------------------------------------------- mesh */
+.mesh-head{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,60px);align-items:end;margin-bottom:clamp(36px,5vw,56px)}
+.mesh-fig{border:1px solid var(--hair2);border-radius:2px;padding:clamp(14px,3vw,30px);background:
+  radial-gradient(70% 90% at 50% 40%,rgba(78,90,78,.10),transparent 70%)}
+.mesh-fig svg{width:100%;height:auto;overflow:visible}
+.mesh-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--hair);border:1px solid var(--hair);margin-top:18px}
+.mesh-facts div{background:var(--loam);padding:20px}
+.sect--alt .mesh-facts div{background:var(--loam-1)}
+.mesh-facts b{display:block;font-size:17px;letter-spacing:-.01em;margin-bottom:4px}
+.mesh-facts span{font-size:13.5px;color:var(--dim)}
+.mesh-facts em{font-family:var(--mono);font-style:normal;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim2);display:block;margin-bottom:8px}
+@media (max-width:900px){.mesh-head{grid-template-columns:1fr}.mesh-facts{grid-template-columns:1fr}}
+
+/* ---------------------------------------------------------------- agents */
+.ag-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,4.5vw,60px);align-items:start}
+.ag-grid>*,.sp-grid>*,.hw-grid>*,.mark-grid>*,.res-grid>*,.hero-grid>*,.stack-head>*,.mesh-head>*{min-width:0}
+.ag-copy .lead{margin-bottom:18px}
+.term{
+  margin:0;min-width:0;max-width:100%;border:1px solid var(--hair);border-left:2px solid var(--spark);border-radius:2px;
+  background:#15120E;padding:22px 22px 20px;overflow-x:auto;
+  font-family:var(--mono);font-size:12.5px;line-height:1.9;color:rgba(239,227,208,.9);
+  box-shadow:inset 0 0 40px rgba(0,0,0,.5);
+}
+.term .c{color:rgba(239,227,208,.55)}
+.term .g{color:var(--sand);font-weight:600}
+.term .cur{display:inline-block;width:8px;height:13px;background:var(--spark);vertical-align:-2px;animation:blink 1.1s steps(1,end) infinite}
+@keyframes blink{50%{opacity:0}}
+.term-cap{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);border:1px solid var(--hair);border-radius:1px;padding:6px 9px}
+.noderow{margin-top:18px;border-top:1px solid var(--hair2)}
+.noderow li{display:grid;grid-template-columns:1fr 64px 90px 28px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--hair2)}
+.noderow .nm{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--sand)}
+.noderow .hp{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim2)}
+.noderow b{font-family:var(--mono);font-size:10px;font-weight:600;text-align:right;color:var(--dim)}
+.noderow .meter{height:3px;background:rgba(239,227,208,.12);position:relative}
+.noderow .meter i{position:absolute;inset:0 auto 0 0;width:var(--v);background:rgba(239,227,208,.55)}
+.note{
+  margin-top:clamp(38px,5vw,58px);border:1px solid var(--hair);border-left:2px solid var(--clay);
+  padding:clamp(22px,3vw,34px);display:grid;grid-template-columns:170px 1fr;gap:clamp(16px,3vw,36px);
+  background:linear-gradient(90deg,rgba(142,82,50,.10),transparent 60%);
+}
+.note .nk{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--clay)}
+.note p{font-family:var(--serif);font-style:italic;font-size:clamp(19px,2vw,25px);line-height:1.35;max-width:52ch;color:var(--sand)}
+@media (max-width:900px){.ag-grid{grid-template-columns:1fr}.note{grid-template-columns:1fr;gap:12px}}
+
+/* ---------------------------------------------------------------- specs */
+.sp-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(32px,5vw,70px);align-items:start}
+.ledger{width:100%;border-top:1px solid var(--hair)}
+.ledger .row{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:14px 0;border-bottom:1px solid var(--hair2);align-items:baseline}
+.ledger dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim2)}
+.ledger dd{font-size:15.5px;letter-spacing:-.005em;color:var(--sand)}
+.ledger dd small{color:var(--dim2);font-size:12.5px;letter-spacing:.02em;margin-left:6px}
+.nonos{padding-top:108px}
+.nonos h3{font-size:24px;margin-bottom:8px;letter-spacing:-.02em}
+.nonos p{font-size:13.5px;color:var(--dim2);margin-bottom:16px}
+.nonos ul{display:grid;gap:9px;margin-bottom:26px}
+.nonos li{font-size:14.5px;color:var(--dim);padding-left:20px;position:relative}
+.nonos li::before{content:"—";position:absolute;left:0;color:var(--dim2)}
+.does{padding-top:20px;border-top:1px solid var(--hair);font-family:var(--serif);font-style:italic;font-size:18px;line-height:1.4;color:var(--sand);max-width:28ch}
+@media (max-width:900px){.sp-grid{grid-template-columns:1fr}.nonos{padding-top:0}.ledger .row{grid-template-columns:120px 1fr;gap:12px}}
+
+/* ---------------------------------------------------------------- reserve */
+.res{background:linear-gradient(180deg,#1D1813,#211C16 55%,#241E18)}
+.res-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:start}
+.res-copy .lead{margin:16px 0 18px;max-width:34ch}
+.wait{display:inline-flex;align-items:center;gap:10px;margin-bottom:26px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.wait i{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px rgba(255,176,32,.55);animation:breathe 3s ease-in-out infinite}
+.res-meta{display:grid;gap:12px;margin-top:30px;padding-top:20px;border-top:1px solid var(--hair)}
+.res-meta div{display:flex;justify-content:space-between;gap:14px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim2)}
+.res-meta b{color:var(--sand);font-weight:500}
+.card{
+  position:relative;background:var(--sand);color:var(--loam);border-radius:3px;padding:clamp(22px,3vw,34px);
+  box-shadow:0 30px 70px -26px rgba(0,0,0,.85),0 1px 0 rgba(255,255,255,.5) inset;
+}
+.card::before{
+  content:"";position:absolute;left:16px;top:0;bottom:0;width:1px;
+  background:repeating-linear-gradient(180deg,rgba(33,28,22,.25) 0 5px,transparent 5px 11px);
+  opacity:.55;
+}
+.card .ck{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding-left:18px;margin-bottom:22px;font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(33,28,22,.66)}
+.card .ck b{color:var(--loam);letter-spacing:.1em}
+.form{display:grid;gap:16px;padding-left:18px}
+.hint{font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:rgba(33,28,22,.55);margin-top:-4px}
+.field{display:grid;gap:6px}
+.field label{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:rgba(33,28,22,.6)}
+.field input{
+  width:100%;height:46px;padding:0 12px;border:1px solid rgba(33,28,22,.28);border-radius:1px;
+  background:rgba(255,255,255,.22);color:var(--loam);font-size:15px;letter-spacing:-.005em;
+  transition:border-color .15s linear,background .15s linear;
+}
+.field input::placeholder{color:rgba(33,28,22,.54)}
+.field input:focus{outline:none;border-color:var(--loam);background:rgba(255,255,255,.4)}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.4;color:rgba(33,28,22,.72);margin:2px 0 4px}
+.check input{margin:1px 0 0;accent-color:#211C16;width:18px;height:18px;flex:none}
+.form .btn{width:100%;height:52px;margin-top:10px}
+.card .fine{margin-top:12px;padding-left:18px;font-family:var(--mono);font-size:8.6px;letter-spacing:.1em;text-transform:uppercase;color:rgba(33,28,22,.45);line-height:1.6}
+.receipt{display:none;padding-left:18px}
+.card.done .form,.card.done .fine{display:none}
+.card.done .receipt{display:block}
+.receipt .rk{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:rgba(33,28,22,.55);margin-bottom:8px}
+.receipt code{display:block;font-family:var(--mono);font-size:clamp(22px,2.6vw,30px);font-weight:600;letter-spacing:.04em;padding:12px 0 14px;border-top:1px solid rgba(33,28,22,.25);border-bottom:1px solid rgba(33,28,22,.25);margin-bottom:14px}
+.receipt p{font-size:13.5px;line-height:1.5;color:rgba(33,28,22,.72);max-width:34ch}
+.receipt .stamp{
+  display:inline-block;margin:16px 0 4px;padding:6px 10px;background:var(--spark);color:var(--loam);
+  font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  transform:rotate(-2.4deg);border:1px solid rgba(33,28,22,.55);
+}
+.receipt .acts{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.receipt .acts a,.receipt .acts button{
+  height:40px;padding:0 14px;display:inline-flex;align-items:center;border:1px solid rgba(33,28,22,.4);
+  background:transparent;color:var(--loam);border-radius:1px;text-decoration:none;cursor:pointer;
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
+}
+.receipt .acts a:hover,.receipt .acts button:hover{background:var(--loam);color:var(--sand)}
+@media (max-width:900px){.res-grid{grid-template-columns:1fr}}
+
+/* ---------------------------------------------------------------- footer */
+.ftr{background:#171410;border-top:1px solid var(--hair2);padding:clamp(50px,7vw,80px) 0 0}
+.ftr-top{display:grid;grid-template-columns:1.4fr repeat(3,.55fr);gap:clamp(24px,4vw,48px);padding-bottom:clamp(40px,6vw,64px)}
+.ftr-brand .wm{width:min(230px,66%);color:var(--sand)}
+.ftr-brand p{margin-top:18px;font-family:var(--serif);font-style:italic;font-size:17px;color:var(--dim2);max-width:22ch}
+.ftr-brand .mk2{width:34px;height:34px;color:var(--sand);margin-bottom:18px}
+.ftr h4{font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim2);margin-bottom:14px;font-weight:500}
+.ftr ul{display:grid;gap:9px}
+.ftr a{text-decoration:none;font-size:13.5px;color:var(--dim);transition:color .15s linear}
+.ftr a:hover{color:var(--sand)}
+.ftr-morse{display:flex;gap:0;height:16px;margin-bottom:20px}
+.ftr-morse i{background:transparent;border-radius:0}
+.ftr-morse i.on{background:rgba(239,227,208,.82);border-radius:1px}
+.ftr-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:18px 0 22px;border-top:1px solid var(--hair2);font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(239,227,208,.52)}
+.ftr-bot .sp{color:var(--dim2)}
+@media (max-width:900px){.ftr-top{grid-template-columns:1fr 1fr}.ftr-brand{grid-column:1/-1}}
+
+/* ---------------------------------------------------------------- motion */
+[data-reveal]{opacity:0;transform:translateY(16px);transition:opacity .6s linear,transform .6s cubic-bezier(.2,.65,.2,1)}
+[data-reveal].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  [data-reveal]{opacity:1;transform:none;transition:none}
+  .device,.device .screen,.oled-state,.oled-sub,.rail i:not(.off),.device .led{animation:none !important;transform:none;opacity:1}
+  .hero .halo{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="mark-sym" viewBox="0 0 100 100">
+    <rect x="0" y="0" width="20" height="40" fill="currentColor"/>
+    <rect x="0" y="62" width="20" height="38" fill="currentColor"/>
+    <rect x="26" y="24.5" width="12.5" height="37.5" rx="6.25" fill="currentColor"/>
+  </symbol>
+  <symbol id="wm" viewBox="-129.5 42.9 940.5 324.3"><path d="M163.2 175.2 161.8 172.9 161.1 169.6 160.1 166.7 158.1 165.0 155.9 163.5 153.6 162.0 151.2 160.6 148.7 159.2 146.2 157.8 143.6 156.5 141.1 154.8 138.6 153.0 135.9 151.1 132.9 149.1 129.6 147.1 126.4 145.6 123.2 144.6 120.1 143.8 117.0 143.2 113.8 142.6 110.6 142.1 107.2 141.8 103.9 141.6 100.4 141.6 96.9 141.7 93.3 141.9 89.6 142.4 85.8 143.1 81.9 144.1 78.0 145.5 74.1 147.2 70.4 149.2 67.1 151.4 64.2 153.8 61.5 156.2 59.0 158.7 56.7 161.2 54.5 163.7 52.5 166.4 50.5 169.1 48.7 171.7 47.0 174.4 45.3 177.0 43.7 179.8 42.2 182.7 40.8 185.5 39.5 188.3 38.2 191.2 37.0 194.3 35.8 197.4 34.8 200.5 33.9 203.6 33.1 206.7 32.4 209.8 31.7 212.9 31.2 216.0 30.7 219.0 30.2 222.0 29.9 225.1 29.6 228.1 29.4 231.1 29.2 234.2 29.1 237.3 29.1 240.4 29.2 243.5 29.3 246.6 29.6 249.9 30.1 253.2 30.6 256.5 31.4 259.8 32.3 263.1 33.3 266.3 34.4 269.4 35.7 272.5 37.0 275.5 38.5 278.5 40.2 281.4 41.9 284.2 43.8 286.9 45.8 289.6 48.0 292.1 50.2 294.6 52.7 296.9 55.3 299.1 58.0 301.1 60.9 303.0 64.0 304.7 67.2 306.1 70.4 307.3 73.2 309.0 75.8 310.9 78.4 312.7 81.1 314.2 83.9 315.7 86.7 316.9 89.5 318.1 92.3 319.1 95.2 320.1 98.1 320.9 101.0 321.7 103.9 322.3 106.9 322.9 109.8 323.4 112.9 324.0 116.2 324.5 119.6 325.0 122.9 325.2 126.2 325.2 129.4 325.1 132.5 324.8 135.6 324.4 138.6 323.9 141.6 323.4 144.5 322.7 147.3 322.0 150.1 321.3 152.8 320.5 155.5 319.7 158.2 318.8 160.8 318.0 163.7 317.1 167.1 316.1 170.6 314.9 174.0 313.5 177.2 312.0 180.2 310.3 183.0 308.6 185.4 306.4 185.5 302.0 184.7 297.2 185.3 294.1 173.7 272.8 176.9 273.3 179.4 275.3 180.5 278.3 180.0 281.5 178.0 284.0 170.7 273.9 167.1 273.9 162.2 272.3 158.2 271.1 156.4 272.0 154.9 273.3 153.6 274.5 152.4 275.6 151.2 276.7 150.0 277.8 148.6 278.8 146.6 279.8 144.3 280.7 142.1 281.6 139.8 282.5 137.6 283.3 135.5 284.2 133.3 285.0 131.2 285.8 129.1 286.6 127.1 287.3 125.0 288.1 123.0 288.8 121.1 289.5 119.2 290.1 117.4 290.8 115.6 291.5 113.7 292.0 111.5 292.3 109.3 292.4 107.0 292.5 104.8 292.6 102.5 292.6 100.3 292.6 98.0 292.5 95.8 292.4 93.6 292.2 91.4 292.0 89.2 291.8 87.0 291.5 84.9 291.2 82.8 290.8 81.1 289.9 79.9 288.3 79.0 286.5 78.2 284.7 77.5 282.9 76.7 281.0 76.1 279.1 75.5 277.2 74.9 275.3 74.4 273.4 73.9 271.5 73.5 269.5 73.1 267.6 72.9 265.6 72.6 263.7 72.4 261.7 72.3 259.8 72.2 257.9 72.2 256.0 72.3 254.1 72.5 252.2 72.6 250.4 72.8 248.4 73.0 246.4 73.2 244.4 73.4 242.2 73.7 240.2 74.0 238.1 74.4 236.0 74.7 233.8 75.1 231.7 75.6 229.6 76.1 227.5 76.6 225.4 77.1 223.4 77.7 221.4 78.3 219.5 79.0 217.6 79.7 215.7 80.4 213.9 81.2 212.2 82.0 210.4 82.9 208.6 83.8 206.7 84.7 204.9 85.7 203.2 86.7 201.4 87.7 199.7 88.8 197.9 89.9 196.3 91.0 194.7 92.0 193.2 93.2 191.7 94.3 190.2 95.3 188.9 96.3 187.6 97.2 186.5 98.0 185.4 98.6 184.4 99.1 183.4 99.8 182.4 100.7 181.4 101.8 180.3 103.1 179.4 104.6 178.4 106.2 177.6 107.9 176.8 109.7 176.1 111.6 175.5 113.6 175.0 115.6 174.6 117.6 174.3 119.7 174.0 121.8 173.7 123.6 173.2 125.4 172.6 127.3 172.4 129.4 172.6 131.5 173.1 133.6 173.9 135.4 175.3 137.3 176.7 139.1 178.2 141.0 179.8 143.0 181.3 144.9 182.9 147.1 184.3 150.3 184.4 153.9 184.2 156.8 184.8 161.8 174.7 160.3 175.0 159.2 176.0 158.7 177.4 159.0 178.9 160.0 180.0 Z" fill="currentColor"/><path d="M152.3 312.5 154.4 313.9 156.4 315.5 158.6 317.1 161.1 318.4 163.6 319.6 166.2 320.8 168.8 322.1 171.6 323.3 174.6 324.6 177.9 325.9 181.7 327.2 185.6 328.2 189.3 328.8 192.8 329.1 196.1 329.2 199.3 329.0 202.1 328.3 204.5 327.3 206.9 326.7 209.1 296.1 212.1 298.8 213.4 302.7 212.6 306.7 209.9 309.7 206.0 311.0 205.1 295.3 202.2 295.0 199.3 294.5 196.9 294.1 194.7 294.3 192.7 294.5 190.9 294.7 189.4 294.9 188.0 295.1 186.6 295.2 184.9 294.9 182.9 294.3 180.8 293.6 178.6 292.7 176.4 291.7 174.1 290.7 171.8 289.7 169.2 289.0 166.4 288.4 163.7 287.5 155.8 313.1 159.1 311.9 161.4 309.1 162.0 305.6 160.8 302.3 158.0 300.0 Z" fill="currentColor"/><path d="M217.3 318.1 219.6 317.0 222.2 316.1 225.0 314.9 227.9 313.1 231.4 310.5 234.8 306.5 237.0 302.1 237.8 298.3 238.0 295.2 238.4 292.6 219.0 284.9 221.3 283.5 224.1 283.5 226.5 284.8 228.0 287.2 228.0 290.0 217.6 287.4 216.7 289.9 215.7 291.9 214.9 293.1 214.7 293.4 214.8 293.4 214.1 294.0 212.6 295.1 210.9 296.6 208.9 298.3 206.7 299.9 219.2 316.2 219.9 313.5 219.2 310.9 217.3 309.0 214.6 308.3 212.0 309.0 Z" fill="currentColor"/><path d="M239.4 282.0 241.8 279.4 246.6 276.9 250.4 274.3 251.0 271.7 251.0 269.1 251.0 266.5 251.0 263.9 251.1 261.3 251.1 258.6 251.1 256.0 251.1 253.4 251.1 250.8 251.1 248.1 251.1 245.5 251.2 242.9 251.2 240.3 251.2 237.6 251.2 235.0 251.2 232.4 251.2 229.7 251.2 227.1 251.1 224.4 251.1 221.8 251.1 219.2 251.1 216.5 251.1 213.9 251.0 211.2 251.0 208.6 250.9 205.9 250.9 203.2 250.8 200.5 250.7 197.9 250.7 195.2 250.6 192.5 250.5 189.8 250.3 187.1 250.2 184.5 250.1 181.8 250.0 179.1 249.9 176.5 249.7 173.8 249.6 171.2 249.4 168.5 249.3 165.9 249.2 163.2 249.0 160.6 248.8 157.9 248.7 155.3 248.5 152.6 248.4 150.0 248.2 147.4 248.0 144.8 247.9 142.1 247.7 139.5 247.6 136.9 247.4 134.3 247.2 131.7 247.1 129.1 246.9 126.5 246.8 123.9 246.6 121.3 246.5 118.7 246.3 116.0 246.1 113.4 246.0 110.8 245.8 108.1 245.6 105.5 245.4 102.9 245.2 100.2 245.1 97.6 244.9 95.0 244.7 92.4 244.5 89.7 244.3 87.1 244.1 84.5 243.9 81.9 243.7 79.3 243.5 76.6 243.3 74.0 243.1 71.4 242.9 68.8 242.3 66.2 238.4 63.9 233.6 61.7 231.1 59.2 209.4 58.0 211.3 55.8 214.1 54.8 216.9 55.4 219.1 57.3 220.0 60.0 208.9 60.8 206.8 63.6 202.4 66.5 198.9 69.4 198.6 72.1 198.7 74.7 198.9 77.3 199.1 79.9 199.3 82.5 199.5 85.1 199.7 87.7 199.9 90.3 200.0 92.8 200.2 95.4 200.4 98.0 200.5 100.6 200.7 103.2 200.9 105.8 201.0 108.4 201.2 111.0 201.3 113.5 201.5 116.1 201.6 118.7 201.8 121.3 201.9 124.0 202.1 126.6 202.3 129.2 202.4 131.8 202.6 134.4 202.8 137.0 202.9 139.6 203.1 142.2 203.2 144.8 203.4 147.4 203.5 150.0 203.7 152.6 203.8 155.2 204.0 157.8 204.1 160.4 204.2 163.0 204.3 165.5 204.5 168.1 204.6 170.7 204.7 173.3 204.8 175.8 204.9 178.4 205.0 180.9 205.0 183.5 205.1 186.1 205.2 188.6 205.2 191.2 205.3 193.7 205.3 196.3 205.4 198.8 205.4 201.4 205.4 203.9 205.4 206.5 205.4 209.0 205.4 211.6 205.4 214.2 205.4 216.8 205.4 219.3 205.4 221.9 205.4 224.5 205.4 227.1 205.4 229.7 205.4 232.3 205.4 234.9 205.4 237.5 205.4 240.1 205.4 242.7 205.3 245.3 205.3 247.9 205.3 250.5 205.3 253.1 205.3 255.7 205.2 258.3 205.2 260.9 205.2 263.5 205.2 266.1 205.1 268.8 205.1 271.4 205.6 274.0 209.5 276.7 214.2 279.3 216.6 282.0 238.7 279.2 236.6 277.1 233.7 276.3 230.9 277.1 228.8 279.1 228.0 282.0 Z" fill="currentColor"/><path d="M235.2 238.1 238.5 236.5 244.5 235.5 249.4 234.3 250.8 232.0 251.7 229.5 252.5 227.1 253.3 224.6 254.1 222.2 254.9 219.9 255.8 217.5 256.6 215.2 257.4 212.9 258.3 210.6 259.2 208.3 260.0 206.1 260.9 204.0 261.8 201.9 262.7 199.8 263.6 197.9 264.5 196.1 265.4 194.4 266.1 193.0 266.8 191.9 267.5 190.7 268.4 189.4 269.3 188.1 270.2 186.9 271.1 185.7 272.0 184.6 272.9 183.5 273.8 182.4 274.7 181.3 275.6 180.3 276.4 179.2 277.4 178.2 278.3 177.2 279.1 176.1 279.9 175.0 280.9 174.0 282.0 172.9 283.2 171.9 284.7 171.1 286.4 170.4 288.1 169.8 289.8 169.3 291.7 169.2 293.3 169.6 294.0 171.3 294.3 173.1 294.2 174.8 294.0 176.5 293.7 178.1 293.7 179.7 293.8 181.5 294.0 183.3 294.3 185.3 294.7 187.3 295.1 189.4 295.4 191.6 295.8 193.8 296.2 196.0 296.6 198.3 296.9 200.6 297.3 202.9 297.7 205.3 298.0 207.7 298.4 210.1 298.7 212.5 298.9 214.8 299.0 216.9 299.1 219.1 299.1 221.3 299.2 223.6 299.2 225.9 299.3 228.3 299.3 230.6 299.3 233.0 299.3 235.4 299.3 237.9 299.3 240.4 299.2 242.9 299.2 245.4 299.2 247.9 299.2 250.5 299.1 253.0 299.1 255.6 299.1 258.3 299.1 260.9 299.1 263.4 299.0 265.8 298.8 268.2 298.7 270.6 298.5 273.0 298.4 275.4 298.2 277.9 298.0 280.4 297.8 282.8 297.6 285.4 297.4 287.9 297.8 290.5 301.7 293.4 306.5 296.5 308.8 299.3 330.3 303.5 328.1 305.4 325.2 305.9 322.5 305.0 320.6 302.8 320.0 300.0 331.2 300.7 333.8 298.3 339.1 296.2 343.3 293.9 344.1 291.3 344.3 288.7 344.4 286.0 344.6 283.3 344.7 280.5 344.8 277.8 344.9 275.0 344.9 272.2 345.0 269.4 345.0 266.6 344.9 263.8 344.9 261.1 344.9 258.5 344.9 255.9 345.0 253.3 345.0 250.7 345.0 248.0 344.9 245.4 344.9 242.7 344.8 239.9 344.8 237.2 344.6 234.4 344.5 231.7 344.3 228.8 344.1 226.0 343.9 223.2 343.6 220.3 343.2 217.4 342.7 214.4 342.2 211.4 341.6 208.4 341.0 205.5 340.4 202.8 339.8 200.0 339.2 197.3 338.6 194.6 337.9 191.8 337.1 189.1 336.3 186.3 335.4 183.4 334.4 180.6 333.4 177.8 332.2 174.9 330.8 172.0 329.3 169.1 327.4 166.1 325.3 163.2 322.7 160.3 319.6 157.6 316.0 155.2 312.3 153.3 308.6 151.7 304.9 150.5 302.0 148.4 299.1 146.1 296.0 143.9 292.6 142.0 289.1 140.4 285.4 139.1 281.5 137.9 277.4 137.2 273.2 136.8 268.9 136.8 264.7 137.3 260.8 138.1 257.0 139.2 253.2 140.6 249.6 142.2 246.2 144.1 243.0 146.2 239.9 148.4 237.0 150.8 234.3 153.3 231.7 156.0 229.3 158.8 227.0 161.6 224.9 164.7 222.8 168.1 221.0 171.3 219.6 174.2 218.3 177.1 217.0 180.0 215.9 182.7 214.8 185.4 213.8 188.1 212.8 190.8 211.8 193.4 210.9 196.0 210.0 198.6 209.1 201.2 208.2 203.8 207.4 206.3 206.5 208.9 205.7 211.4 204.8 213.9 204.0 216.3 203.8 218.9 207.1 222.7 211.3 226.7 212.8 229.9 235.4 235.1 234.1 232.3 231.6 230.5 228.6 230.2 225.8 231.5 224.0 234.0 Z" fill="currentColor"/><path d="M308.2 314.5 310.4 315.8 312.3 317.5 314.6 319.2 317.1 320.5 319.8 321.8 322.5 323.1 325.4 324.4 328.6 325.8 332.2 327.2 336.4 328.6 340.8 329.4 344.8 329.7 348.5 329.7 351.8 329.5 355.0 329.0 357.8 328.0 360.1 326.7 362.5 325.9 361.7 294.5 365.1 297.0 366.7 300.8 366.3 305.0 363.8 308.3 360.0 310.0 357.5 294.1 354.6 294.1 351.6 293.8 349.1 293.7 347.0 294.1 345.1 294.5 343.4 294.9 342.0 295.2 341.0 295.6 340.0 295.9 338.5 295.8 336.6 295.4 334.6 294.7 332.4 293.8 330.2 292.9 327.9 291.9 325.3 291.2 322.5 290.4 319.8 289.5 311.7 315.1 315.1 313.9 317.3 311.1 318.0 307.6 316.7 304.3 314.0 302.0 Z" fill="currentColor"/><path d="M371.2 317.1 373.6 316.0 376.4 315.1 379.3 313.8 382.5 311.8 386.2 308.7 389.5 304.3 391.3 299.9 391.9 296.1 392.1 293.1 392.4 290.4 372.9 283.1 375.2 281.7 378.0 281.6 380.4 282.9 381.9 285.2 382.0 288.0 371.6 285.6 370.7 288.2 369.6 290.5 368.8 292.0 368.5 292.6 368.6 292.6 368.2 293.0 366.8 294.0 365.1 295.5 363.1 297.3 360.8 298.9 373.2 315.2 373.9 312.6 373.2 309.9 371.3 308.0 368.6 307.3 366.0 308.0 Z" fill="currentColor"/><path d="M393.4 280.0 395.8 277.4 400.6 274.9 404.5 272.3 405.0 269.7 405.0 267.1 405.0 264.5 405.0 261.8 405.1 259.2 405.1 256.6 405.1 253.9 405.1 251.3 405.1 248.7 405.1 246.1 405.2 243.4 405.2 240.8 405.2 238.1 405.2 235.5 405.2 232.9 405.2 230.2 405.2 227.6 405.2 224.9 405.1 222.3 405.1 219.6 405.1 217.0 405.1 214.3 405.0 211.6 405.0 209.0 405.0 206.3 404.9 203.6 404.8 200.9 404.8 198.2 404.7 195.6 404.6 192.9 404.5 190.2 404.4 187.5 404.2 184.8 404.1 182.1 404.0 179.5 403.9 176.8 403.7 174.1 403.6 171.5 403.5 168.8 403.3 166.2 403.2 163.5 403.0 160.9 402.9 158.2 402.7 155.6 402.5 152.9 402.4 150.3 402.2 147.6 402.1 145.0 401.9 142.4 401.7 139.7 401.6 137.1 401.4 134.5 401.2 131.9 401.1 129.3 400.9 126.6 400.8 124.0 400.6 121.4 400.5 118.8 400.3 116.2 400.1 113.6 400.0 110.9 399.8 108.3 399.6 105.6 399.4 103.0 399.2 100.4 399.1 97.7 398.9 95.1 398.7 92.5 398.5 89.8 398.3 87.2 398.1 84.6 397.9 81.9 397.7 79.3 397.5 76.7 397.3 74.1 397.1 71.5 397.0 68.8 396.3 66.3 392.4 63.9 387.6 61.7 385.1 59.2 363.4 58.0 365.3 55.8 368.1 54.8 370.9 55.4 373.1 57.3 374.0 60.0 362.9 60.8 360.8 63.6 356.4 66.5 352.9 69.4 352.6 72.1 352.8 74.7 352.9 77.3 353.1 79.9 353.3 82.5 353.5 85.1 353.7 87.7 353.9 90.3 354.0 92.9 354.2 95.5 354.4 98.1 354.5 100.7 354.7 103.3 354.9 105.9 355.0 108.5 355.2 111.1 355.3 113.7 355.5 116.3 355.6 118.9 355.8 121.5 356.0 124.1 356.1 126.8 356.3 129.4 356.5 132.0 356.6 134.6 356.8 137.2 356.9 139.8 357.1 142.5 357.2 145.1 357.4 147.7 357.5 150.3 357.7 152.9 357.8 155.5 358.0 158.1 358.1 160.6 358.2 163.2 358.3 165.8 358.5 168.4 358.6 171.0 358.7 173.6 358.8 176.1 358.9 178.7 359.0 181.3 359.0 183.9 359.1 186.4 359.2 189.0 359.2 191.5 359.3 194.1 359.3 196.6 359.4 199.2 359.4 201.7 359.4 204.3 359.4 206.9 359.4 209.4 359.4 212.0 359.4 214.6 359.4 217.2 359.4 219.8 359.4 222.4 359.4 225.0 359.4 227.6 359.4 230.2 359.4 232.8 359.4 235.4 359.4 238.0 359.4 240.6 359.3 243.2 359.3 245.8 359.3 248.4 359.3 251.0 359.3 253.6 359.2 256.2 359.2 258.8 359.2 261.5 359.2 264.1 359.1 266.7 359.1 269.3 359.6 272.0 363.4 274.6 368.2 277.3 370.6 280.0 392.7 277.2 390.6 275.1 387.7 274.3 384.9 275.1 382.8 277.1 382.0 280.0 Z" fill="currentColor"/><path d="M389.2 236.1 392.5 234.5 398.5 233.6 403.4 232.3 404.8 230.0 405.7 227.5 406.5 225.1 407.3 222.7 408.2 220.2 409.0 217.9 409.8 215.5 410.7 213.2 411.5 210.9 412.4 208.5 413.2 206.3 414.1 204.1 415.0 201.9 415.9 199.8 416.8 197.7 417.7 195.8 418.6 194.0 419.5 192.2 420.3 190.8 421.0 189.6 421.8 188.2 422.8 186.8 423.9 185.3 424.9 183.9 425.9 182.6 426.9 181.3 427.9 180.1 428.8 178.9 429.8 177.8 430.6 176.8 431.5 175.7 432.1 174.7 432.6 173.7 433.2 172.7 433.7 171.5 434.1 170.2 435.0 169.0 436.3 168.1 437.8 167.3 439.4 166.6 441.2 166.1 443.0 165.8 445.0 165.7 446.9 165.8 448.3 166.9 449.2 168.6 449.8 170.3 450.0 172.1 449.8 173.8 449.6 175.4 449.5 177.1 449.6 178.8 449.8 180.6 450.1 182.5 450.3 184.5 450.7 186.6 451.0 188.7 451.4 190.9 451.8 193.2 452.1 195.4 452.5 197.7 452.8 200.1 453.2 202.5 453.6 204.9 453.9 207.3 454.3 209.7 454.6 212.2 454.8 214.5 455.0 216.7 455.0 218.9 455.1 221.1 455.1 223.4 455.2 225.8 455.2 228.1 455.2 230.5 455.3 232.9 455.3 235.4 455.3 237.8 455.3 240.3 455.3 242.8 455.2 245.3 455.2 247.8 455.2 250.4 455.1 253.0 455.1 255.6 455.1 258.2 455.1 260.8 455.1 263.4 455.0 265.9 454.9 268.3 454.8 270.6 454.6 273.0 454.5 275.4 454.3 277.9 454.1 280.3 453.9 282.8 453.7 285.2 453.4 287.8 453.8 290.3 457.6 293.3 462.5 296.4 464.8 299.2 486.3 303.5 484.1 305.4 481.2 306.0 478.5 305.0 476.6 302.8 476.0 300.0 487.2 300.8 489.9 298.4 495.1 296.3 499.4 294.0 500.2 291.4 500.4 288.7 500.5 286.0 500.7 283.3 500.8 280.5 500.9 277.7 500.9 274.9 501.0 272.1 501.0 269.2 500.9 266.4 500.9 263.6 500.9 261.0 500.9 258.4 501.0 255.8 501.0 253.2 501.0 250.6 500.9 247.9 500.9 245.2 500.9 242.5 500.8 239.8 500.7 237.0 500.6 234.2 500.4 231.5 500.3 228.7 500.1 225.8 499.8 223.0 499.5 220.1 499.1 217.2 498.7 214.3 498.2 211.2 497.6 208.3 497.0 205.5 496.5 202.7 496.0 200.0 495.4 197.3 494.8 194.6 494.2 191.9 493.5 189.1 492.8 186.3 492.0 183.5 491.1 180.6 490.1 177.8 489.0 174.9 487.8 172.0 486.3 169.1 484.7 166.1 482.7 163.2 480.5 160.2 477.8 157.4 474.6 154.7 471.1 152.4 467.5 150.6 464.0 149.0 460.7 147.7 457.6 146.1 454.8 143.9 452.0 141.9 448.9 139.9 445.6 138.1 442.1 136.5 438.4 135.2 434.5 134.0 430.1 133.2 425.4 132.7 420.8 132.9 416.5 133.6 412.3 134.7 408.3 136.2 404.7 137.9 401.3 139.9 398.1 142.0 395.2 144.3 392.4 146.7 389.8 149.2 387.3 151.7 385.0 154.4 382.9 157.1 380.8 159.8 378.8 162.8 376.8 166.1 375.1 169.3 373.7 172.1 372.3 175.1 371.1 177.9 370.0 180.6 368.9 183.4 367.9 186.1 366.9 188.7 365.9 191.4 365.0 193.9 364.1 196.6 363.2 199.1 362.3 201.7 361.4 204.3 360.6 206.8 359.7 209.3 358.9 211.8 358.0 214.3 357.8 216.9 361.0 220.6 365.3 224.6 366.8 227.9 389.4 233.1 388.2 230.3 385.6 228.5 382.6 228.2 379.8 229.5 378.0 232.0 Z" fill="currentColor"/><path d="M463.5 313.9 465.4 315.2 467.1 317.0 469.2 318.8 471.7 320.4 474.4 321.9 477.3 323.5 480.6 325.3 484.6 327.1 489.9 328.8 496.3 329.5 502.1 328.8 506.6 327.4 510.2 325.8 513.3 324.2 516.0 322.4 518.1 320.3 519.5 318.3 521.1 316.8 507.2 285.9 511.6 287.0 514.8 290.0 516.1 294.4 515.1 298.7 512.0 302.0 502.9 287.2 500.1 288.4 497.2 289.4 494.9 290.2 493.2 291.2 491.8 292.2 490.8 293.0 490.4 293.6 491.1 294.1 492.3 295.1 492.5 295.9 491.6 296.0 490.1 295.7 488.3 295.0 486.4 294.1 484.3 293.0 481.9 292.2 479.1 291.2 476.5 290.1 466.9 314.7 470.3 313.7 472.7 311.2 473.5 307.8 472.5 304.4 470.0 302.0 Z" fill="currentColor"/><path d="M525.1 308.0 527.1 306.5 529.5 305.2 532.1 303.4 534.6 300.9 537.3 297.7 539.6 293.7 541.0 289.9 541.8 286.6 542.1 283.6 542.1 280.8 542.5 278.3 522.8 271.2 525.2 269.7 527.9 269.6 530.4 270.9 531.9 273.2 532.0 276.0 521.5 273.7 520.7 276.3 519.7 278.7 518.8 280.7 518.2 282.5 517.8 283.6 517.5 284.2 516.9 285.0 515.7 286.2 514.4 288.0 512.8 290.0 510.9 292.0 526.6 305.7 526.8 303.0 525.5 300.5 523.2 299.0 520.5 298.8 518.0 300.0 Z" fill="currentColor"/><path d="M545.4 270.0 547.8 267.4 552.6 264.9 556.5 262.3 557.0 259.7 557.0 257.1 557.0 254.5 557.1 251.9 557.1 249.2 557.1 246.6 557.1 244.0 557.1 241.3 557.1 238.7 557.2 236.1 557.2 233.4 557.2 230.8 557.2 228.1 557.2 225.5 557.2 222.9 557.2 220.2 557.2 217.6 557.1 214.9 557.1 212.3 557.1 209.6 557.1 206.9 557.0 204.3 557.0 201.6 556.9 198.9 556.9 196.3 556.8 193.6 556.7 190.9 556.6 188.2 556.5 185.5 556.4 182.8 556.3 180.1 556.2 177.5 556.1 174.8 555.9 172.1 555.8 169.5 555.7 166.8 555.5 164.1 555.4 161.5 555.2 158.8 555.1 156.2 554.9 153.5 554.8 150.9 554.6 148.3 554.5 145.6 554.3 143.0 554.2 140.3 554.0 137.7 553.8 135.1 553.7 132.5 553.5 129.8 553.3 127.2 553.2 124.6 553.0 122.0 552.8 119.3 552.7 116.7 552.5 114.1 552.4 111.5 552.2 108.9 552.0 106.2 551.8 103.6 551.6 100.9 551.4 98.3 551.2 95.6 551.0 93.0 550.8 90.3 550.6 87.7 550.4 85.1 550.2 82.4 550.0 79.8 549.8 77.2 549.6 74.5 549.4 71.9 549.2 69.3 548.9 66.7 548.3 64.1 544.4 61.8 539.5 59.6 537.1 57.2 515.4 56.0 517.3 53.8 520.0 52.9 522.9 53.4 525.0 55.3 526.0 58.0 514.9 58.8 512.9 61.6 508.5 64.6 505.0 67.6 504.7 70.2 504.9 72.8 505.1 75.4 505.3 78.0 505.5 80.6 505.7 83.2 505.9 85.8 506.1 88.4 506.3 91.0 506.5 93.6 506.6 96.2 506.8 98.8 507.0 101.3 507.1 103.9 507.3 106.5 507.4 109.1 507.6 111.7 507.7 114.3 507.9 116.9 508.1 119.5 508.2 122.1 508.4 124.7 508.5 127.3 508.7 129.9 508.9 132.6 509.0 135.2 509.2 137.8 509.3 140.4 509.5 143.0 509.6 145.6 509.7 148.2 509.9 150.7 510.0 153.3 510.1 155.9 510.3 158.5 510.4 161.1 510.5 163.7 510.6 166.3 510.7 168.8 510.8 171.4 510.9 174.0 511.0 176.6 511.1 179.1 511.2 181.7 511.2 184.3 511.3 186.8 511.3 189.4 511.4 191.9 511.4 194.5 511.4 197.0 511.4 199.6 511.4 202.1 511.4 204.7 511.4 207.3 511.4 209.9 511.4 212.4 511.4 215.0 511.4 217.6 511.4 220.2 511.4 222.8 511.4 225.4 511.4 228.0 511.4 230.6 511.4 233.2 511.3 235.8 511.3 238.4 511.3 241.0 511.3 243.6 511.2 246.2 511.2 248.8 511.2 251.5 511.2 254.1 511.2 256.7 511.1 259.3 511.6 262.0 515.4 264.6 520.2 267.3 522.6 270.0 544.7 267.2 542.6 265.1 539.7 264.3 536.9 265.1 534.8 267.1 534.0 270.0 Z" fill="currentColor"/><path d="M541.4 247.9 545.0 246.7 550.9 246.6 555.8 246.0 557.5 243.9 558.7 241.6 559.8 239.3 560.9 237.0 562.1 234.8 563.2 232.5 564.3 230.3 565.5 228.2 566.6 226.0 567.8 223.9 568.9 221.9 570.1 219.9 571.3 217.9 572.4 216.1 573.4 214.5 574.4 213.0 575.4 211.5 576.5 210.1 577.7 208.6 579.0 207.2 580.3 205.7 581.7 204.2 583.2 202.8 584.8 201.3 586.5 199.9 588.2 198.5 590.0 197.1 591.9 195.6 594.0 194.2 596.0 192.8 597.3 191.5 598.0 190.5 598.8 189.4 599.5 187.8 600.0 183.6 601.4 179.0 603.6 176.4 602.1 163.6 603.6 164.5 604.4 166.0 604.4 167.7 603.5 169.2 602.0 170.0 600.4 163.6 597.5 162.3 593.8 158.8 589.3 156.0 585.1 156.2 581.1 157.3 577.3 158.8 574.3 160.4 572.0 161.9 569.7 163.4 567.3 165.0 564.9 166.6 562.4 168.3 560.0 170.1 557.5 171.9 555.0 173.9 552.6 175.9 550.2 178.1 547.8 180.3 545.4 182.7 543.1 185.3 540.9 187.9 538.9 190.7 537.1 193.4 535.4 196.0 533.9 198.6 532.4 201.1 531.0 203.6 529.7 206.1 528.4 208.5 527.1 211.0 525.8 213.4 524.6 215.9 523.4 218.3 522.2 220.7 521.0 223.1 519.9 225.4 519.3 228.0 521.9 232.1 525.5 236.7 526.6 240.1 541.9 245.8 541.3 243.7 539.7 242.2 537.5 241.7 535.5 242.4 534.0 244.0 Z" fill="currentColor"/><path d="M583.6 179.7 579.4 180.0 572.3 178.3 566.4 177.4 564.3 179.2 562.8 181.3 561.3 183.5 559.8 185.7 558.3 187.9 556.8 190.2 555.3 192.4 553.8 194.7 552.3 196.9 550.8 199.2 549.3 201.6 547.7 203.9 546.3 206.2 545.1 208.2 544.1 209.7 543.0 211.3 541.7 213.1 540.2 215.1 538.4 217.4 536.4 220.0 534.3 223.0 532.0 226.6 530.0 231.0 528.4 236.0 527.7 241.7 528.2 247.5 529.5 252.8 531.3 257.3 533.2 261.0 535.1 264.4 536.9 267.4 538.7 270.2 540.4 272.9 542.1 275.4 543.8 277.9 545.6 280.3 547.3 282.7 548.9 285.0 550.6 287.3 552.3 289.5 553.9 291.8 555.6 294.0 557.3 296.2 559.1 298.3 561.2 300.5 563.5 302.6 565.7 304.6 568.0 306.6 570.3 308.4 572.5 310.3 574.7 312.1 576.9 313.8 579.1 315.6 581.2 317.3 583.3 319.0 585.3 320.7 587.3 322.4 589.2 324.2 591.1 325.9 593.0 327.7 595.0 329.4 597.1 331.2 599.1 332.9 601.2 334.6 603.4 336.2 605.6 337.8 607.9 339.4 610.3 341.0 612.8 342.4 615.3 343.8 618.0 345.0 620.8 346.3 623.3 348.4 625.9 350.6 628.7 352.6 631.6 354.2 634.5 355.6 637.4 356.7 640.3 357.2 643.4 354.8 646.5 351.4 649.3 350.0 651.7 342.5 652.3 343.3 652.3 344.4 651.9 345.3 651.0 345.9 650.0 346.0 650.7 342.0 648.4 339.7 646.2 335.5 644.2 332.4 641.9 332.0 639.6 332.1 637.4 332.2 635.2 332.4 633.1 332.6 630.9 332.7 628.7 332.3 627.0 330.8 625.3 329.2 623.6 327.5 621.8 325.9 620.1 324.1 618.3 322.4 616.5 320.7 614.6 318.9 612.8 317.2 610.9 315.4 609.0 313.7 607.1 311.9 605.1 310.2 603.0 308.5 601.0 306.7 599.0 305.0 597.1 303.3 595.2 301.5 593.4 299.7 591.7 297.9 590.1 296.1 588.5 294.2 587.1 292.3 585.7 290.3 584.5 288.3 583.4 286.3 582.4 284.3 581.3 282.3 580.1 280.2 578.8 278.0 577.5 275.9 576.3 273.7 575.1 271.6 573.9 269.4 572.8 267.3 571.9 265.1 571.0 262.9 570.2 260.8 569.6 258.7 569.1 256.6 568.8 254.6 568.7 252.7 569.0 251.0 569.6 249.7 570.6 248.9 571.8 248.9 572.8 249.6 573.4 250.2 573.7 250.2 574.0 249.9 574.5 249.1 575.3 247.8 576.5 246.1 577.9 244.3 579.6 242.1 581.5 239.7 583.4 237.0 585.4 234.2 587.0 231.7 588.3 229.5 589.6 227.5 591.0 225.4 592.3 223.3 593.7 221.2 595.1 219.1 596.6 216.9 598.0 214.8 599.4 212.7 600.9 210.5 602.4 208.4 603.8 206.2 604.8 203.7 601.8 198.4 597.6 192.4 596.4 188.3 583.0 181.6 583.4 183.5 584.7 185.0 586.6 185.7 588.5 185.3 590.0 184.0 Z" fill="currentColor"/></symbol>
+</svg>
+
+<header class="hdr" data-hivis-surface="nav">
+  <span class="hdr-line" data-hivis-coverage="0.0%" data-hv aria-hidden="true"></span>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="chhk — home">
+      <svg class="mk" aria-hidden="true"><use href="#mark-sym"/></svg>
+      <svg class="wm" viewBox="0 0 940.5 324.3" role="img" aria-label="chhk wordmark"><use href="#wm"/></svg>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#mark">The mark</a>
+      <a href="#stack">Stack</a>
+      <a href="#hardware">Hardware</a>
+      <a href="#mesh">Mesh</a>
+      <a href="#agents">Agents</a>
+      <a href="#specs">Specs</a>
+    </nav>
+    <a class="btn btn--spark" href="#reserve" data-hivis-coverage="0.0%" data-hv>Reserve a node</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top" data-hivis-surface="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Series 01 · 43 units · 868 / 915 MHz</p>
+        <h1>When the bars drop,<br><em>one button</em><br>is enough.</h1>
+        <p class="lead">chhk is a hand-held radio for the mesh age. Hold the button and say you are all well. Hold it again when the day needs a different word. No accounts, no cloud, no feed — just a signal, passing neighbour to neighbour, as far as the mesh goes.</p>
+        <div class="cta-row">
+          <a class="btn btn--spark" href="#reserve" data-hivis-coverage="0.0%" data-hv>Be part of the first mesh</a>
+          <a class="btn btn--ghost" href="#hardware">See the hardware</a>
+        </div>
+        <div class="facts">
+          <div><b>43 units</b><span>2.58 s call sign</span></div>
+          <div><b>3 hops</b><span>240 ms each</span></div>
+          <div><b>0 accounts</b><span>no cloud, no feed</span></div>
+        </div>
+      </div>
+
+      <div class="stage">
+        <span class="halo" aria-hidden="true"></span>
+        <span class="fig">FIG. 01 — C-1 HANDIE · FRONT ELEVATION · 52 × 88 × 15 MM</span>
+
+        <div class="device" role="img" aria-label="chhk C-1 handie: a portrait hand-held radio with a small OLED screen reading ALL WELL, one large round push-to-talk button with an amber light, and a stub antenna.">
+          <span class="stub" aria-hidden="true"></span>
+          <div class="face" aria-hidden="true"></div>
+          <div class="screen" aria-hidden="true">
+            <div class="oled">
+              <div class="oled-top"><b>CHHK</b><span>87%</span></div>
+              <div class="oled-mid">
+                <span class="oled-state">ALL WELL</span>
+                <span class="oled-sub">3 NODES · 20 WPM</span>
+              </div>
+              <div class="rail" aria-hidden="true"><i class="on" style="--i:0"></i><i class="on" style="--i:1"></i><i class="on" style="--i:2"></i><i class="off" style="--i:3"></i><i class="on" style="--i:4"></i><i class="off" style="--i:5"></i><i class="on" style="--i:6"></i><i class="on" style="--i:7"></i><i class="on" style="--i:8"></i><i class="off" style="--i:9"></i><i class="on" style="--i:10"></i><i class="off" style="--i:11"></i><i class="off" style="--i:12"></i><i class="off" style="--i:13"></i><i class="on" style="--i:14"></i><i class="off" style="--i:15"></i><i class="on" style="--i:16"></i><i class="off" style="--i:17"></i><i class="on" style="--i:18"></i><i class="off" style="--i:19"></i><i class="on" style="--i:20"></i><i class="off" style="--i:21"></i><i class="off" style="--i:22"></i><i class="off" style="--i:23"></i><i class="on" style="--i:24"></i><i class="off" style="--i:25"></i><i class="on" style="--i:26"></i><i class="off" style="--i:27"></i><i class="on" style="--i:28"></i><i class="off" style="--i:29"></i><i class="on" style="--i:30"></i><i class="off" style="--i:31"></i><i class="off" style="--i:32"></i><i class="off" style="--i:33"></i><i class="on" style="--i:34"></i><i class="on" style="--i:35"></i><i class="on" style="--i:36"></i><i class="off" style="--i:37"></i><i class="on" style="--i:38"></i><i class="off" style="--i:39"></i><i class="on" style="--i:40"></i><i class="on" style="--i:41"></i><i class="on" style="--i:42"></i></div>
+            </div>
+            <span class="glare"></span>
+          </div>
+          <span class="pttlabel" aria-hidden="true">push to talk</span>
+          <div class="ptt" aria-hidden="true">
+            <span class="led"></span>
+            <span class="glyph">◉</span>
+            <span class="flat"></span>
+          </div>
+          <div class="grille" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="mic" aria-hidden="true"><i></i><i></i></div>
+          <div class="door" aria-hidden="true"><span>chhk radio</span><span class="mid">2 × AAA</span><span>C·1</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ticker" data-hivis-coverage="0.0%" data-hv aria-hidden="true">
+    <div class="ticker-track">
+      <span>ALL WELL — 3 NODES IN RANGE — RANGE 2.4 KM — 20 WPM — MAILBOX 2 — ALL WELL — 3 NODES IN RANGE — RANGE 2.4 KM — 20 WPM — MAILBOX 2 —</span>
+      <span>ALL WELL — 3 NODES IN RANGE — RANGE 2.4 KM — 20 WPM — MAILBOX 2 — ALL WELL — 3 NODES IN RANGE — RANGE 2.4 KM — 20 WPM — MAILBOX 2 —</span>
+    </div>
+  </div>
+</section>
+
+<section class="sect" id="mark" data-hivis-surface="mark">
+  <div class="wrap">
+    <div class="logline" data-hivis-coverage="0.0%" data-hv>
+      <span class="lg-n">01</span><span class="lg-t">The mark</span><span class="lg-rule"></span>
+      <span class="lg-m">43 units · 15 elements · one column</span>
+    </div>
+
+    <div class="mark-grid">
+      <div class="mark-copy" data-reveal>
+        <h2>Smoke you can <em>hold</em>.</h2>
+        <p class="lead" style="margin-top:22px">A column of smoke, and a walkie-talkie. Both readings are the point, and neither one is decoration.</p>
+        <p class="body" style="margin-top:18px">The column is three cells of smoke rising off the hoist: the oldest signal there is, the one that means <strong>someone is here</strong>. Look again and the hoist is the body, the column is the antenna, and the gap is where your hand goes. A smoke signal you can hold.</p>
+        <p class="body">It is drawn as a function, not a flourish. A band at 0.20 of the field, a gate of 0.22 that never closes, one 3-cell column at 0.125. Change a number and it stops being the mark.</p>
+        <dl class="mark-note">
+          <div><dt>Hoist</dt><dd>0.20 W. The flag, the body, the grip.</dd></div>
+          <div><dt>Gate</dt><dd>0.22 W, open at the top. A gate, never a lid.</dd></div>
+          <div><dt>Column</dt><dd>3 cells, rounded cap. One signal, rising.</dd></div>
+        </dl>
+      </div>
+
+      <figure class="mark-fig" data-reveal style="margin:0">
+        <svg viewBox="0 0 620 560" role="img" aria-label="Construction drawing of the chhk mark: a hoist band at the left edge, a 0.22 W gate cut into it, and a spark-coloured three-cell column rising beside the gate. Dimensions marked.">
+          <g font-family="ui-monospace, Menlo, monospace" font-size="10" letter-spacing="1.2" fill="rgba(239,227,208,.58)">
+            <!-- hoist -->
+            <rect x="110" y="90" width="80" height="160" fill="#EFE3D0" opacity=".9"/>
+            <rect x="110" y="338" width="80" height="152" fill="#EFE3D0" opacity=".9"/>
+            <!-- column -->
+            <rect x="214" y="188" width="50" height="150" rx="25" fill="#D8FF00" data-hivis-coverage="0.0%" data-hv/>
+            <g stroke="rgba(33,28,22,.38)" stroke-width="1" stroke-dasharray="2 3">
+              <path d="M214 238h50M214 288h50"/>
+            </g>
+            <!-- hoist dimension -->
+            <g stroke="rgba(239,227,208,.4)" stroke-width="1">
+              <path d="M110 72v-14M190 72v-14M110 58h80M110 58l6 -3M110 58l6 3M190 58l-6 -3M190 58l-6 3"/>
+              <path d="M110 84V76M190 84V76"/>
+            </g>
+            <text x="150" y="50" text-anchor="middle">0.20 W</text>
+            <!-- gate dimension, left -->
+            <g stroke="rgba(216,255,0,.6)" stroke-width="1">
+              <path d="M100 250h-16M100 338h-16M84 250v88M84 250l-3 6M84 250l3 6M84 338l-3 -6M84 338l3 -6"/>
+            </g>
+            <text x="78" y="288" text-anchor="end">GATE</text>
+            <text x="78" y="303" text-anchor="end" fill="rgba(239,227,208,.42)">0.22 W</text>
+            <!-- column dimension, right -->
+            <g stroke="rgba(216,255,0,.6)" stroke-width="1">
+              <path d="M264 188h16M264 338h16M280 188v150M280 188l-3 6M280 188l3 6M280 338l-3 -6M280 338l3 -6"/>
+            </g>
+            <text x="292" y="258">COLUMN</text>
+            <text x="292" y="272" fill="rgba(239,227,208,.42)">3 CELLS</text>
+            <!-- field foot -->
+            <text x="110" y="516" fill="rgba(239,227,208,.4)">1 : 1 FIELD</text>
+            <text x="510" y="516" text-anchor="end" fill="rgba(239,227,208,.4)">C1 / RISING COLUMN</text>
+            <g stroke="rgba(239,227,208,.2)" stroke-width="1">
+              <path d="M110 500h400"/>
+            </g>
+          </g>
+        </svg>
+        <figcaption class="figcap"><span>FIG. 02 — MARK CONSTRUCTION</span><span>ONE COLUMN · ONE GATE · TWO READINGS</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="callsign" data-reveal>
+      <div class="cs-head">
+        <span class="mono">The call sign — 43 units, 15 elements, 2.58 s at 20 wpm</span>
+        <span class="mono">DASH 3 · DOT 1 · GAP 1 / 3 / 7</span>
+      </div>
+      <div class="units" aria-hidden="true" data-hivis-coverage="0.0%"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+      <div class="letters" aria-hidden="true"><span>C</span><span>H</span><span>H</span><span>K</span></div>
+      <p class="cs-legend"><span><b>23</b> on / <b>20</b> off</span><span><b>4</b> dashes / <b>11</b> dots</span><span><b>7</b> units of silence, centred on twelve</span></p>
+    </div>
+
+    <blockquote class="quote" data-reveal>
+      <p>“If you can read the gap, you were already listening.”</p>
+      <cite>Field note 01 — on silence</cite>
+    </blockquote>
+  </div>
+</section>
+
+<section class="sect sect--alt" id="stack" data-hivis-surface="stack">
+  <div class="wrap">
+    <div class="logline" data-hivis-coverage="0.0%" data-hv>
+      <span class="lg-n">02</span><span class="lg-t">The stack</span><span class="lg-rule"></span>
+      <span class="lg-m">Three tiers · one call sign · 720 ms end to end</span>
+    </div>
+
+    <div class="stack-head">
+      <h2 data-reveal>Three radios <em>deep</em>.</h2>
+      <p class="lead" data-reveal>One radio is a walkie. Three radios are a network. chhk ships in three tiers so a street, a stairwell or a ridge can carry its own signal — without asking anyone’s permission.</p>
+    </div>
+
+    <div class="tiers">
+      <article class="tier" data-reveal>
+        <header><span class="tnum">00</span><span class="tbadge">pocket</span></header>
+        <h3>HANDIE</h3>
+        <p class="tdesc">The one you carry.</p>
+        <ul class="tspec">
+          <li><span>Body</span><b>52 × 88 × 15 mm</b></li>
+          <li><span>Mass</span><b>92 g</b></li>
+          <li><span>Power</span><b>2 × AAA · 6 mo</b></li>
+          <li><span>Input</span><b>one 18 mm PTT</b></li>
+          <li><span>Screen</span><b>128 × 64 OLED</b></li>
+        </ul>
+        <div class="tprice"><b>from $129</b><span>batch 001</span></div>
+      </article>
+
+      <article class="tier is-lead" data-reveal>
+        <header><span class="tnum">01</span><span class="tbadge" data-hivis-coverage="0.0%" data-hv>always on</span></header>
+        <h3>T3 NODE</h3>
+        <p class="tdesc">The one that stays.</p>
+        <ul class="tspec">
+          <li><span>Form</span><b>upright relay</b></li>
+          <li><span>Control</span><b>one 38 mm disc</b></li>
+          <li><span>Power</span><b>mains or solar</b></li>
+          <li><span>Duty</span><b>continuous</b></li>
+          <li><span>Range</span><b>~2 km line of sight</b></li>
+        </ul>
+        <div class="tprice"><b>from $249</b><span>the spine</span></div>
+      </article>
+
+      <article class="tier" data-reveal>
+        <header><span class="tnum">02</span><span class="tbadge">field</span></header>
+        <h3>BEACON</h3>
+        <p class="tdesc">The one on the ridge.</p>
+        <ul class="tspec">
+          <li><span>Build</span><b>field SKU</b></li>
+          <li><span>Gloves</span><b>38 mm PTT</b></li>
+          <li><span>Hi-vis</span><b>~15% of surface</b></li>
+          <li><span>Service</span><b>4 exposed screws</b></li>
+          <li><span>Power</span><b>solar + AAA</b></li>
+        </ul>
+        <div class="tprice"><b>from $349</b><span>weatherproof</span></div>
+      </article>
+    </div>
+
+    <div class="stack-foot">
+      <span class="mono">A tier-0 message crosses three tiers in 720 milliseconds</span>
+      <span class="mono">Slower than a text · faster than asking permission</span>
+    </div>
+  </div>
+</section>
+
+<section class="sect" id="hardware" data-hivis-surface="hardware">
+  <div class="wrap">
+    <div class="logline" data-hivis-coverage="0.0%" data-hv>
+      <span class="lg-n">03</span><span class="lg-t">The hardware</span><span class="lg-rule"></span>
+      <span class="lg-m">52 × 88 × 15 mm · four printed parts · zero supports</span>
+    </div>
+
+    <div class="hw-grid">
+      <div class="hw-copy" data-reveal>
+        <h2>Honest to the <em>millimetre</em>.</h2>
+        <p class="lead" style="margin-top:22px">Front elevation. No render tricks, no hero angles.</p>
+        <p class="body" style="margin-top:16px">The screen leads because the screen is the message: 128 × 64, integer-scaled, four greys, no antialiasing romance. The button is 18 mm because that is the size a thumb finds in the dark and a glove needs in the cold. The walls are 1.6 mm because that is four perimeters and zero supports. Four printed parts, one board, two batteries from the petrol station.</p>
+        <div class="pins">
+          <div><b>52</b><span>width · mm</span></div>
+          <div><b>88</b><span>height · mm</span></div>
+          <div><b>15</b><span>depth · mm</span></div>
+          <div><b>18</b><span>Ø PTT · mm</span></div>
+          <div><b>1.6</b><span>wall · mm</span></div>
+          <div><b>4</b><span>printed parts</span></div>
+        </div>
+        <p class="hw-note">Hold to talk. Tap to tap morse. Double-press for all well. The click is real — if a demo has no click, it is not the product.</p>
+      </div>
+
+      <figure class="hw-fig" data-reveal style="margin:0">
+        <svg viewBox="0 0 620 360" role="img" aria-label="Three-view drawing of the chhk handie: front elevation 52 by 88 millimetres, side profile 15 millimetres deep, top view; dimensions marked.">
+          <g font-family="ui-monospace, Menlo, monospace" font-size="10" letter-spacing="1.4" fill="rgba(239,227,208,.5)" stroke="none">
+            <g>
+              <rect x="70" y="46" width="104" height="176" rx="7" fill="#241F19" stroke="rgba(239,227,208,.55)"/>
+              <rect x="92" y="70" width="60" height="30" fill="#0B0A07" stroke="rgba(239,227,208,.35)"/>
+              <circle cx="122" cy="150" r="18" fill="none" stroke="rgba(239,227,208,.55)"/>
+              <circle cx="127.5" cy="145.5" r="2.6" fill="#FFB020" stroke="none"/>
+              <path d="M96 196h52M96 204h52M96 212h40" stroke="rgba(239,227,208,.25)"/>
+              <path d="M86 34v-12M158 34v-12M86 28h72" stroke="rgba(216,255,0,.5)"/>
+              <text x="88" y="24" font-size="9" fill="rgba(239,227,208,.62)">52</text>
+              <path d="M196 46h14M196 222h14M203 46v176" stroke="rgba(216,255,0,.5)"/>
+              <text x="216" y="138" font-size="9" fill="rgba(239,227,208,.62)" transform="rotate(-90 216 138)">88</text>
+              <text x="70" y="248" font-size="9">FRONT</text>
+            </g>
+            <g>
+              <rect x="300" y="46" width="30" height="176" rx="6" fill="#241F19" stroke="rgba(239,227,208,.55)"/>
+              <path d="M300 78h30" stroke="rgba(239,227,208,.25)"/>
+              <path d="M300 132h30" stroke="rgba(239,227,208,.18)"/>
+              <path d="M296 34v-12M334 34v-12M296 28h38" stroke="rgba(216,255,0,.5)"/>
+              <text x="300" y="24" font-size="9" fill="rgba(239,227,208,.62)">15</text>
+              <text x="300" y="248" font-size="9">SIDE</text>
+            </g>
+            <g>
+              <rect x="420" y="70" width="104" height="30" rx="6" fill="#241F19" stroke="rgba(239,227,208,.55)"/>
+              <circle cx="446" cy="85" r="9" fill="none" stroke="rgba(239,227,208,.45)"/>
+              <path d="M420 118h104" stroke="rgba(239,227,208,.2)" stroke-dasharray="2 4"/>
+              <text x="420" y="60" font-size="9">TOP</text>
+            </g>
+            <g transform="translate(500,190)">
+              <circle cx="0" cy="0" r="26" fill="none" stroke="rgba(239,227,208,.35)"/>
+              <circle cx="0" cy="0" r="21" fill="none" stroke="rgba(239,227,208,.18)"/>
+              <path d="M14 -19l4 6" stroke="rgba(239,227,208,.5)"/>
+              <path d="M0 -21v4" stroke="rgba(216,255,0,.6)"/>
+              <text x="-40" y="52" font-size="8.5" fill="rgba(239,227,208,.42)">PTT / BUTTON = THE MARK</text>
+            </g>
+          </g>
+        </svg>
+        <figcaption class="figcap"><span>FIG. 03 — THREE VIEWS · SOURCE 1:1</span><span>RADIUS 2 MM · HAIRLINE 0.22 MM</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sect sect--alt" id="mesh" data-hivis-surface="mesh">
+  <div class="wrap">
+    <div class="logline" data-hivis-coverage="0.0%" data-hv>
+      <span class="lg-n">04</span><span class="lg-t">The mesh</span><span class="lg-rule"></span>
+      <span class="lg-m">3 hops · 240 ms per hop · no infrastructure</span>
+    </div>
+
+    <div class="mesh-head">
+      <h2 data-reveal>A signal does not need a server.<br>It needs a <em>neighbour</em>.</h2>
+      <p class="lead" data-reveal>Every chhk is a node. A message hops device to device at 240 ms a hop, three hops deep — the honest reach of a mesh that does not pretend to be the internet.</p>
+    </div>
+
+    <figure class="mesh-fig" data-reveal style="margin:0">
+      <svg viewBox="0 0 1340 260" role="img" aria-label="Mesh diagram: your radio passes a signal to three neighbour nodes in sequence, 380 pixels apart, three hops deep.">
+        <g stroke="rgba(239,227,208,.18)" stroke-width="1" fill="none">
+          <path d="M90 110H470M470 110H850M850 110H1214"/>
+        </g>
+        <path d="M1212 102l14 8-14 8z" fill="#D8FF08" opacity=".85"/>
+        <g stroke="rgba(239,227,208,.13)" stroke-width="1" fill="none" stroke-dasharray="1 6">
+          <circle cx="90" cy="110" r="52"/><circle cx="470" cy="110" r="52"/><circle cx="850" cy="110" r="52"/><circle cx="1230" cy="110" r="52"/>
+        </g>
+        <g font-family="ui-monospace, Menlo, monospace" font-size="11" letter-spacing="1.8" fill="rgba(239,227,208,.45)" text-anchor="middle">
+          <text x="90" y="196">YOU</text><text x="470" y="196">N1</text><text x="850" y="196">N2</text><text x="1230" y="196">N3</text>
+          <text x="90" y="214" font-size="9.5" fill="rgba(239,227,208,.46)">ORIGIN</text>
+          <text x="470" y="214" font-size="9.5" fill="rgba(239,227,208,.46)">RELAY</text>
+          <text x="850" y="214" font-size="9.5" fill="rgba(239,227,208,.46)">RELAY</text>
+          <text x="1230" y="214" font-size="9.5" fill="rgba(239,227,208,.46)">MAILBOX</text>
+        </g>
+        <g>
+          <circle cx="90" cy="110" r="13" fill="#D8FF00" data-hivis-coverage="0.0%" data-hv/>
+          <circle cx="470" cy="110" r="11" fill="#EFE3D0" opacity=".82"/>
+          <circle cx="850" cy="110" r="11" fill="#EFE3D0" opacity=".82"/>
+          <circle cx="1230" cy="110" r="11" fill="#EFE3D0" opacity=".82"/>
+        </g>
+        <g class="token" aria-hidden="true">
+          <circle cx="90" cy="110" r="4.5" fill="#D8FF00"/>
+          <circle cx="90" cy="110" r="10" fill="none" stroke="rgba(216,255,0,.35)"/>
+        </g>
+        <g stroke="rgba(216,255,0,.5)" stroke-width="1">
+          <path d="M90 78v-18M470 78v-18M850 78v-18M1230 78v-18"/>
+        </g>
+        <g font-family="ui-monospace, Menlo, monospace" font-size="9" letter-spacing="1.4" fill="rgba(216,255,0,.6)" text-anchor="middle">
+          <text x="90" y="52" font-size="8.5">0 MS</text><text x="470" y="52" font-size="8.5">240 MS</text><text x="850" y="52" font-size="8.5">480 MS</text><text x="1230" y="52" font-size="8.5">720 MS</text>
+        </g>
+      </svg>
+      <figcaption class="figcap"><span>FIG. 04 — THREE HOPS, 720 MS END TO END</span><span>LINEAR · RADIO IS NOT ELASTIC</span></figcaption>
+    </figure>
+
+    <div class="mesh-facts">
+      <div><em>01</em><b>No account.</b><span>There is nothing to sign into. The radio is the identity.</span></div>
+      <div><em>02</em><b>No tower.</b><span>Your neighbour is the infrastructure. Height helps; permission does not.</span></div>
+      <div><em>03</em><b>No one to ask.</b><span>Messages are signed at the button and sealed to the mesh. After seven days the radio forgets, unless you tell it not to.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sect" id="agents" data-hivis-surface="agents">
+  <div class="wrap">
+    <div class="logline" data-hivis-coverage="0.0%" data-hv>
+      <span class="lg-n">05</span><span class="lg-t">The agents</span><span class="lg-rule"></span>
+      <span class="lg-m">chhk-mcp · stdio · four tools · no cloud</span>
+    </div>
+
+    <div class="ag-grid">
+      <div class="ag-copy" data-reveal>
+        <h2>Your local model can <em>hear the mesh</em>.</h2>
+        <p class="lead" style="margin-top:22px">chhk speaks MCP. So the agent on your desk can read the mailbox, draft the reply, and hand it back to you to send.</p>
+        <p class="body" style="margin-top:16px">Point a local model at the radio over stdio. It can list the mailbox, summarise a night of traffic, compose a message in your voice, and ask you to confirm the send. The model never holds the key; the radio does. Nothing leaves the room unless you press the button — which is the entire point of a radio.</p>
+        <p class="body">Your agent can listen all night. You still get to be the one who answers.</p>
+        <div class="chips">
+          <span>stdio only</span><span>no cloud</span><span>confirm before send</span>
+        </div>
+      </div>
+
+      <div data-reveal>
+        <pre class="term" aria-label="Example terminal session with chhk-mcp"><span class="c">$</span> chhk mcp --stdio
+<span class="g">chhk-mcp 0.4</span>  <span class="c">·</span>  3 nodes  <span class="c">·</span>  mailbox 2
+tools  inbox.read · inbox.summarise · draft.compose · send.confirm
+
+<span class="c">$</span> chhk inbox --since 21:00
+0214Z  FIELD-07   all well, ridge clear
+0209Z  T3-NODE    grid down 14h, still up
+0156Z  KITCHEN    coffee?
+
+<span class="c">$</span> chhk draft --reply 0214Z --tone brief
+"all well here. holding. 07 out."
+  ▸ send? [y/N] <span class="cur"></span></pre>
+        <p class="term-cap"><span>SESSION 0214Z</span><span>NOTHING LEFT THIS ROOM</span></p>
+        <ul class="noderow" aria-label="Nodes currently in range">
+          <li><span class="nm">FIELD-07</span><span class="hp">1 hop</span><span class="meter"><i style="--v:92%"></i></span><b>92</b></li>
+          <li><span class="nm">T3-NODE</span><span class="hp">2 hops</span><span class="meter"><i style="--v:74%"></i></span><b>74</b></li>
+          <li><span class="nm">KITCHEN</span><span class="hp">1 hop</span><span class="meter"><i style="--v:88%"></i></span><b>88</b></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note" data-reveal>
+      <span class="nk">Field note 05 — the proof</span>
+      <p>This page was specified by a local model and built by another local model, on a machine in this room. No cloud wrote it. That is not a stunt; it is the argument. Local models running local infrastructure — the mesh is the same idea with an antenna.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sect sect--alt" id="specs" data-hivis-surface="specs">
+  <div class="wrap">
+    <div class="logline" data-hivis-coverage="0.0%" data-hv>
+      <span class="lg-n">06</span><span class="lg-t">The ledger</span><span class="lg-rule"></span>
+      <span class="lg-m">Every number · no asterisks</span>
+    </div>
+
+    <div class="sp-grid">
+      <div data-reveal>
+        <h2 style="margin-bottom:34px">The whole <em>ledger</em>.</h2>
+        <dl class="ledger">
+          <div class="row"><dt>Model</dt><dd>C-1 HANDIE <small>tier 0</small></dd></div>
+          <div class="row"><dt>Body</dt><dd>52 × 88 × 15 mm · 92 g</dd></div>
+          <div class="row"><dt>Enclosure</dt><dd>4 printed parts · 1.6 mm walls · 0 supports</dd></div>
+          <div class="row"><dt>Display</dt><dd>128 × 64 OLED · 4.01:1 · 4 greys</dd></div>
+          <div class="row"><dt>Input</dt><dd>one 18 mm PTT · press / hold / double-press</dd></div>
+          <div class="row"><dt>Radio</dt><dd>868 / 915 MHz mesh · 3 hops · 240 ms/hop</dd></div>
+          <div class="row"><dt>Range</dt><dd>~2 km line of sight per hop <small>more with height</small></dd></div>
+          <div class="row"><dt>Power</dt><dd>2 × AAA · ~6 months · field-replaceable</dd></div>
+          <div class="row"><dt>Voice</dt><dd>8 kHz signed envelope · 12 s max</dd></div>
+          <div class="row"><dt>Companion</dt><dd>chhk-mcp over stdio · CLI · no cloud</dd></div>
+          <div class="row"><dt>Price</dt><dd>from $129 <small>BEACON from $349</small></dd></div>
+          <div class="row"><dt>First mesh</dt><dd>Spring 2027 · batch 001 · 500 units</dd></div>
+        </dl>
+      </div>
+
+      <div class="nonos" data-reveal>
+        <h3>What it doesn’t do.</h3>
+        <p>Short list. On purpose.</p>
+        <ul>
+          <li>No browser.</li>
+          <li>No app store.</li>
+          <li>No camera.</li>
+          <li>No feed, no algorithm, no recommendations.</li>
+          <li>No notifications after nine.</li>
+          <li>It will not ask for your email to show you a photograph of itself.</li>
+        </ul>
+        <p class="does">What it does: one clear channel, three tiers, six months on two batteries, and a light that says somebody is thinking of you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sect res" id="reserve" data-hivis-surface="reserve">
+  <div class="wrap">
+    <div class="logline" data-hivis-coverage="0.0%" data-hv>
+      <span class="lg-n">07</span><span class="lg-t">The first mesh</span><span class="lg-rule"></span>
+      <span class="lg-m">Batch 001 · 500 units · spring 2027</span>
+    </div>
+
+    <div class="res-grid">
+      <div class="res-copy" data-reveal>
+        <span class="wait"><i aria-hidden="true"></i> Batch 001 — waiting list open</span>
+        <h2>Be part of the<br><em>first mesh</em>.</h2>
+        <p class="lead">Five hundred radios, one map, and a spring date.</p>
+        <p class="body">Leave a way to reach you and we will send coordinates — by post, or by signal if the post is having a day. If you have a roof, a ridge or a stairwell, say so; the first mesh is built out of high places and helpful neighbours.</p>
+        <div class="res-meta">
+          <div><span>Reservation</span><b>free · one per household</b></div>
+          <div><span>Batch</span><b>001 · 500 units</b></div>
+          <div><span>Ships</span><b>spring 2027</b></div>
+          <div><span>Account required</span><b>none, ever</b></div>
+        </div>
+      </div>
+
+      <div class="card" id="card" data-reveal>
+        <div class="ck"><span>Reservation card</span><b>CHHK / MESH 001</b></div>
+        <form class="form" id="resv" novalidate>
+          <div class="field">
+            <label for="f-name">Name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Who is listening" required>
+          </div>
+          <div class="field">
+            <label for="f-mail">Email</label>
+            <input id="f-mail" name="email" type="email" autocomplete="email" placeholder="Where to send coordinates" required>
+            <p class="hint">One message, when the batch opens. Nothing else.</p>
+          </div>
+          <div class="field">
+            <label for="f-place">Postcode or nearest town <span style="opacity:.6">· optional</span></label>
+            <input id="f-place" name="place" type="text" autocomplete="postal-code" placeholder="For the map">
+          </div>
+          <label class="check"><input type="checkbox" id="f-node" name="node"> I have somewhere to put a node — a roof, a ridge, a stairwell.</label>
+          <button class="btn btn--loam" type="submit">Reserve a node →</button>
+        </form>
+        <p class="fine">No account. No cookies. One code, kept by you.</p>
+        <div class="receipt" id="receipt" aria-live="polite">
+          <p class="rk">Reservation</p>
+          <code id="rcode">CHHK-043-001</code>
+          <p id="rmsg">Keep this code. We will open the map in spring — by post, or by signal.</p>
+          <span class="stamp" data-hivis-coverage="0.0%" data-hv>Batch 001 · in line</span>
+          <div class="acts">
+            <a id="rmail" href="mailto:mesh@chhk.radio">Email the code</a>
+            <button type="button" id="rcopy">Copy code</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ftr" data-hivis-surface="footer">
+  <div class="wrap">
+    <div class="logline" data-hivis-coverage="0.0%" data-hv>
+      <span class="lg-n">08</span><span class="lg-t">End of transmission</span><span class="lg-rule"></span>
+      <span class="lg-m">43 units · 20 wpm · all well</span>
+    </div>
+
+    <div class="ftr-top">
+      <div class="ftr-brand">
+        <svg class="mk2" aria-hidden="true"><use href="#mark-sym"/></svg>
+        <svg class="wm" viewBox="0 0 940.5 324.3" role="img" aria-label="chhk wordmark"><use href="#wm"/></svg>
+        <p>A radio for the long way round.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#mark">The mark</a></li>
+          <li><a href="#stack">The stack</a></li>
+          <li><a href="#hardware">Hardware</a></li>
+          <li><a href="#specs">Specs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Signal</h4>
+        <ul>
+          <li><a href="#mesh">The mesh</a></li>
+          <li><a href="#agents">Agents &amp; MCP</a></li>
+          <li><a href="#reserve">First mesh</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:mesh@chhk.radio">mesh@chhk.radio</a></li>
+          <li><a href="#reserve">Reserve a node</a></li>
+          <li><a href="#top">Back to the top ↑</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ftr-morse" aria-hidden="true"><i class="on" style="flex:3"></i><i class="off" style="flex:1"></i><i class="on" style="flex:1"></i><i class="off" style="flex:1"></i><i class="on" style="flex:3"></i><i class="off" style="flex:1"></i><i class="on" style="flex:1"></i><i class="off" style="flex:3"></i><i class="on" style="flex:1"></i><i class="off" style="flex:1"></i><i class="on" style="flex:1"></i><i class="off" style="flex:1"></i><i class="on" style="flex:1"></i><i class="off" style="flex:1"></i><i class="on" style="flex:1"></i><i class="off" style="flex:3"></i><i class="on" style="flex:1"></i><i class="off" style="flex:1"></i><i class="on" style="flex:1"></i><i class="off" style="flex:1"></i><i class="on" style="flex:1"></i><i class="off" style="flex:1"></i><i class="on" style="flex:1"></i><i class="off" style="flex:3"></i><i class="on" style="flex:3"></i><i class="off" style="flex:1"></i><i class="on" style="flex:1"></i><i class="off" style="flex:1"></i><i class="on" style="flex:3"></i><i class="off" style="flex:7"></i></div>
+
+    <div class="ftr-bot">
+      <span>© 2026 chhk · designed &amp; built on local models</span>
+      <span class="sp">No cookies · no trackers · no accounts</span>
+      <span>end · 0214Z</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var doc=document;
+  var hdr=doc.querySelector('.hdr');
+  var onScroll=function(){ if(!hdr) return; hdr.classList.toggle('scrolled', window.scrollY>24); };
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  /* scroll spy */
+  var links=[].slice.call(doc.querySelectorAll('.nav a'));
+  var secs=links.map(function(a){ return doc.querySelector(a.getAttribute('href')); });
+  if('IntersectionObserver' in window && secs.every(Boolean)){
+    var spy=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href')==='#'+e.target.id); });
+        }
+      });
+    },{rootMargin:'-45% 0px -50% 0px'});
+    secs.forEach(function(el){ spy.observe(el); });
+  }
+
+  var items=[].slice.call(doc.querySelectorAll('[data-reveal]'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    },{threshold:.12, rootMargin:'0px 0px -6% 0px'});
+    items.forEach(function(el){ io.observe(el); });
+  } else { items.forEach(function(el){ el.classList.add('in'); }); }
+
+  var form=doc.getElementById('resv'), card=doc.getElementById('card');
+  var codeEl=doc.getElementById('rcode'), msgEl=doc.getElementById('rmsg'), mailEl=doc.getElementById('rmail');
+  var copyBtn=doc.getElementById('rcopy');
+  var batch=43;
+  function codeFor(name){
+    var h=0, s=(name||'mesh')+'|chhk';
+    for(var i=0;i<s.length;i++){ h=(h*31 + s.charCodeAt(i))>>>0; }
+    return 'CHHK-'+batch+'-'+((h%900)+100);
+  }
+  function show(code,name){
+    if(!card) return;
+    codeEl.textContent=code;
+    msgEl.textContent=(name?name+', you':'You')+' are in line for batch 001. Keep this code — we open the map in spring, by post or by signal.';
+    mailEl.href='mailto:mesh@chhk.radio?subject='+encodeURIComponent('Reservation '+code)+'&body='+encodeURIComponent('Reservation code: '+code+'\nName: '+(name||'')+'\n\nI would like to be part of the first mesh.');
+    card.classList.add('done');
+  }
+  if(form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var nIn=doc.getElementById('f-name'), mIn=doc.getElementById('f-mail');
+      var name=(nIn.value||'').trim(), mail=(mIn.value||'').trim();
+      var ok = name.length>0 && /.+@.+\..+/.test(mail);
+      if(!ok){
+        [nIn,mIn].forEach(function(inp){
+          var bad = !inp.value.trim() || (inp.type==='email' && !/.+@.+\..+/.test(inp.value));
+          if(bad){
+            inp.style.borderColor='#8E5232'; inp.style.boxShadow='0 0 0 1px #8E5232';
+            inp.addEventListener('input',function(){ inp.style.borderColor=''; inp.style.boxShadow=''; },{once:true});
+          }
+        });
+        return;
+      }
+      var code=codeFor(name+mail);
+      try{ localStorage.setItem('chhk-resv', JSON.stringify({code:code,name:name,email:mail,at:Date.now()})); }catch(err){}
+      show(code,name);
+    });
+  }
+  if(copyBtn){
+    copyBtn.addEventListener('click', function(){
+      var t=codeEl.textContent, done=function(){ copyBtn.textContent='Copied ✓'; setTimeout(function(){ copyBtn.textContent='Copy code'; },1800); };
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done,done); }
+      else { var r=doc.createRange(); r.selectNodeContents(codeEl); var s=getSelection(); s.removeAllRanges(); s.addRange(r); try{doc.execCommand('copy');}catch(e){} done(); }
+    });
+  }
+  try{
+    var saved=JSON.parse(localStorage.getItem('chhk-resv')||'null');
+    if(saved && saved.code){ show(saved.code, saved.name); }
+  }catch(err){}
+})();
+</script>
+</body>
+</html>

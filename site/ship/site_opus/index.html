@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>chhk — smoke signals for the bad turn</title>
+<meta name="description" content="chhk is a store-and-forward mesh mail protocol for when the internet degrades or disappears. Signed envelopes, neighbour relays, a $12 radio on your desk, and a post office on Ethereum.">
+<meta name="theme-color" content="#211C16">
+<meta property="og:title" content="chhk — smoke signals for the bad turn">
+<meta property="og:description" content="A resilient coordination layer in case we go dark. Envelope v1.1, relay TOFU, MCP for agents.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%23211C16'/%3E%3Crect width='102.4' height='204.8' fill='%23EFE3D0'/%3E%3Crect y='317.44' width='102.4' height='194.56' fill='%23EFE3D0'/%3E%3Crect x='133.12' y='125.44' width='64' height='192' rx='32' fill='%23EFE3D0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="mark" viewBox="0 0 512 512">
+      <rect x="0" y="0" width="102.4" height="204.8" fill="currentColor"/>
+      <rect x="0" y="317.44" width="102.4" height="194.56" fill="currentColor"/>
+      <rect x="133.12" y="125.44" width="64" height="192" rx="32" fill="currentColor"/>
+    </symbol>
+    <linearGradient id="devGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F3E4C8" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#F3E4C8" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="pool" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#EFE3D0" stop-opacity=".10"/>
+      <stop offset=".55" stop-color="#EFE3D0" stop-opacity=".035"/>
+      <stop offset="1" stop-color="#EFE3D0" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="soft2" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="34"/>
+    </filter>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1.2" fill="#FFFFFF" opacity=".03"/>
+    </pattern>
+    <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6EDDD"/><stop offset="1" stop-color="#E7D7BD"/>
+    </linearGradient>
+    <linearGradient id="keyGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F1E6D3"/><stop offset="1" stop-color="#DCCAAE"/>
+    </linearGradient>
+    <clipPath id="screenClip"><rect x="128" y="166" width="304" height="152" rx="5"/></clipPath>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#211C16" stroke-width="1" opacity=".16"/>
+    </pattern>
+  </defs>
+</svg>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="#top" aria-label="chhk — back to top">
+    <svg class="brand-mark" aria-hidden="true"><use href="#mark"/></svg>
+    <span class="brand-word">chhk</span>
+  </a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#mark">The mark</a>
+    <a href="#stack">The stack</a>
+    <a href="#hardware">Hardware</a>
+    <a href="#mesh">The mesh</a>
+    <a href="#agents">Agents</a>
+    <a href="#specs">Specs</a>
+  </nav>
+  <div class="topbar-right">
+    <span class="status"><i class="live-dot" aria-hidden="true"></i><span>Mesh live · 12 nodes</span></span>
+    <a class="btn btn-sm" href="#reserve">Reserve a node</a>
+  </div>
+</header>
+
+<nav class="section-rail" aria-label="Section index">
+  <a href="#top" data-rail="top"><span>00</span><i>Hero</i></a>
+  <a href="#mark" data-rail="mark"><span>01</span><i>The mark</i></a>
+  <a href="#stack" data-rail="stack"><span>02</span><i>The stack</i></a>
+  <a href="#hardware" data-rail="hardware"><span>03</span><i>Hardware</i></a>
+  <a href="#mesh" data-rail="mesh"><span>04</span><i>The mesh</i></a>
+  <a href="#agents" data-rail="agents"><span>05</span><i>Agents</i></a>
+  <a href="#specs" data-rail="specs"><span>06</span><i>Specs</i></a>
+  <a href="#reserve" data-rail="reserve"><span>07</span><i>Reserve</i></a>
+</nav>
+
+<main id="main">
+
+<!-- 00 — HERO -->
+<section class="hero" id="top" data-section="top">
+  <div class="hero-topo" aria-hidden="true">
+    <svg viewBox="0 0 900 1000" preserveAspectRatio="xMaxYMid slice">
+      <g fill="none" stroke="#8E5232" stroke-width="1" opacity=".55">
+        <path d="M330 1010 C 390 840 330 760 430 660 S 640 540 600 420 S 470 300 520 170 S 690 40 820 -40"/>
+        <path d="M360 1010 C 420 845 365 770 460 675 S 675 550 635 430 S 505 305 555 175 S 720 50 850 -30"/>
+        <path d="M390 1010 C 450 850 400 780 490 690 S 710 560 670 440 S 540 310 590 180 S 750 60 880 -20"/>
+        <path d="M420 1010 C 480 855 435 790 520 705 S 745 570 705 450 S 575 315 625 185 S 780 70 910 -10"/>
+        <path d="M450 1010 C 510 860 470 800 550 720 S 780 580 740 460 S 610 320 660 190 S 810 80 940 0"/>
+        <path d="M480 1010 C 540 865 505 810 580 735 S 815 590 775 470 S 645 325 695 195 S 840 90 970 10"/>
+      </g>
+      <g fill="none" stroke="#EFE3D0" stroke-width="1" opacity=".05">
+        <path d="M700 1000 L700 0"/><path d="M780 1000 L780 0"/><path d="M860 1000 L860 0"/>
+        <path d="M620 120 L900 120"/><path d="M620 260 L900 260"/><path d="M620 400 L900 400"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><span>Field radio for the internet's bad day</span><span>Est. 2026 · Envelope v1.1</span></p>
+
+      <h1 class="wordmark">
+        <span class="sr">chhk</span>
+        <svg viewBox="40 0 414 176" aria-hidden="true" focusable="false">
+          <g fill="none" stroke="currentColor" stroke-width="26" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M112 64 A 40 40 0 1 0 112 136"/>
+            <path d="M156 16 L156 152"/>
+            <path d="M156 106 C156 62 218 58 220 104 L220 152"/>
+            <path d="M264 16 L264 152"/>
+            <path d="M264 106 C264 62 326 58 328 104 L328 152"/>
+            <path d="M372 16 L372 152"/>
+            <path d="M372 104 L424 62"/>
+            <path d="M372 104 L428 152"/>
+          </g>
+        </svg>
+        <span class="wm-morse" aria-hidden="true">
+          <span class="mgroup"><i class="dash"></i><i class="dot"></i><i class="dash"></i><i class="dot"></i></span>
+          <span class="mgroup"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></span>
+          <span class="mgroup"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></span>
+          <span class="mgroup"><i class="dash"></i><i class="dot"></i><i class="dash"></i></span>
+          <span class="wm-morse-label">C · H · H · K</span>
+        </span>
+      </h1>
+
+      <p class="hero-line">Smoke signals for a world<br>that <em>keeps dropping the line.</em></p>
+      <p class="hero-sub">A store-and-forward mesh for the minutes, hours, and days when the network doesn't answer. Signed envelopes, neighbour relays, and a small radio on your desk that tells you the mesh is still holding.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-spark" href="#reserve" data-hivis-coverage="0.9">Be part of the first mesh <span class="arw" aria-hidden="true">→</span></a>
+        <a class="btn" href="#stack">Read the protocol <span class="arw" aria-hidden="true">↓</span></a>
+      </div>
+
+      <dl class="hero-stats">
+        <div><dt>Envelope</dt><dd>v1.1 · Ed25519</dd></div>
+        <div><dt>Fuzz</dt><dd>10/10 · 122k cases</dd></div>
+        <div><dt>Forgeries</dt><dd><span class="spark">0</span> accepted</dd></div>
+      </dl>
+    </div>
+
+    <figure class="hero-device">
+      <p class="device-fig">Fig. 01 — chhk node v2<br>52 × 88 × 15 mm</p>
+      <div class="device-wrap">
+        <svg class="device" viewBox="0 0 560 848" role="img" aria-label="The chhk node: a cream handheld radio with a 128 by 64 pixel screen reading ALL WELL, one large round key, and a single amber status light.">
+          <ellipse cx="280" cy="490" rx="270" ry="330" fill="url(#devGlow)"/>
+          <ellipse cx="280" cy="778" rx="176" ry="20" fill="#000000" opacity=".5" filter="url(#soft)"/>
+          <ellipse cx="280" cy="774" rx="118" ry="10" fill="#000000" opacity=".35" filter="url(#soft2)"/>
+
+          <rect x="112" y="150" width="336" height="184" fill="#BFE9D6" opacity=".10" filter="url(#soft2)"/>
+
+          <rect x="80" y="70" width="400" height="676" rx="34" fill="url(#bodyGrad)" stroke="#211C16" stroke-width="2.5"/>
+          <rect x="92" y="82" width="376" height="652" rx="27" fill="none" stroke="#B9A98B" stroke-width="1.1" opacity=".55"/>
+
+          <rect x="120" y="158" width="320" height="168" rx="10" fill="#4E5A4E"/>
+          <rect x="128" y="166" width="304" height="152" rx="5" fill="#0B0F0E"/>
+          <g class="oled" fill="#C9EBDD" font-family="Menlo, monospace">
+            <text x="146" y="192" font-size="15" letter-spacing="2">CHHK</text>
+            <text x="414" y="192" font-size="8" text-anchor="end" letter-spacing="1.2" opacity=".72">NODE 07</text>
+            <text class="oled-well" x="280" y="252" font-size="34" text-anchor="middle" letter-spacing="3" fill="#F7EEE0">ALL WELL</text>
+            <text x="280" y="273" font-size="8.2" text-anchor="middle" letter-spacing="2.2" fill="#C9EBDD" opacity=".9">MESH HOLDING · 12 NODES</text>
+            <g fill="#C9EBDD" opacity=".9">
+              <rect x="146.0" y="300" width="7.2" height="4.8" rx="2.4"/><rect x="155.6" y="300" width="2.4" height="4.8" rx="2.4"/><rect x="160.4" y="300" width="7.2" height="4.8" rx="2.4"/><rect x="170.0" y="300" width="2.4" height="4.8" rx="2.4"/>
+              <rect x="179.6" y="300" width="2.4" height="4.8" rx="2.4"/><rect x="184.4" y="300" width="2.4" height="4.8" rx="2.4"/><rect x="189.2" y="300" width="2.4" height="4.8" rx="2.4"/><rect x="194.0" y="300" width="2.4" height="4.8" rx="2.4"/>
+              <rect x="203.6" y="300" width="2.4" height="4.8" rx="2.4"/><rect x="208.4" y="300" width="2.4" height="4.8" rx="2.4"/><rect x="213.2" y="300" width="2.4" height="4.8" rx="2.4"/><rect x="218.0" y="300" width="2.4" height="4.8" rx="2.4"/>
+              <rect x="227.6" y="300" width="7.2" height="4.8" rx="2.4"/><rect x="237.2" y="300" width="2.4" height="4.8" rx="2.4"/><rect x="242.0" y="300" width="7.2" height="4.8" rx="2.4"/>
+            </g>
+            <text x="414" y="305" font-size="6" text-anchor="end" letter-spacing="1.6" opacity=".55">CALLSIGN</text>
+          </g>
+          <g clip-path="url(#screenClip)"><polygon points="128,166 366,166 252,318 128,318" fill="#FFFFFF" opacity=".035"/></g>
+          <rect x="128" y="166" width="304" height="152" rx="5" fill="url(#scan)"/>
+
+          <circle cx="282" cy="495" r="103" fill="#211C16" opacity=".16"/>
+          <circle cx="280" cy="492" r="103" fill="url(#keyGrad)" stroke="#211C16" stroke-width="2.5"/>
+          <circle cx="280" cy="492" r="88" fill="#EFE3D0" stroke="#211C16" stroke-width="1.5"/>
+          <path d="M197 462 A88 88 0 0 1 324 416" fill="none" stroke="#FFFFFF" stroke-width="2.2" opacity=".45"/>
+          <g stroke="#211C16" stroke-width="1" opacity=".24">
+            <line x1="368.0" y1="492.0" x2="378.0" y2="492.0"/><line x1="365.0" y1="514.8" x2="374.7" y2="517.4"/><line x1="356.2" y1="536.0" x2="364.9" y2="541.0"/><line x1="342.2" y1="554.2" x2="349.3" y2="561.3"/>
+            <line x1="324.0" y1="568.2" x2="329.0" y2="576.9"/><line x1="302.8" y1="577.0" x2="305.4" y2="586.7"/><line x1="280.0" y1="580.0" x2="280.0" y2="590.0"/><line x1="257.2" y1="577.0" x2="254.6" y2="586.7"/>
+            <line x1="236.0" y1="568.2" x2="231.0" y2="576.9"/><line x1="217.8" y1="554.2" x2="210.7" y2="561.3"/><line x1="203.8" y1="536.0" x2="195.1" y2="541.0"/><line x1="195.0" y1="514.8" x2="185.3" y2="517.4"/>
+            <line x1="192.0" y1="492.0" x2="182.0" y2="492.0"/><line x1="195.0" y1="469.2" x2="185.3" y2="466.6"/><line x1="203.8" y1="448.0" x2="195.1" y2="443.0"/><line x1="217.8" y1="429.8" x2="210.7" y2="422.7"/>
+            <line x1="236.0" y1="415.8" x2="231.0" y2="407.1"/><line x1="257.2" y1="407.0" x2="254.6" y2="397.3"/><line x1="280.0" y1="404.0" x2="280.0" y2="394.0"/><line x1="302.8" y1="407.0" x2="305.4" y2="397.3"/>
+            <line x1="324.0" y1="415.8" x2="329.0" y2="407.1"/><line x1="342.2" y1="429.8" x2="349.3" y2="422.7"/><line x1="356.2" y1="448.0" x2="364.9" y2="443.0"/><line x1="365.0" y1="469.2" x2="374.7" y2="466.6"/>
+          </g>
+          <circle cx="280" cy="492" r="70" fill="none" stroke="#211C16" stroke-width="1" opacity=".32"/>
+          <circle cx="280" cy="492" r="54" fill="#E2D1B6" stroke="#211C16" stroke-width="1"/>
+          <circle cx="340" cy="432" r="17" fill="#FFB020" opacity=".14"/>
+          <circle class="led" cx="340" cy="432" r="8" fill="#FFB020"/>
+
+          <rect x="104" y="628" width="352" height="54" fill="none" stroke="#211C16" stroke-width="1" opacity=".3"/>
+          <g fill="#63543F" font-family="Menlo, monospace" font-size="9" letter-spacing="1.4">
+            <text x="118" y="660">CHHK NODE</text>
+            <text x="442" y="660" text-anchor="end">MESH MAIL</text>
+          </g>
+
+          <g fill="#211C16" opacity=".82">
+            <rect x="120" y="716" width="14" height="7" rx="3.5"/><rect x="142" y="716" width="14" height="7" rx="3.5"/><rect x="164" y="716" width="14" height="7" rx="3.5"/>
+            <circle cx="426" cy="719.5" r="3.5"/><circle cx="438" cy="719.5" r="3.5"/>
+          </g>
+        </svg>
+      </div>
+    </figure>
+  </div>
+
+  <div class="ticker" data-hivis-coverage="5.1" aria-label="All well. Morse for C H H K.">
+    <div class="ticker-track" aria-hidden="true">
+      <span>All well <i class="morse">−·−· &nbsp;···· &nbsp;···· &nbsp;−·−</i></span>
+      <span>Be part of the first mesh <i class="arw">→</i></span>
+      <span>All well <i class="morse">−·−· &nbsp;···· &nbsp;···· &nbsp;−·−</i></span>
+      <span>Envelope v1.1 · 0 forgeries</span>
+      <span>All well <i class="morse">−·−· &nbsp;···· &nbsp;···· &nbsp;−·−</i></span>
+      <span>Minutes to days · like mail</span>
+      <span>All well <i class="morse">−·−· &nbsp;···· &nbsp;···· &nbsp;−·−</i></span>
+      <span>Be part of the first mesh <i class="arw">→</i></span>
+    </div>
+  </div>
+</section>
+
+<!-- 01 — THE MARK -->
+<section class="s s-mark" id="mark" data-section="mark">
+  <div class="wrap">
+    <header class="s-head">
+      <p class="kicker"><span class="num">01</span> The mark</p>
+      <h2 class="reveal">A column of smoke.<br><em>Or a handie in your fist.</em></h2>
+      <p class="s-lede reveal">The same three cells read two ways. That is not a coincidence to explain away. It is the whole idea.</p>
+    </header>
+
+    <div class="mark-grid">
+      <div class="mark-panel reveal" data-hivis-coverage="12.9">
+        <span class="tick tl"></span><span class="tick tr"></span><span class="tick bl"></span><span class="tick br"></span>
+        <p class="panel-tag"><span>Fig. 02</span><span>Rising column</span></p>
+        <div class="mark-figure">
+          <svg class="mark-hero" viewBox="0 0 200 512" aria-label="The chhk mark: a rising three-cell column beside a two-part hoist band."><use href="#mark" width="512" height="512"/></svg>
+          <p class="mark-call" aria-hidden="true">C · H · H · K</p>
+        </div>
+        <p class="panel-foot"><span>4.7% ink</span><span>13/13 stops</span></p>
+      </div>
+
+      <div class="mark-copy">
+        <p class="reveal">A smoke column, rising from a hoist. A walkie-talkie, antenna up, body in your hand. The radio age taught us to signal with whatever was at hand. The mesh age only gives the column somewhere to go.</p>
+        <p class="reveal">It is drawn as a function, not a drawing: three cells, one hoist band, a stroke weight that never tapers. It survives from 16 pixels to a painted wall without changing its mind.</p>
+        <blockquote class="reveal">“I like the smoke signal cue, but that it also could be a hand-held walkie-talkie design.”<cite>— the operator, seeing it for the first time</cite></blockquote>
+
+        <div class="decode reveal" aria-label="Morse decoding of CHHK">
+          <div class="row"><span>Call sign</span><b>C · H · H · K</b></div>
+          <div class="row"><span>ITU timing</span><b>1 : 3 : 1 : 3 : 7</b></div>
+          <div class="row"><span>Strip length</span><b>43 units @ 20 wpm</b></div>
+          <div class="row"><span>Both readings</span><b>Column / handset</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ladder reveal" aria-label="The mark at seven sizes, 16 to 512 pixels">
+      <figure><svg width="16" height="16" viewBox="0 0 512 512" aria-hidden="true"><use href="#mark"/></svg><figcaption>16</figcaption></figure>
+      <figure><svg width="24" height="24" viewBox="0 0 512 512" aria-hidden="true"><use href="#mark"/></svg><figcaption>24</figcaption></figure>
+      <figure><svg width="32" height="32" viewBox="0 0 512 512" aria-hidden="true"><use href="#mark"/></svg><figcaption>32</figcaption></figure>
+      <figure><svg width="64" height="64" viewBox="0 0 512 512" aria-hidden="true"><use href="#mark"/></svg><figcaption>64</figcaption></figure>
+      <figure><svg width="128" height="128" viewBox="0 0 512 512" aria-hidden="true"><use href="#mark"/></svg><figcaption>128</figcaption></figure>
+      <figure><svg width="192" height="192" viewBox="0 0 512 512" aria-hidden="true"><use href="#mark"/></svg><figcaption>192</figcaption></figure>
+      <figure class="ladder-wait">
+        <svg width="256" height="256" viewBox="0 0 512 512" aria-hidden="true"><use href="#mark"/><circle cx="165" cy="344" r="27" fill="#FFB020"/></svg>
+        <figcaption>waiting · one amber dot</figcaption>
+      </figure>
+      <p class="ladder-note">One mark. Seven sizes.<br>No redraws, no small-type fallback.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 — THE STACK -->
+<section class="s s-stack" id="stack" data-section="stack">
+  <div class="wrap">
+    <header class="s-head">
+      <p class="kicker"><span class="num">02</span> The stack</p>
+      <h2 class="reveal">Three ways<br>to get there.<br><em>None of them need the cloud.</em></h2>
+      <p class="s-lede reveal">chhk gets less local and more patient as it climbs. Pick the tier the day allows.</p>
+    </header>
+
+    <div class="stack-grid">
+      <aside class="stack-aside reveal">
+        <div class="spark-tile" data-hivis-coverage="4.4">
+          <span class="sm">Tier / range</span>
+          <span class="big">T0<br>→T2</span>
+          <span class="sm">Local → patient<br>12 s blocks at the top</span>
+        </div>
+        <p class="aside-note">Default depth is three hops. Seven is the maximum ever drawn. An unbounded web is a diagram, not a radio.</p>
+      </aside>
+
+      <div class="tiers">
+        <article class="tier reveal">
+          <span class="idx">T0</span>
+          <div>
+            <h3>Direct</h3>
+            <p>Two nodes, one radio, line of sight. The shortest distance between two people is a cable you don't need.</p>
+            <svg class="topo" width="230" height="46" viewBox="0 0 230 46" aria-hidden="true">
+              <g fill="none" stroke="#8E5232" stroke-width="1.2"><path d="M50 23 H180"/></g>
+              <circle cx="50" cy="23" r="6" fill="none" stroke="#8E5232" stroke-width="1.2"/>
+              <circle cx="180" cy="23" r="6" fill="#8E5232"/>
+              <text x="50" y="44" fill="#B9AA95" font-family="Menlo,monospace" font-size="8" text-anchor="middle">YOU</text>
+              <text x="180" y="44" fill="#B9AA95" font-family="Menlo,monospace" font-size="8" text-anchor="middle">THEM</text>
+            </svg>
+          </div>
+          <dl><dt>Range</dt><dd>WiFi / LoRa</dd><dt>Latency</dt><dd>Milliseconds</dd><dt>Needs</dt><dd>2 nodes</dd></dl>
+        </article>
+
+        <article class="tier reveal">
+          <span class="idx">T1</span>
+          <div>
+            <h3>Relay</h3>
+            <p>A neighbour's node holds the envelope, checks the seal, and passes it on. Duplicates die by hash. TTL is the deadline; the next neighbour is the route.</p>
+            <svg class="topo" width="290" height="60" viewBox="0 0 290 60" aria-hidden="true">
+              <g fill="none" stroke="#8E5232" stroke-width="1.2"><path d="M30 30 H110 H190 H260"/><path d="M110 30 C 135 8 165 8 190 30"/></g>
+              <circle cx="30" cy="30" r="5" fill="#8E5232"/><circle cx="110" cy="30" r="7" fill="none" stroke="#8E5232" stroke-width="1.2"/>
+              <circle cx="190" cy="30" r="7" fill="none" stroke="#8E5232" stroke-width="1.2"/><circle cx="260" cy="30" r="5" fill="none" stroke="#8E5232" stroke-width="1.2"/>
+              <text x="110" y="56" fill="#B9AA95" font-family="Menlo,monospace" font-size="8" text-anchor="middle">HOLD</text>
+              <text x="190" y="56" fill="#B9AA95" font-family="Menlo,monospace" font-size="8" text-anchor="middle">HOLD</text>
+            </svg>
+          </div>
+          <dl><dt>Transport</dt><dd>UDP</dd><dt>Dedupe</dt><dd>SHA-256</dd><dt>Hop ceiling</dt><dd>8</dd></dl>
+        </article>
+
+        <article class="tier reveal">
+          <span class="idx">T2</span>
+          <div>
+            <h3>Post office</h3>
+            <p>If the chain touches the internet anywhere, it posts the digest to Ethereum calldata. Twelve-second blocks make it mail, not chat. No owner, no pause, no upgrade key.</p>
+            <svg class="topo" width="300" height="62" viewBox="0 0 300 62" aria-hidden="true">
+              <g fill="none" stroke="#8E5232" stroke-width="1.2"><path d="M25 31 H95 H205"/><path d="M250 18 V44 M235 18 H265 V44 H235 Z"/></g>
+              <circle cx="25" cy="31" r="5" fill="#8E5232"/><circle cx="95" cy="31" r="6" fill="none" stroke="#8E5232" stroke-width="1.2"/>
+              <circle cx="205" cy="31" r="6" fill="none" stroke="#8E5232" stroke-width="1.2"/>
+              <text x="250" y="59" fill="#B9AA95" font-family="Menlo,monospace" font-size="8" text-anchor="middle">L1 · CALLDATA</text>
+              <text x="150" y="16" fill="#B9AA95" font-family="Menlo,monospace" font-size="8" text-anchor="middle">ONE UPLINK IS ENOUGH</text>
+            </svg>
+          </div>
+          <dl><dt>Chain</dt><dd>Ethereum L1</dd><dt>Gas</dt><dd>≈ 26k</dd><dt>Cost</dt><dd>≈ $1.58</dd></dl>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 — HARDWARE -->
+<section class="s s-hardware" id="hardware" data-section="hardware">
+  <div class="wrap">
+    <header class="s-head">
+      <p class="kicker"><span class="num">03</span> Hardware</p>
+      <h2 class="reveal">One button.<br>One screen.<br><em>One job.</em></h2>
+      <p class="s-lede reveal">A mailbox with a pulse. It polls once a minute, sleeps the rest of the time, and asks nothing of you but a glance.</p>
+    </header>
+
+    <div class="hardware-grid">
+      <div class="drawing reveal" aria-label="Technical front and side elevation of the notifier with dimensions">
+        <span class="fig">Fig. 03 — Notifier, front + side</span>
+        <span class="fig-r">1:1 · mm</span>
+        <svg viewBox="0 0 640 560" role="img" aria-label="Front elevation of a 52 by 88 millimetre handheld with a 128 by 64 screen, an 18 millimetre button, three speaker slots and two microphone holes, plus a 15 millimetre side profile.">
+          <g fill="none" stroke="#211C16" stroke-width="1.6">
+            <rect x="48" y="46" width="220" height="372" rx="19" fill="#EFE3D0"/>
+            <rect x="64" y="70" width="188" height="98" rx="5" fill="#211C16" opacity=".08"/>
+            <rect x="69" y="75" width="178" height="88" fill="#211C16"/>
+            <circle cx="158" cy="290" r="44" fill="#E2D1B6"/>
+            <circle cx="158" cy="290" r="33" fill="none" opacity=".4"/>
+            <circle cx="191" cy="257" r="6" fill="#FFB020" stroke="#211C16" stroke-width="1"/>
+            <rect x="66" y="352" width="18" height="6" rx="3" fill="#211C16"/><rect x="92" y="352" width="18" height="6" rx="3" fill="#211C16"/><rect x="118" y="352" width="18" height="6" rx="3" fill="#211C16"/>
+            <circle cx="228" cy="355" r="3" fill="#211C16"/><circle cx="238" cy="355" r="3" fill="#211C16"/>
+          </g>
+          <g fill="#211C16" font-family="Menlo,monospace" font-size="9" letter-spacing="1">
+            <text x="70" y="84" fill="#C9EBDD" font-size="16" letter-spacing="2">CHHK</text>
+            <text x="158" y="126" text-anchor="middle" fill="#EFE3D0" font-size="17" letter-spacing="2">ALL WELL</text>
+            <text x="70" y="391" font-size="7" opacity=".55">NODE 07</text>
+            <text x="246" y="391" text-anchor="end" font-size="7" opacity=".55">MESH MAIL</text>
+          </g>
+          <g stroke="#211C16" stroke-width="1" opacity=".45" fill="none">
+            <path d="M30 46 V418"/><path d="M24 46 H36"/><path d="M24 418 H36"/>
+            <path d="M48 440 H268"/><path d="M48 434 V446"/><path d="M268 434 V446"/>
+          </g>
+          <g fill="#63543F" font-family="Menlo,monospace" font-size="9" letter-spacing="1.5">
+            <text x="16" y="236" transform="rotate(-90 16 236)" text-anchor="middle">88 MM</text>
+            <text x="158" y="462" text-anchor="middle">52 MM</text>
+          </g>
+
+          <g fill="none" stroke="#211C16" stroke-width="1.6">
+            <rect x="400" y="46" width="62" height="372" rx="12" fill="#E2D1B6"/>
+            <rect x="400" y="75" width="10" height="88" fill="#211C16" opacity=".18" stroke="none"/>
+            <rect x="392" y="270" width="12" height="40" rx="6" fill="#211C16" opacity=".3" stroke="none"/>
+            <rect x="404" y="270" width="54" height="40" rx="6" fill="#E2D1B6"/>
+          </g>
+          <g fill="#63543F" font-family="Menlo,monospace" font-size="9" letter-spacing="1.5">
+            <text x="431" y="438" text-anchor="middle">15 MM</text>
+            <text x="431" y="456" text-anchor="middle" opacity=".6">SIDE</text>
+          </g>
+
+          <g stroke="#8E5232" stroke-width="1" fill="none">
+            <path d="M247 120 H350"/><circle cx="247" cy="120" r="2.5" fill="#8E5232"/>
+            <path d="M202 290 H350"/><circle cx="202" cy="290" r="2.5" fill="#8E5232"/>
+            <path d="M240 355 H350"/><circle cx="240" cy="355" r="2.5" fill="#8E5232"/>
+          </g>
+          <g fill="#8E5232" font-family="Menlo,monospace" font-size="9" letter-spacing="1.4">
+            <text x="356" y="123">01 · 128 × 64 OLED</text>
+            <text x="356" y="282">02 · ⌀18 MM KEY</text>
+            <text x="356" y="290" opacity=".7" font-size="8">GLOVE-SIZED, ONE ACTION</text>
+            <text x="356" y="358">03 · 3 SLOTS + 2 MIC</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="hardware-copy">
+        <p class="lead reveal">The button is 18 millimetres because gloves exist. The screen is a 128×64 strip because a glance is all you get in bad weather. The shell is printed because a $23 mailbox should not need a factory.</p>
+        <p class="reveal">It is not a phone. It does not want to be. It sits on the desk, breathes once every four seconds, and when mail lands it clicks and says the only thing that matters.</p>
+
+        <dl class="spec-list reveal">
+          <div><dt>Body</dt><dd>52 × 88 × 15 mm</dd></div>
+          <div><dt>Screen</dt><dd>128 × 64 OLED</dd></div>
+          <div><dt>Key</dt><dd>⌀18 mm · MIL thumb</dd></div>
+          <div><dt>Radio</dt><dd>ESP32 + LoRa</dd></div>
+          <div><dt>Poll</dt><dd>60 s · deep sleep</dd></div>
+          <div><dt>Shell</dt><dd>4 printed parts</dd></div>
+        </dl>
+
+      </div>
+    </div>
+
+    <div class="field-note reveal" data-hivis-coverage="5.4">
+      <b>If the light is breathing, the mesh is holding.</b>
+      <span>4-second breath · 15/min · one amber dot</span>
+    </div>
+
+    <div class="bom reveal">
+      <div><p class="k">ESP32 radio</p><p class="v">$12.00</p></div>
+      <div><p class="k">0.91″ OLED</p><p class="v">$4.10</p></div>
+      <div><p class="k">Shell + hardware</p><p class="v">$3.80</p></div>
+      <div><p class="k">Assembly</p><p class="v">$3.50</p></div>
+      <div class="bom-total"><p class="k">Bill of materials</p><p class="v">$23.40 <small>all in</small></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 — THE MESH -->
+<section class="s s-mesh" id="mesh" data-section="mesh">
+  <div class="wrap">
+    <header class="s-head">
+      <p class="kicker"><span class="num">04</span> The mesh</p>
+      <h2 class="reveal">The internet is optional.<br><em>The neighbours are not.</em></h2>
+      <p class="s-lede reveal">A message moves the way a rumour moves through a valley — node to node, verified at every door, until it reaches the person it was meant for.</p>
+    </header>
+  </div>
+
+  <div class="mesh-stage" id="meshStage">
+    <svg class="mesh-svg" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A map of twelve chhk nodes. A message travels from node 01 through three hops to node 06.">
+      <g stroke="#EFE3D0" stroke-width="1" opacity=".045">
+        <path d="M0 140 H1440"/><path d="M0 300 H1440"/><path d="M0 460 H1440"/><path d="M0 620 H1440"/>
+        <path d="M220 0 V820"/><path d="M440 0 V820"/><path d="M660 0 V820"/><path d="M880 0 V820"/><path d="M1100 0 V820"/><path d="M1320 0 V820"/>
+      </g>
+
+      <g fill="none" stroke="#8E5232" stroke-width="1" opacity=".26">
+        <path d="M-40 690 C 140 630 220 720 360 680 S 600 550 740 600 S 980 730 1140 670 S 1320 530 1480 580"/>
+        <path d="M-40 720 C 140 660 225 750 365 710 S 605 580 745 630 S 985 760 1145 700 S 1325 560 1480 610"/>
+        <path d="M-40 750 C 140 690 230 780 370 740 S 610 610 750 660 S 990 790 1150 730 S 1330 590 1480 640"/>
+        <path d="M-20 180 C 120 240 240 150 380 200 S 620 340 760 290 S 1000 140 1160 210 S 1340 330 1460 280"/>
+        <path d="M-20 210 C 120 270 245 180 385 230 S 625 370 765 320 S 1005 170 1165 240 S 1345 360 1460 310"/>
+      </g>
+
+      <g stroke="#EFE3D0" stroke-width="1" opacity=".13">
+        <path d="M300 250 L480 340 L640 270 L800 370 L980 300 L1150 220"/>
+        <path d="M300 250 L500 520 L660 610 L860 570 L1020 470"/>
+        <path d="M640 270 L500 520"/><path d="M800 370 L860 570"/>
+        <path d="M980 300 L1020 470"/><path d="M1150 220 L1190 360 L1230 430"/>
+        <path d="M480 340 L500 520"/><path d="M660 610 L500 520"/>
+      </g>
+
+      <path class="hop-path" d="M300 250 L640 270 L980 300 L1150 220" fill="none" stroke="#D8FF00" stroke-opacity=".45" stroke-width="1.4" stroke-dasharray="5 7"/>
+
+      <g font-family="Menlo, monospace" font-size="10.5" fill="#C9BBA6" letter-spacing="1.2" paint-order="stroke" stroke="#191510" stroke-width="3" stroke-linejoin="round">
+        <g><circle cx="300" cy="250" r="30" fill="none" stroke="#D8FF00" stroke-opacity=".22"/><circle cx="300" cy="250" r="11" fill="#D8FF00"/><text x="300" y="292" text-anchor="middle" fill="#EFE3D0">N01 · YOU</text></g>
+        <g><circle cx="480" cy="340" r="6" fill="#7E8C7C"/><text x="480" y="324" text-anchor="middle">N02</text></g>
+        <g><circle cx="640" cy="270" r="7" fill="#D8FF00"/><text x="640" y="252" text-anchor="middle" fill="#EFE3D0">N03 · HOLD</text></g>
+        <g><circle cx="800" cy="370" r="6" fill="#7E8C7C"/><text x="800" y="354" text-anchor="middle">N04</text></g>
+        <g><circle cx="980" cy="300" r="7" fill="#D8FF00"/><text x="980" y="282" text-anchor="middle" fill="#EFE3D0">N05 · HOLD</text></g>
+        <g><circle cx="1150" cy="220" r="10" fill="none" stroke="#D8FF00" stroke-width="1.5"/><text x="1150" y="202" text-anchor="middle" fill="#EFE3D0">N06 · HOME</text></g>
+        <g><circle cx="1190" cy="360" r="6" fill="#7E8C7C"/><text x="1190" y="344" text-anchor="middle">N07</text></g>
+        <g><circle cx="1230" cy="430" r="6" fill="#7E8C7C"/><text x="1230" y="414" text-anchor="middle">N08</text></g>
+        <g><circle cx="1020" cy="470" r="6" fill="#7E8C7C"/><text x="1020" y="454" text-anchor="middle">N09</text></g>
+        <g><circle cx="860" cy="570" r="6" fill="#7E8C7C"/><text x="860" y="554" text-anchor="middle">N10</text></g>
+        <g><circle cx="660" cy="610" r="6" fill="#7E8C7C"/><text x="660" y="594" text-anchor="middle">N11</text></g>
+        <g><circle cx="500" cy="520" r="6" fill="#7E8C7C"/><text x="500" y="504" text-anchor="middle">N12</text></g>
+      </g>
+
+      <g font-family="Menlo, monospace" font-size="9" fill="#B9AA95" letter-spacing="1.2">
+        <circle cx="1050" cy="120" r="5" fill="#D8FF00"/><text x="1064" y="124">ORIGIN</text>
+        <circle cx="1150" cy="120" r="5" fill="none" stroke="#D8FF00" stroke-width="1.4"/><text x="1164" y="124">HOME</text>
+        <path d="M1240 120 H1278" stroke="#D8FF00" stroke-width="1.4" stroke-dasharray="4 4"/><text x="1286" y="124">ROUTE</text>
+        <circle cx="1338" cy="120" r="4" fill="#7E8C7C"/><text x="1348" y="124">QUEUED</text>
+      </g>
+
+      <g stroke="#D8FF00" fill="none">
+        <circle cx="300" cy="250" r="12" opacity="0"><animate attributeName="r" values="12;44" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values=".45;0" dur="3s" repeatCount="indefinite"/></circle>
+        <circle cx="1150" cy="220" r="12" opacity="0"><animate attributeName="r" values="12;44" dur="3s" begin="1.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".45;0" dur="3s" begin="1.4s" repeatCount="indefinite"/></circle>
+      </g>
+
+      <circle id="hopHalo" cx="300" cy="250" r="17" fill="#D8FF00" opacity=".16"/>
+      <circle id="hopToken" cx="300" cy="250" r="6" fill="#D8FF00"/>
+
+      <g font-family="Menlo, monospace" font-size="9" fill="#B9AA95" letter-spacing="1.4">
+        <text x="1360" y="160" text-anchor="middle">N ↑</text>
+        <path d="M400 700 H500" stroke="#B9AA95" stroke-width="1" opacity=".55"/><text x="400" y="692" fill="#B9AA95">50 KM</text>
+      </g>
+    </svg>
+
+    <p class="mesh-note">FIG. 04 — 3 HOPS · 240 MS / HOP · 720 MS END TO END</p>
+
+    <div class="mesh-tile" data-hivis-coverage="6.4">
+      <span class="sm">Propagation</span>
+      <span class="big">03<br>HOPS</span>
+      <span class="sm">240 ms / hop · linear<br>720 ms end to end · 08 max</span>
+    </div>
+
+    <div class="mesh-log" aria-live="polite">
+      <div class="log-head"><span>Relay log / live</span><span>N01 → N06</span></div>
+      <div class="log-body" id="logBody">
+        <div class="log-line"><span class="t">18:42:07</span><span class="n">N01</span><span class="m ok">SEAL · 9f2c…a71b</span></div>
+        <div class="log-line"><span class="t">18:42:07</span><span class="n">N03</span><span class="m">VERIFY OK · HOP 1/3</span></div>
+        <div class="log-line"><span class="t">18:42:07</span><span class="n">N05</span><span class="m">VERIFY OK · HOP 2/3</span></div>
+        <div class="log-line"><span class="t">18:42:08</span><span class="n">N06</span><span class="m ok">DELIVERED · STORED</span></div>
+        <div class="log-line"><span class="t">18:42:08</span><span class="n">N06</span><span class="m ok">NOTIFIER · ALL WELL</span></div>
+        <span class="cursor"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 — AGENTS -->
+<section class="s s-agents" id="agents" data-section="agents">
+  <div class="wrap">
+    <header class="s-head">
+      <p class="kicker"><span class="num">05</span> Agents</p>
+      <h2 class="reveal">The mailroom has<br><em>agents now.</em></h2>
+      <p class="s-lede reveal">chhk ships an MCP server with six tools, so an agent can seal, verify, send, and check the relay without a browser or an account.</p>
+    </header>
+
+    <div class="agents-grid">
+      <div class="agents-copy">
+        <p class="lead reveal">Same envelope. Same keys. The machine is just another correspondent — one that never sleeps, never forgets a hop limit, and never asks for an OAuth scope to deliver a letter.</p>
+        <p class="reveal">Six tools, no dashboard. Point any MCP-capable agent at the server and it can key itself, seal a message, hand it to a relay, and read the queue. The dangerous part is not the agent. It is the network it can no longer reach.</p>
+
+        <div class="tool-grid reveal">
+          <div class="tool"><b>01</b><span>seal</span><i>seal a message to a key hash</i></div>
+          <div class="tool"><b>02</b><span>verify</span><i>check an envelope, mandatory</i></div>
+          <div class="tool"><b>03</b><span>announce_key</span><i>pin a key with the relay</i></div>
+          <div class="tool"><b>04</b><span>send</span><i>hand it to a node</i></div>
+          <div class="tool"><b>05</b><span>check_status</span><i>read the relay's queue</i></div>
+          <div class="tool"><b>06</b><span>my_key_id</span><i>print your public hash</i></div>
+        </div>
+
+        <div class="mcp-tile" data-hivis-coverage="3.2" aria-label="6 MCP tools">
+          <span class="sm">MCP server</span>
+          <span class="n">06<span>tools</span></span>
+          <span class="sm">tools · no account<br>python chhk_mcp.py</span>
+        </div>
+      </div>
+
+      <div class="code-window reveal">
+        <div class="code-head"><span>~/chhk · mcp config</span><span>stdio</span></div>
+        <pre class="code-body"><code>{
+  <span class="k">"mcpServers"</span>: {
+    <span class="k">"chhk"</span>: {
+      <span class="k">"command"</span>: <span class="s">"python"</span>,
+      <span class="k">"args"</span>: [<span class="s">"chhk_mcp.py"</span>]
+    }
+  }
+}</code></pre>
+        <div class="term-head"><span>relay session</span><span>192.168.4.1:4747</span></div>
+        <pre class="term-body"><code><span class="c">$ seal "all well" --to 9f2c… --ttl 72</span>
+<span class="p">4348484b0101…</span>  <span class="c">signed · 214 B</span>
+
+<span class="c">$ send … --relay 192.168.4.1:4747</span>
+queued · <span class="p">hop 0/8</span>
+
+<span class="c">$ status</span>
+12 nodes · 3 queued · <span class="p">0 forged</span></code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 — SPECS -->
+<section class="s s-specs" id="specs" data-section="specs">
+  <div class="spec-ghost" aria-hidden="true">v1.1</div>
+  <div class="wrap">
+    <header class="s-head">
+      <p class="kicker"><span class="num">06</span> Specs</p>
+      <h2 class="reveal">Small enough to read.<br><em>Serious enough to audit.</em></h2>
+      <p class="s-lede reveal">Every number below is a claim the code has to keep. No roadmap adjectives.</p>
+    </header>
+
+    <div class="specs-grid">
+      <div class="spec-group reveal">
+        <h3>Envelope <span>v1.1</span></h3>
+        <dl>
+          <div class="spec-row"><dt>Magic</dt><dd>CHHK · 4 B</dd></div>
+          <div class="spec-row"><dt>Header</dt><dd>version u8 · flags u8 · hop u16</dd></div>
+          <div class="spec-row"><dt>Signature</dt><dd>Ed25519 · domain-separated</dd></div>
+          <div class="spec-row"><dt>Payload hash</dt><dd>SHA-256 · signed</dd></div>
+          <div class="spec-row"><dt>Expiry</dt><dd>absolute · signed</dd></div>
+          <div class="spec-row"><dt>Verify</dt><dd>mandatory downstream</dd></div>
+        </dl>
+      </div>
+
+      <div class="spec-group reveal">
+        <h3>Relay <span>TOFU</span></h3>
+        <dl>
+          <div class="spec-row"><dt>Transport</dt><dd>UDP · store &amp; forward</dd></div>
+          <div class="spec-row"><dt>Trust</dt><dd>pin key hash on first use</dd></div>
+          <div class="spec-row"><dt>Duplicates</dt><dd>die by SHA-256</dd></div>
+          <div class="spec-row"><dt>Hop ceiling</dt><dd>8 · default depth 3</dd></div>
+          <div class="spec-row"><dt>Queue</dt><dd>capped · oldest drops</dd></div>
+          <div class="spec-row"><dt>Peers</dt><dd>CHHK_PEERS · host:port</dd></div>
+        </dl>
+      </div>
+
+      <div class="spec-group reveal">
+        <h3>Post office <span>Ethereum L1</span></h3>
+        <dl>
+          <div class="spec-row"><dt>Payload</dt><dd>calldata · ≈164 B</dd></div>
+          <div class="spec-row"><dt>Gas</dt><dd>≈ 26,240</dd></div>
+          <div class="spec-row"><dt>Cost</dt><dd>≈ $1.58 @ 20 gwei</dd></div>
+          <div class="spec-row"><dt>Batch</dt><dd>≈ $0.08 / message</dd></div>
+          <div class="spec-row"><dt>Authority</dt><dd>no owner · no pause</dd></div>
+          <div class="spec-row"><dt>Replay</dt><dd>digest-guarded</dd></div>
+        </dl>
+      </div>
+
+      <div class="spec-group reveal">
+        <h3>Audit <span>2026-12-07</span></h3>
+        <dl>
+          <div class="spec-row"><dt>Fuzz batteries</dt><dd>10 / 10 clean</dd></div>
+          <div class="spec-row"><dt>Adversarial cases</dt><dd>122,000</dd></div>
+          <div class="spec-row"><dt>Accepted forgeries</dt><dd>0</dd></div>
+          <div class="spec-row"><dt>MCP tools</dt><dd>6 · fuzzed</dd></div>
+          <div class="spec-row"><dt>Dependencies</dt><dd>cryptography · pytest</dd></div>
+          <div class="spec-row"><dt>License</dt><dd>MIT · planned</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 — RESERVE -->
+<section class="s s-reserve" id="reserve" data-section="reserve">
+  <div class="wrap">
+    <header class="s-head">
+      <p class="kicker"><span class="num">07</span> Reserve</p>
+      <h2 class="reveal">Be part of the<br><span class="hl" data-hivis-coverage="4.1">first mesh.</span></h2>
+      <p class="s-lede reveal">Twelve nodes go out in the first batch. Leave an address and we'll write when yours is ready — by mesh, obviously.</p>
+    </header>
+
+    <div class="reserve-grid">
+      <div class="reserve-copy">
+        <p class="reveal">This is a reservation, not a preorder. No card, no queue number you have to defend. When the first twelve are built and breathing, the list gets a message. If the internet is having one of its days, it will still get there.</p>
+
+        <form class="reserve-form reveal" id="reserveForm" novalidate>
+          <label class="field-label" for="email">Email <span>— one message, when it's ready</span></label>
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@somewhere.earth" required>
+          <button type="submit">Reserve a node <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="form-note" id="formNote">Prototype form. Your address stays in this browser; nothing is sent. First batch ships 2026.</p>
+      </div>
+
+      <div class="ticket-wrap reveal">
+      <div class="ticket" aria-label="Reservation ticket number 0007 of 12">
+        <div class="ticket-top"><span>Node reservation</span><span>No. 0007</span></div>
+        <p class="ticket-no">07<span>/12</span></p>
+        <p class="ticket-line">First mesh · 2026<br>Hand-built · field-tested</p>
+        <div class="bars" aria-hidden="true">
+          <i style="width:2px"></i><i style="width:5px"></i><i style="width:1px"></i><i style="width:3px"></i><i style="width:1px"></i><i style="width:6px"></i><i style="width:2px"></i><i style="width:1px"></i><i style="width:4px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:5px"></i><i style="width:1px"></i><i style="width:3px"></i><i style="width:6px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:4px"></i><i style="width:1px"></i><i style="width:5px"></i><i style="width:2px"></i><i style="width:1px"></i><i style="width:3px"></i><i style="width:6px"></i><i style="width:1px"></i><i style="width:2px"></i>
+        </div>
+        <p class="bars-no" aria-hidden="true">0 0 0 7 · 1 2</p>
+        <div class="ticket-foot"><span>Keep this stub</span><span>chhk · 2026</span></div>
+      </div>
+      <p class="ticket-cap">One of twelve. Yours, if you're early.</p>
+    </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <p class="word">chhk</p>
+        <p class="tag">Smoke signals for the bad turn.</p>
+        <p class="small">A store-and-forward mesh for the internet's bad day. Built from the radio age, tuned for the mesh age.</p>
+      </div>
+      <div>
+        <h4>Protocol</h4>
+        <a href="#stack">Relay rules</a>
+        <a href="#stack">Post office</a>
+        <a href="#specs">Envelope v1.1</a>
+        <a href="#agents">MCP tools</a>
+      </div>
+      <div>
+        <h4>Hardware</h4>
+        <a href="#hardware">The notifier</a>
+        <a href="#hardware">Bill of materials</a>
+        <a href="#hardware">Field notes</a>
+        <a href="#reserve">First batch</a>
+      </div>
+      <div>
+        <h4>Repository</h4>
+        <a href="https://github.com/fiveseven-five/chhk" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://github.com/fiveseven-five/chhk/blob/main/docs/DESIGN.md" target="_blank" rel="noopener">Design doc ↗</a>
+        <a href="https://github.com/fiveseven-five/chhk/blob/main/docs/DUAL-AUDIT-20261207.md" target="_blank" rel="noopener">Audit trail ↗</a>
+        <a href="https://github.com/fiveseven-five/chhk/blob/main/LICENSE" target="_blank" rel="noopener">MIT license ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 chhk · envelope v1.1 · 0 forgeries</span>
+      <span>Static by design: one HTML, one CSS, one JS, zero external requests.</span>
+      <a href="#top">Back to the top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>

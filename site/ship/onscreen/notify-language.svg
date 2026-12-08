@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="460" viewBox="0 0 1080 460" role="img" aria-label="chhk notification language">
+<rect x="0" y="0" width="1080" height="460" fill="#141414"/>
+<text x="56" y="62" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" letter-spacing="2" fill="#D8FF00">CHHK · NOTIFICATION LANGUAGE</text>
+<text x="56" y="84" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#B4B4B4">one column, counted in cells · no text, no icon, no badge</text>
+<rect x="56" y="116" width="160" height="160" fill="#211C16"/>
+<rect x="126" y="166" width="20" height="60" rx="10" fill="#63543F" data-role="track"/>
+<rect x="126" y="206" width="20" height="20" rx="10" fill="#FFB020"/>
+<text x="56" y="306" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="1.6" fill="#D8FF00">ARRIVED</text>
+<text x="56" y="332" font-family="Georgia, serif" font-size="17" fill="#EFE3D0">A dot at the foot.</text>
+<text x="56" y="358" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#B4B4B4">One cell, amber. The event at the</text>
+<text x="56" y="376" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#B4B4B4">source — nothing has risen.</text>
+<rect x="392" y="116" width="160" height="160" fill="#211C16"/>
+<rect x="462" y="166" width="20" height="60" rx="10" fill="#63543F" data-role="track"/>
+<rect x="462" y="186" width="20" height="40" rx="10" fill="#EFE3D0"/>
+<text x="392" y="306" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="1.6" fill="#D8FF00">READ</text>
+<text x="392" y="332" font-family="Georgia, serif" font-size="17" fill="#EFE3D0">Two cells standing.</text>
+<text x="392" y="358" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#B4B4B4">You opened it; the amber is spent.</text>
+<text x="392" y="376" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#B4B4B4">The smoke starts to rise.</text>
+<rect x="728" y="116" width="160" height="160" fill="#211C16"/>
+<rect x="798" y="166" width="20" height="60" rx="10" fill="#63543F" data-role="track"/>
+<rect x="798" y="166" width="20" height="60" rx="10" fill="#EFE3D0"/>
+<text x="728" y="306" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="1.6" fill="#D8FF00">SENT</text>
+<text x="728" y="332" font-family="Georgia, serif" font-size="17" fill="#EFE3D0">The column stands.</text>
+<text x="728" y="358" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#B4B4B4">One column, three cells. It has</text>
+<text x="728" y="376" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#B4B4B4">left your hand.</text>
+<text x="56" y="416" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="1.6" fill="#B4B4B4">RISE  1 → 2 → 3 CELLS · SAME X · SAME BASELINE · GREY = NOT YET</text>
+</svg>

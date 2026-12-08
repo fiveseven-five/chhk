@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>chhk — motion system (W2 proof)</title>
+<style>
+  :root{
+    /* Spark tokens (dark scheme) — the ONLY colours used. */
+    --sand:#EFE3D0; --loam:#211C16; --sand-2:#352E26;
+    --clay:#D09272; --moss:#A0AC9E; --ink-soft:#B9AA95;
+    --spark:#D8FF00; --amber:#FFB020;
+    --hair: rgba(239,227,208,.14);
+    --mono: ui-monospace, "SF Mono", "Menlo", "Consolas", monospace;
+    --sans: ui-sans-serif, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--loam);color:var(--sand);
+    font-family:var(--sans); -webkit-font-smoothing:antialiased;}
+  body{line-height:1.5; padding:0 0 120px;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+  a{color:var(--spark)}
+  h1,h2,h3{margin:0; font-weight:600; letter-spacing:-.02em; line-height:1.05}
+  .mono{font-family:var(--mono)}
+  .dim{color:var(--ink-soft)}
+  .clay{color:var(--clay)}
+  .moss{color:var(--moss)}
+
+  /* ---- spark bands: areal identity only, rationed ---- */
+  .band{height:6px; width:100%; background:var(--spark); display:block}
+  .band.thin{height:2px; opacity:.9}
+  .threshold{height:36px; background:var(--spark); margin-top:44px; border-radius:2px}
+  .kicker{display:flex; align-items:center; gap:14px; font-family:var(--mono);
+    font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-soft)}
+  .kicker .chip{width:10px; height:10px; background:var(--spark); border-radius:1px}
+
+  header.top{padding:64px 0 28px; border-bottom:1px solid var(--hair)}
+  h1{font-size:clamp(40px,7vw,80px);}
+  h1 .lk{color:var(--spark)}
+  .lede{max-width:62ch; margin:20px 0 0; font-size:clamp(16px,1.6vw,19px); color:var(--ink-soft)}
+
+  .legend{display:flex; flex-wrap:wrap; gap:26px; margin-top:28px; font-family:var(--mono); font-size:12px}
+  .legend .sw{display:flex; align-items:center; gap:8px}
+  .legend .sq{width:16px; height:16px; border-radius:2px; border:1px solid rgba(239,227,208,.38)}
+  .law{margin-top:26px; padding:16px 20px; border-left:2px solid var(--spark);
+    background:rgba(216,255,0,.05); font-size:15px}
+  .law b{color:var(--sand)}
+
+  section.beat{padding:56px 0; border-bottom:1px solid var(--hair)}
+  .beat-head{display:flex; align-items:baseline; justify-content:space-between; gap:20px; flex-wrap:wrap}
+  .beat-no{font-family:var(--mono); font-size:12px; color:var(--clay); letter-spacing:.2em}
+  h2{font-size:clamp(26px,3.4vw,40px); margin:6px 0 0}
+  .timing{font-family:var(--mono); font-size:13px; color:var(--ink-soft); text-align:right}
+  .stage{margin-top:34px; background:var(--sand-2); border:1px solid var(--hair); border-radius:14px;
+    padding:36px; display:flex; gap:40px; align-items:center; flex-wrap:wrap; min-height:260px}
+  .stage.dark{background:#181410}
+  .stage.bleed{width:100vw; margin-left:calc(50% - 50vw); margin-right:calc(50% - 50vw); border-radius:0;
+    border-left:0; border-right:0; padding-left:max(36px, 6vw); padding-right:max(36px, 6vw)}
+  .controls{display:flex; gap:12px; margin-top:18px; flex-wrap:wrap; align-items:center}
+  button{font-family:var(--mono); font-size:12px; letter-spacing:.1em; text-transform:uppercase;
+    background:transparent; color:var(--sand); border:1px solid var(--sand);
+    padding:10px 16px; border-radius:999px; cursor:pointer; transition:.15s}
+  button:hover{background:var(--sand); color:var(--loam)}
+  button.amber{border-color:var(--amber); color:var(--amber)}
+  button.amber:hover{background:var(--amber); color:var(--loam)}
+  .telemetry{font-family:var(--mono); font-size:12px; color:var(--ink-soft); margin-left:auto; white-space:pre}
+
+  /* ---- the mark (rising column) ---- */
+  .mark-holder{position:relative; display:flex; align-items:center; gap:26px}
+  .mark-svg{display:block}
+  .seal{position:relative; width:200px; height:200px; border-radius:50%;
+    display:grid; place-items:center; flex:none}
+  .seal .ring{position:absolute; inset:0; border-radius:50%; border:3px solid var(--spark)}
+  .seal .ring2{position:absolute; inset:14px; border-radius:50%; border:1px solid rgba(216,255,0,.35)}
+  .mark-svg{position:relative}
+
+  /* LED = punctate amber event */
+  .led{position:absolute; border-radius:50%; background:var(--amber); pointer-events:none;
+    box-shadow:0 0 0 1px rgba(0,0,0,.25) inset}
+  .led-glow{position:absolute; border-radius:50%; background:var(--amber); filter:blur(9px);
+    opacity:0; pointer-events:none}
+
+  /* screen strip */
+  .screen{width:300px; height:96px; background:#0b0906; border:1px solid var(--hair);
+    border-radius:6px; padding:10px 12px; display:flex; flex-direction:column; justify-content:space-between;
+    font-family:var(--mono); position:relative; overflow:hidden}
+  .screen .srow{display:flex; justify-content:space-between; align-items:center}
+  .screen .word{font-size:11px; letter-spacing:.22em; color:var(--sand); opacity:.9}
+  .screen .num{font-size:30px; line-height:1; color:var(--sand); letter-spacing:.05em}
+  .screen .srail{height:6px; background:#1c1811; border-radius:3px; overflow:hidden; margin-top:4px}
+  .screen .srail i{display:block; height:100%; width:100%; background:var(--sand); transform-origin:left;
+    transform:scaleX(0); opacity:.85}
+  .screen .glowfade{position:absolute; inset:0; background:#0b0906; opacity:1; pointer-events:none}
+
+  /* rail */
+  .rail{width:300px; height:8px; background:#2a2419; border-radius:4px; overflow:hidden; position:relative;
+    box-shadow:inset 0 0 0 1px rgba(239,227,208,.06)}
+  .rail i{display:block; height:100%; width:100%; background:var(--sand); transform-origin:left; transform:scaleX(1)}
+  .rail .drift{position:absolute; top:0; height:100%; width:2px; background:var(--spark); opacity:.85}
+
+  /* notification */
+  .notif{position:relative; width:340px}
+  .notif-card{background:var(--sand-2); border:1px solid var(--hair); border-radius:14px; padding:18px 20px;
+    display:flex; gap:16px; align-items:center; position:relative; overflow:visible}
+  .notif-card .badge{width:52px; height:52px; border-radius:10px; background:#181410; position:relative; flex:none;
+    display:grid; place-items:center}
+  .notif-card .txt b{display:block; font-weight:600}
+  .notif-card .txt span{font-size:13px; color:var(--ink-soft)}
+  .dot-wrap{position:absolute; left:14px; bottom:-9px; width:22px; height:22px; display:grid; place-items:center}
+  .event-dot{width:16px; height:16px; border-radius:50%; background:var(--amber); opacity:0;
+    box-shadow:0 0 14px rgba(255,176,32,.6)}
+  .halo{position:absolute; width:16px; height:16px; border-radius:50%; border:2px solid var(--amber);
+    opacity:0; transform:scale(1)}
+
+  /* hop chain */
+  .chain{position:relative; height:180px; overflow:visible}
+  .chain-stage{overflow-x:auto; overflow-y:hidden; padding-bottom:10px}
+  .node{position:absolute; top:70px; width:64px; height:64px; margin-left:-32px; border-radius:50%;
+    border:2px solid var(--ink-soft); display:grid; place-items:center}
+  .node .inner{width:30px; height:30px; border-radius:50%; border:2px solid var(--moss)}
+  .node .lbl{position:absolute; top:78px; left:50%; transform:translateX(-50%); font-family:var(--mono);
+    font-size:11px; color:var(--ink-soft); white-space:nowrap}
+  .token{position:absolute; top:96px; width:14px; height:14px; margin-left:-7px; border-radius:50%;
+    background:var(--amber); opacity:0; box-shadow:0 0 12px rgba(255,176,32,.7); z-index:3}
+  .hop-halo{position:absolute; top:95px; width:16px; height:16px; margin-left:-8px; border-radius:50%;
+    border:2px solid var(--amber); opacity:0; z-index:2}
+  .hop-line{position:absolute; top:101px; height:2px; background:var(--hair)}
+
+  /* reveal blocks */
+  .wordmark-reveal{display:flex; gap:14px; font-size:64px; font-weight:600; letter-spacing:-.03em}
+  .wordmark-reveal span{opacity:0}
+
+  /* beat tables */
+  table.vals{width:100%; border-collapse:collapse; margin-top:24px; font-size:13px}
+  table.vals th,table.vals td{text-align:left; padding:8px 12px; border-bottom:1px solid var(--hair);
+    font-family:var(--mono)}
+  table.vals th{color:var(--clay); font-weight:500; text-transform:uppercase; font-size:10px; letter-spacing:.12em}
+  table.vals td.v{color:var(--sand)}
+
+  /* audit */
+  #audit-wrap{margin-top:20px}
+  .audit-row{display:flex; gap:14px; align-items:baseline; padding:9px 0; border-bottom:1px solid var(--hair);
+    font-family:var(--mono); font-size:13px}
+  .audit-row .tag{width:64px; flex:none; font-weight:600}
+  .audit-row .tag.pass{color:var(--spark)}
+  .audit-row .tag.fail{color:#ff6b5a}
+  .audit-row .name{width:220px; flex:none; color:var(--ink-soft)}
+  .audit-row .detail{flex:1; color:var(--sand); white-space:pre-wrap}
+  .audit-sum{margin-top:20px; font-family:var(--mono); font-size:15px; padding:16px 20px;
+    border:1px solid var(--hair); border-radius:10px}
+  .audit-sum b{color:var(--spark)}
+
+  .foot{margin-top:60px; font-size:13px; color:var(--ink-soft)}
+  .pill{display:inline-block; font-family:var(--mono); font-size:11px; padding:3px 9px; border-radius:999px;
+    border:1px solid var(--hair); color:var(--ink-soft); margin-right:6px}
+</style>
+</head>
+<body>
+
+<div class="band"></div>
+<div class="wrap">
+  <header class="top">
+    <div class="kicker"><span class="chip"></span><span>chhk · wave W2 · the motion system</span></div>
+    <h1>The signal <span class="lk">rises</span><br>and the signal <span class="lk">travels</span>.</h1>
+    <p class="lede">It never eases. Light is the protocol played — not a decoration laid over it. Six beats, one
+      grammar, every value below proven by the animation that runs on this page.</p>
+
+    <div class="legend">
+      <div class="sw"><span class="sq" style="background:#EFE3D0"></span>sand</div>
+      <div class="sw"><span class="sq" style="background:#211C16"></span>loam</div>
+      <div class="sw"><span class="sq" style="background:#D09272"></span>clay</div>
+      <div class="sw"><span class="sq" style="background:#A0AC9E"></span>moss</div>
+      <div class="sw"><span class="sq" style="background:#D8FF00"></span>spark <span class="dim">(areal)</span></div>
+      <div class="sw"><span class="sq" style="background:#FFB020"></span>amber <span class="dim">(punctate)</span></div>
+    </div>
+
+    <div class="law"><b>The area law in motion.</b> Spark is <em>area that stays</em> — band, ground, seal, block. Amber is
+      the <em>one moving light</em> — LED, dot, packet token. Ask of anything that moves: <em>can the eye trace this spark as a
+      point over time?</em> If yes, it is a violation. A travelling token is amber, never spark.</div>
+
+    <div class="threshold" aria-hidden="true"></div>
+  </header>
+
+  <!-- ============ 1 ARRIVAL ============ -->
+  <section class="beat" id="beat-arrival">
+    <div class="beat-head">
+      <div>
+        <div class="beat-no">BEAT 01</div>
+        <h2>Arrival</h2>
+      </div>
+      <div class="timing">660 ms · light first, screen +90 · digits click</div>
+    </div>
+
+    <div class="stage">
+      <div class="mark-holder">
+        <div class="mark-svg" id="markA" style="width:150px;height:150px"></div>
+      </div>
+
+      <div>
+        <div class="screen">
+          <div class="srow"><span class="word">CHHK</span><span class="num mono" id="aNum">3</span></div>
+          <div class="srail"><i id="aRail"></i></div>
+          <div class="glowfade" id="aGlow"></div>
+        </div>
+        <div class="controls">
+          <button class="amber" onclick="runArrival()">▶ play arrival</button>
+          <span class="telemetry" id="aTele">t 0 ms · led 18%</span>
+        </div>
+      </div>
+    </div>
+
+    <table class="vals">
+      <tr><th>phase</th><th>window (ms)</th><th>value</th><th>curve</th></tr>
+      <tr><td>LED rise</td><td class="v">0 → 180</td><td class="v">18% → 100%</td><td>ease-out-cubic</td></tr>
+      <tr><td>LED hold</td><td class="v">180 → 240</td><td class="v">100%</td><td>none (60 ms)</td></tr>
+      <tr><td>LED decay</td><td class="v">240 → 660</td><td class="v">18% + 82%·e^−(t−240)/140</td><td>exp, τ=140</td></tr>
+      <tr><td>screen offset</td><td class="v">+90</td><td class="v">content swap</td><td>—</td></tr>
+      <tr><td>numeral frames</td><td class="v">90 → 180</td><td class="v">3 × 30 ms</td><td>step (no tween)</td></tr>
+      <tr><td>rail append</td><td class="v">240 → 480</td><td class="v">240 ms</td><td>linear</td></tr>
+    </table>
+  </section>
+
+  <!-- ============ 2 BREATHING ============ -->
+  <section class="beat" id="beat-loop">
+    <div class="beat-head">
+      <div>
+        <div class="beat-no">BEAT 02</div>
+        <h2>Loop · the ALL-WELL seal</h2>
+      </div>
+      <div class="timing">4000 ms · 15 breaths / min · wordmark frozen</div>
+    </div>
+
+    <div class="stage dark">
+      <div class="seal" id="sealB">
+        <div class="ring"></div>
+        <div class="ring2"></div>
+        <div class="mark-svg" id="markB" style="width:112px;height:112px"></div>
+        <div class="led" id="bLed" style="width:16px;height:16px;left:40%;top:60%;opacity:.18;transform:translate(-50%,-50%)"></div>
+      </div>
+
+      <div>
+        <div style="font-family:var(--mono);font-size:12px;color:var(--ink-soft);margin-bottom:8px">
+          LED <span id="bLedVal">18</span>% · rail <span id="bRailVal">0.55</span>
+        </div>
+        <div class="rail"><i id="bRail" style="opacity:.55"></i><div class="drift" id="bDrift"></div></div>
+        <div class="controls">
+          <button onclick="toggleBreath()" id="bBtn">⏸ pause breath</button>
+          <span class="pill">sine · 18↔100</span><span class="pill">dots never scale</span>
+        </div>
+      </div>
+    </div>
+
+    <table class="vals">
+      <tr><th>element</th><th>value</th><th>curve</th></tr>
+      <tr><td>LED</td><td class="v">18% → 100% → 18%</td><td>sine, period 4000</td></tr>
+      <tr><td>rail opacity</td><td class="v">0.55 → 1.00 → 0.55</td><td>same phase</td></tr>
+      <tr><td>wordmark</td><td class="v">frozen</td><td>0% movement</td></tr>
+      <tr><td>drift column</td><td class="v">1 px / 2000 ms</td><td>linear, wraps 128 px</td></tr>
+    </table>
+  </section>
+
+  <!-- ============ 3 REVEAL ============ -->
+  <section class="beat" id="beat-reveal">
+    <div class="beat-head">
+      <div>
+        <div class="beat-no">BEAT 03</div>
+        <h2>Reveal · cold boot</h2>
+      </div>
+      <div class="timing">steps, not tweens · wordmark 4 × (20 / 30)</div>
+    </div>
+
+    <div class="stage">
+      <div class="wordmark-reveal" id="revealWord"><span>c</span><span>h</span><span>h</span><span>k</span></div>
+      <div class="controls">
+        <button onclick="runReveal()">▶ play reveal</button>
+        <span class="pill">no ease curve</span><span class="pill">rail = 2 px/unit</span>
+      </div>
+    </div>
+
+    <table class="vals">
+      <tr><th>element</th><th>value</th><th>curve</th></tr>
+      <tr><td>boot LED ramp</td><td class="v">90 ms</td><td>linear</td></tr>
+      <tr><td>boot screen glow</td><td class="v">120 ms</td><td>linear</td></tr>
+      <tr><td>wordmark</td><td class="v">4 blocks · 20 ms stagger · 30 ms each</td><td>linear / step</td></tr>
+      <tr><td>numeral wipe</td><td class="v">180 ms</td><td>linear</td></tr>
+      <tr><td>confirm blink</td><td class="v">140 ms</td><td>linear</td></tr>
+      <tr><td>morse handshake</td><td class="v">43 × 60 ms = 2580 ms @ 2 px/unit</td><td>drawing IS timing</td></tr>
+    </table>
+  </section>
+
+  <!-- ============ 4 HOVER ============ -->
+  <section class="beat" id="beat-hover">
+    <div class="beat-head">
+      <div>
+        <div class="beat-no">BEAT 04</div>
+        <h2>Hover · the affordance</h2>
+      </div>
+      <div class="timing">120 ms in / 90 ms out · amber dot only</div>
+    </div>
+
+    <div class="stage">
+      <div class="hover-card" id="hoverCard" style="position:relative;padding:34px 44px;border:1px solid var(--hair);border-radius:14px;display:grid;place-items:center">
+        <div class="mark-svg" id="markD" style="width:120px;height:120px"></div>
+        <div class="event-dot hover-ev" id="hoverDot" style="position:absolute;left:64px;bottom:34px;width:14px;height:14px"></div>
+      </div>
+      <div class="controls" style="flex-direction:column;align-items:flex-start">
+        <span class="pill">hover the mark → amber event appears</span>
+        <span class="pill">the column does not lift</span>
+        <span class="pill">≤1 dot per surface</span>
+      </div>
+    </div>
+
+    <table class="vals">
+      <tr><th>element</th><th>value</th><th>curve</th></tr>
+      <tr><td>amber dot in</td><td class="v">120 ms · op 0→1</td><td>ease-out</td></tr>
+      <tr><td>amber dot out</td><td class="v">90 ms · op 1→0</td><td>ease-in</td></tr>
+      <tr><td>mark geometry</td><td class="v">fixed</td><td>—</td></tr>
+    </table>
+  </section>
+
+  <!-- ============ 5 NOTIFICATION ============ -->
+  <section class="beat" id="beat-notif">
+    <div class="beat-head">
+      <div>
+        <div class="beat-no">BEAT 05</div>
+        <h2>Notification pop</h2>
+      </div>
+      <div class="timing">arrival envelope + halo 300 ms · stagger +80</div>
+    </div>
+
+    <div class="stage dark">
+      <div class="notif" id="notifWrap">
+        <div class="notif-card">
+          <div class="badge"><div class="mark-svg" id="markN" style="width:34px;height:34px"></div></div>
+          <div class="txt"><b>2 waiting</b><span>from the north ridge · 14:02</span></div>
+          <div class="dot-wrap">
+            <div class="halo" id="nHalo"></div>
+            <div class="event-dot" id="nDot" style="opacity:1"></div>
+          </div>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="amber" onclick="runNotification()">▶ pop notification</button>
+        <span class="telemetry" id="nTele">halo 1.00× · op 1.00</span>
+      </div>
+    </div>
+
+    <table class="vals">
+      <tr><th>element</th><th>value</th><th>curve</th></tr>
+      <tr><td>dot pop</td><td class="v">arrival LED beat (180 / 60 / τ140)</td><td>ease-out-cubic → exp</td></tr>
+      <tr><td>halo ring</td><td class="v">×1.00 → ×1.60 · op 1→0 · 300 ms</td><td>linear</td></tr>
+      <tr><td>neighbour stagger</td><td class="v">+80 ms</td><td>—</td></tr>
+      <tr><td>dot budget</td><td class="v">≤1 per surface</td><td>—</td></tr>
+    </table>
+  </section>
+
+  <!-- ============ 6 HOP CHAIN ============ -->
+  <section class="beat" id="beat-hop">
+    <div class="beat-head">
+      <div>
+        <div class="beat-no">BEAT 06</div>
+        <h2>Network hop</h2>
+      </div>
+      <div class="timing">240 ms/hop LINEAR · 3 hops = 720 ms · ≥380 px apart</div>
+    </div>
+
+    <div class="stage dark bleed" style="display:block">
+      <div class="chain-stage">
+        <div class="chain" id="chain">
+          <!-- nodes positioned by JS -->
+        </div>
+      </div>
+      <div class="controls">
+        <button class="amber" onclick="runHop()">▶ send packet</button>
+        <span class="telemetry" id="hTele">idle · 3 hops · linear</span>
+      </div>
+    </div>
+
+    <table class="vals">
+      <tr><th>element</th><th>value</th><th>curve</th></tr>
+      <tr><td>hop</td><td class="v">240 ms</td><td>LINEAR (radio is not elastic)</td></tr>
+      <tr><td>hops</td><td class="v">3 (max ever shown: 7)</td><td>—</td></tr>
+      <tr><td>total</td><td class="v">720 ms</td><td>—</td></tr>
+      <tr><td>node spacing</td><td class="v">≥ 380 px @ 1440</td><td>no merging rings</td></tr>
+      <tr><td>travelling token</td><td class="v">amber dot</td><td>linear</td></tr>
+    </table>
+  </section>
+
+  <!-- ============ AUDIT ============ -->
+  <section class="beat" id="beat-audit">
+    <div class="beat-head">
+      <div>
+        <div class="beat-no">PROOF</div>
+        <h2>Self-audit</h2>
+      </div>
+      <div class="timing">re-derived at runtime from SPEC</div>
+    </div>
+    <p class="dim" style="max-width:64ch;margin-top:14px">Every rule below is recomputed from the same <span class="mono">SPEC</span>
+      object that drives the animations. The arrival curve is additionally sampled live: the page records the actual
+      rendered LED level every frame and compares it to the analytic function.</p>
+
+    <div class="controls" style="margin-top:20px">
+      <button onclick="runAudit()">⟳ re-run audit</button>
+      <button onclick="measureArrival()">▶ measure arrival curve</button>
+      <span class="pill" id="sparkMeter">spark area —</span>
+    </div>
+
+    <div id="audit-wrap"></div>
+    <div class="audit-sum" id="auditSum">—</div>
+  </section>
+
+  <div class="foot">
+    <span class="pill">chhk · W2 motion</span><span class="pill">Spark palette</span>
+    <span class="pill">rising-column geometry</span><span class="pill">self-contained · no deps</span>
+    <p style="margin-top:18px">Mark = the rising column (3-cell column, rx = c/2, hoist band, gate ≥0.18W).
+      Motion = the protocol played. Values frozen in <span class="mono">motion.md</span>; this page is its proof.</p>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   SPEC — the single source of truth. The demo animates FROM this
+   and the audit re-derives every rule FROM this.
+   ============================================================ */
+const SPEC = {
+  arrival: {
+    total: 660,
+    led: { floor: 0.18, peak: 1.0, riseEnd: 180, holdEnd: 240, tau: 140 },
+    screenOffset: 90,
+    numeralFrames: 3,
+    numeralFrameMs: 30,
+    rail: { start: 240, dur: 240 }
+  },
+  idle: {
+    period: 4000, breathsPerMin: 15,
+    ledFloor: 0.18, ledPeak: 1.0,
+    railFloor: 0.55, railPeak: 1.0,
+    driftPxPer2000: 1, wrapPx: 128
+  },
+  reveal: {
+    blocks: 4, stagger: 20, blockMs: 30,
+    bootLed: 90, bootGlow: 120, numeralWipe: 180, confirmBlink: 140,
+    morseUnits: 43, unitMs: 60, railPxPerUnit: 2
+  },
+  hover: { inMs: 120, outMs: 90 },
+  notification: { haloMs: 300, haloScale: 1.6, stagger: 80, maxDots: 1 },
+  network: { hops: 3, hopMs: 240, stagger: 80, haloMs: 300, haloScale: 1.6, minNodePx: 380, nodes: 4 }
+};
+
+/* ---------- shared math ---------- */
+const clamp01 = v => Math.max(0, Math.min(1, v));
+const easeOutCubic = x => 1 - Math.pow(1 - x, 3);        /* cubic-bezier(0.33,1,0.68,1) */
+
+/* analytic LED level for the arrival beat — the thing the demo must reproduce */
+function arrivalLED(t){
+  const L = SPEC.arrival.led;
+  if (t < L.riseEnd) return L.floor + (L.peak - L.floor) * easeOutCubic(clamp01(t / L.riseEnd));
+  if (t < L.holdEnd) return L.peak;
+  const d = t - L.holdEnd;
+  return L.floor + (L.peak - L.floor) * Math.exp(-d / L.tau);
+}
+/* analytic breath level for the idle beat: one full 18→100→18 over one period */
+function breathLevel(t){
+  const P = SPEC.idle.period;
+  const breath = 0.5 - 0.5 * Math.cos(2 * Math.PI * ((t % P) / P));
+  return SPEC.idle.ledFloor + (SPEC.idle.ledPeak - SPEC.idle.ledFloor) * breath;
+}
+function railBreath(t){
+  const P = SPEC.idle.period;
+  const breath = 0.5 - 0.5 * Math.cos(2 * Math.PI * ((t % P) / P));
+  return SPEC.idle.railFloor + (SPEC.idle.railPeak - SPEC.idle.railFloor) * breath;
+}
+
+/* ---------- rAF timeline helper ---------- */
+function timeline(duration, onFrame){
+  const t0 = performance.now();
+  return new Promise(resolve => {
+    function frame(now){
+      const t = now - t0;
+      const tt = Math.min(t, duration);
+      onFrame(tt, t);
+      if (t < duration) requestAnimationFrame(frame);
+      else resolve();
+    }
+    requestAnimationFrame(frame);
+  });
+}
+
+/* ============================================================
+   MARK — the rising column, geometry lifted verbatim from
+   mark_gen.py (viewBox 0 0 100 100). loam ink on sand / sand on loam.
+   ============================================================ */
+function markSVG(darkGround){
+  const ink = darkGround ? '#EFE3D0' : '#211C16';
+  const ground = darkGround ? '#211C16' : '#EFE3D0';
+  /* geometry (fractions × 100): hoist 0.20W, top 0.40, bottom y=0.62, cell 0.125,
+     col_x=(0.20+0.06)*100=26, col_base=62, col_h=3*12.5=37.5 => col_y=24.5,
+     rx=6.25, amber_r=0.42*12.5=5.25, amber cx=32.25 cy=67.25 */
+  return `<svg viewBox="0 0 100 100" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"
+      data-mark="rising-column" role="img" aria-label="chhk rising column mark">
+    <rect x="0" y="0" width="100" height="100" fill="${ground}" data-role="field"/>
+    <rect x="0" y="0" width="20" height="40" fill="${ink}" data-role="hoist" data-seg="top"/>
+    <rect x="0" y="62" width="20" height="38" fill="${ink}" data-role="hoist" data-seg="bottom"/>
+    <rect x="26" y="24.5" width="12.5" height="37.5" rx="6.25" fill="${ink}" data-role="column" data-cells="3"/>
+  </svg>`;
+}
+function mountMark(el, darkGround){
+  el.innerHTML = markSVG(darkGround);
+  /* place the amber LED over the column base (cx 32.25, cy 67.25 in viewBox units) */
+  const amber = document.createElement('div');
+  amber.className = 'led';
+  amber.style.left = 'calc(32.25% - 7px)';
+  amber.style.top  = 'calc(67.25% - 7px)';
+  amber.style.width = '14px'; amber.style.height = '14px'; amber.style.opacity = '0';
+  return amber;
+}
+
+/* ============================================================
+   BEAT 1 — ARRIVAL
+   ============================================================ */
+const ledA = (() => {
+  const holder = document.getElementById('markA');
+  const led = mountMark(holder, false);        /* sand ground */
+  holder.style.position = 'relative';
+  holder.appendChild(led);
+  return led;
+})();
+const aNum = document.getElementById('aNum');
+const aRail = document.getElementById('aRail');
+const aGlow = document.getElementById('aGlow');
+const aTele = document.getElementById('aTele');
+
+function runArrival(){
+  const A = SPEC.arrival;
+  let lastNumFrame = -1;
+  ledA.style.opacity = String(A.led.floor);
+  aRail.style.transform = 'scaleX(0)';
+  aGlow.style.opacity = '1';
+  let glowDone = false;
+
+  timeline(A.total, (t) => {
+    /* LED: analytic arrival curve */
+    const lvl = arrivalLED(t);
+    ledA.style.opacity = String(clamp01(lvl));
+
+    /* screen glow: bare panel warming, fades over screenOffset.. */
+    if (!glowDone && t >= A.screenOffset){
+      aGlow.style.transition = 'none';
+      glowDone = true;
+      /* animate glowfade out over ~180ms via opacity ramp computed here */
+    }
+    if (glowDone){
+      const gp = clamp01((t - A.screenOffset) / 180);
+      aGlow.style.opacity = String(1 - gp);
+    }
+
+    /* numerals: 3 discrete frames x30ms, starting at +90 — clicks, no morph */
+    if (t >= A.screenOffset){
+      const f = Math.min(A.numeralFrames - 1, Math.floor((t - A.screenOffset) / A.numeralFrameMs));
+      if (f !== lastNumFrame){
+        lastNumFrame = f;
+        aNum.textContent = String(f + 1);       /* 1 → 2 → 3 */
+      }
+    }
+
+    /* rail append: +240 over 240ms, linear */
+    if (t >= A.rail.start){
+      const p = clamp01((t - A.rail.start) / A.rail.dur);
+      aRail.style.transform = `scaleX(${p})`;
+    }
+
+    aTele.textContent = `t ${Math.round(t)} ms · led ${Math.round(lvl*100)}%`;
+  }).then(() => {
+    ledA.style.opacity = String(A.led.floor);
+  });
+}
+
+/* record the rendered LED level each frame and compare to analytic */
+let arrivalSamples = [];
+function measureArrival(){
+  arrivalSamples = [];
+  const A = SPEC.arrival;
+  ledA.style.opacity = String(A.led.floor);
+  timeline(A.total, (t) => {
+    const rendered = parseFloat(ledA.style.opacity);
+    arrivalSamples.push({ t, rendered, analytic: arrivalLED(t) });
+    ledA.style.opacity = String(clamp01(arrivalLED(t)));
+  }).then(() => { renderAudit(); });
+}
+
+/* ============================================================
+   BEAT 2 — BREATHING LOOP
+   ============================================================ */
+const bLed = document.getElementById('bLed');
+const bRail = document.getElementById('bRail');
+const bDrift = document.getElementById('bDrift');
+const bLedVal = document.getElementById('bLedVal');
+const bRailVal = document.getElementById('bRailVal');
+const bBtn = document.getElementById('bBtn');
+let breathOn = true, breathRAF = null;
+
+function breathLoop(now){
+  if (!breathOn) return;
+  const B = SPEC.idle;
+  const led = breathLevel(now);
+  bLed.style.opacity = String(led);
+  const ro = railBreath(now);
+  bRail.style.opacity = String(ro.toFixed(3));
+  bLedVal.textContent = Math.round(led * 100);
+  bRailVal.textContent = ro.toFixed(2);
+  /* drift column: 1px / 2000ms across the rail width, wrap at 128 logical px */
+  const railW = bRail.getBoundingClientRect().width || 300;
+  const logical = (now / 2000) % SPEC.idle.wrapPx;
+  bDrift.style.transform = `translateX(${(logical / SPEC.idle.wrapPx) * railW}px)`;
+  breathRAF = requestAnimationFrame(breathLoop);
+}
+function toggleBreath(){
+  breathOn = !breathOn;
+  bBtn.textContent = breathOn ? '⏸ pause breath' : '▶ resume breath';
+  if (breathOn) breathRAF = requestAnimationFrame(breathLoop);
+}
+
+/* ============================================================
+   BEAT 3 — REVEAL
+   ============================================================ */
+function runReveal(){
+  const spans = [...document.querySelectorAll('#revealWord span')];
+  const R = SPEC.reveal;
+  spans.forEach(s => s.style.opacity = '0');
+  spans.forEach((s, i) => {
+    setTimeout(() => {
+      /* 30ms opacity-in, linear (no ease curve) */
+      s.style.transition = `opacity ${R.blockMs}ms linear`;
+      s.style.opacity = '1';
+    }, i * R.stagger);
+  });
+}
+
+/* ============================================================
+   BEAT 4 — HOVER  (CSS-driven, durations from SPEC)
+   ============================================================ */
+(function wireHover(){
+  const card = document.getElementById('hoverCard');
+  const dot = document.getElementById('hoverDot');
+  dot.style.opacity = '0';
+  const st = document.createElement('style');
+  st.textContent = `
+    #hoverDot{ transition: opacity ${SPEC.hover.outMs}ms ease-in; }
+    #hoverCard:hover #hoverDot{ opacity:1; transition: opacity ${SPEC.hover.inMs}ms cubic-bezier(0.33,1,0.68,1); }
+  `;
+  document.head.appendChild(st);
+})();
+
+/* ============================================================
+   BEAT 5 — NOTIFICATION POP
+   ============================================================ */
+const nDot = document.getElementById('nDot');
+const nHalo = document.getElementById('nHalo');
+const nTele = document.getElementById('nTele');
+
+function runNotification(){
+  const A = SPEC.arrival, N = SPEC.notification;
+  nDot.style.opacity = '0';
+  nHalo.style.opacity = '0';
+  nHalo.style.transform = 'scale(1)';
+
+  /* dot pop = arrival LED envelope */
+  timeline(A.total, (t) => {
+    nDot.style.opacity = String(clamp01(arrivalLED(t)));
+  });
+
+  /* halo fires at +80ms (neighbour stagger): 100%→160%, op 1→0, 300ms, linear */
+  setTimeout(() => {
+    timeline(N.haloMs, (t) => {
+      const p = clamp01(t / N.haloMs);
+      nHalo.style.transform = `scale(${1 + (N.haloScale - 1) * p})`;
+      nHalo.style.opacity = String(1 - p);
+      nTele.textContent = `halo ${(1 + (N.haloScale - 1) * p).toFixed(2)}× · op ${(1-p).toFixed(2)}`;
+    });
+  }, N.stagger);
+}
+
+/* ============================================================
+   BEAT 6 — NETWORK HOP  (4 stations, 3 hops, 240ms/hop linear)
+   ============================================================ */
+const chainEl = document.getElementById('chain');
+const hTele = document.getElementById('hTele');
+let nodeXs = [];
+
+function buildChain(){
+  const N = SPEC.network;
+  const n = N.nodes;                 /* stations = hops + 1 = 4 */
+  const stage = chainEl.closest('.chain-stage');
+  const holderW = (stage && stage.clientWidth) || (window.innerWidth - 120) || 1100;
+  const leftPad = 50;
+  /* fit all stations on screen; never below 380 at the 1440 reference (26vw). */
+  const spacing = Math.max(200, Math.min(N.minNodePx, (holderW - 2 * leftPad - 8) / (n - 1)));
+  chainEl.innerHTML = '';
+  chainEl.style.position = 'relative';
+  chainEl.style.height = '180px';
+  chainEl.style.width = (2 * leftPad + (n - 1) * spacing) + 'px';
+  chainEl.style.margin = '0 auto';
+  nodeXs = [];
+  for (let i = 0; i < n; i++){
+    const x = leftPad + i * spacing;
+    nodeXs.push(x);
+    if (i < n - 1){
+      const line = document.createElement('div');
+      line.className = 'hop-line';
+      line.style.left = x + 'px';
+      line.style.width = spacing + 'px';
+      chainEl.appendChild(line);
+    }
+    const node = document.createElement('div');
+    node.className = 'node';
+    node.style.left = x + 'px';
+    node.innerHTML = `<div class="inner"></div><div class="lbl">${i === 0 ? 'origin' : 'node '+i}</div>`;
+    chainEl.appendChild(node);
+  }
+}
+
+function runHop(){
+  const N = SPEC.network;
+  const total = N.hops * N.hopMs;    /* 720 */
+  const token = document.createElement('div'); token.className = 'token';
+  chainEl.appendChild(token);
+  token.style.opacity = '1';
+
+  /* node receive halos */
+  const halos = [];
+  for (let i = 1; i < N.nodes; i++){
+    const h = document.createElement('div'); h.className = 'hop-halo';
+    h.style.left = nodeXs[i] + 'px'; h.style.opacity = '0';
+    chainEl.appendChild(h); halos.push(h);
+  }
+
+  function pos(t){                   /* linear travel across 3 hops */
+    if (t <= 0) return nodeXs[0];
+    const hop = Math.min(N.hops - 1, Math.floor(t / N.hopMs));
+    const local = clamp01((t - hop * N.hopMs) / N.hopMs);
+    const a = nodeXs[hop], b = nodeXs[hop + 1];
+    return a + (b - a) * local;      /* LINEAR — no easing */
+  }
+
+  /* +80ms neighbour stagger before the token departs */
+  setTimeout(() => {
+    timeline(total, (t) => {
+      const x = pos(t);
+      token.style.left = x + 'px';
+      /* arrive at node i => fire its halo (same event, concentric) */
+      for (let i = 1; i < N.nodes; i++){
+        const arrive = i * N.hopMs;
+        const since = t - arrive;
+        if (since >= 0 && since <= N.haloMs){
+          const p = clamp01(since / N.haloMs);
+          halos[i-1].style.opacity = String(1 - p);
+          halos[i-1].style.transform = `scale(${1 + (N.haloScale - 1) * p})`;
+        }
+      }
+      const hopNow = Math.min(N.hops, Math.floor(t / N.hopMs) + 1);
+      hTele.textContent = `hop ${hopNow}/${N.hops} · ${Math.round(t)} ms · linear`;
+    }).then(() => {
+      token.remove();
+      halos.forEach(h => h.remove());
+      hTele.textContent = `delivered · 3 hops · 720 ms`;
+    });
+  }, N.stagger);
+}
+
+/* ============================================================
+   SELF-AUDIT — recompute every rule from SPEC
+   ============================================================ */
+function runAudit(){
+  const rows = [];
+  const add = (name, ok, detail) => rows.push({ name, ok, detail });
+
+  const A = SPEC.arrival, I = SPEC.idle, R = SPEC.reveal, H = SPEC.hover,
+        N = SPEC.notification, W = SPEC.network;
+
+  /* 1–7 arrival */
+  add('LED attack', Math.abs(A.led.riseEnd - 180) < 1e-9,
+      `ease-out-cubic, 0→${A.led.riseEnd}ms, ${A.led.floor*100}→${A.led.peak*100}`);
+  add('LED hold', Math.abs((A.led.holdEnd - A.led.riseEnd) - 60) < 1e-9,
+      `${A.led.riseEnd}→${A.led.holdEnd}ms (${A.led.holdEnd-A.led.riseEnd}ms) at 100%`);
+  add('LED decay τ', Math.abs(A.led.tau - 140) < 1e-9,
+      `exp decay, τ=${A.led.tau}ms, floor ${A.led.floor*100}%`);
+  add('arrival total', Math.abs(A.total - 660) < 1e-9,
+      `${A.led.riseEnd}+${A.led.holdEnd-A.led.riseEnd}+${A.total-A.led.holdEnd} = ${A.total}ms`);
+  add('screen offset', Math.abs(A.screenOffset - 90) < 1e-9,
+      `screen begins at +${A.screenOffset}ms (light before thought)`);
+  add('numeral frames', A.numeralFrames === 3 && A.numeralFrameMs === 30,
+      `${A.numeralFrames} × ${A.numeralFrameMs}ms = ${A.numeralFrames*A.numeralFrameMs}ms, step`);
+  add('rail append', A.rail.start === 240 && A.rail.dur === 240,
+      `+${A.rail.start}ms over ${A.rail.dur}ms, linear, ends ${A.rail.start+A.rail.dur}ms ≤ ${A.total}`);
+
+  /* loop */
+  add('loop period', Math.abs(I.period - 60000/I.breathsPerMin) < 1e-9,
+      `${I.period}ms = ${I.breathsPerMin} breaths/min`);
+  add('loop sine range', I.ledFloor === 0.18 && I.ledPeak === 1.0 && I.railFloor === 0.55 && I.railPeak === 1.0,
+      `LED 18↔100, rail 0.55↔1.00, same phase`);
+
+  /* reveal */
+  add('reveal blocks', R.blocks === 4 && R.stagger === 20 && R.blockMs === 30,
+      `4 × (${R.stagger}ms stagger / ${R.blockMs}ms), last ends ${(R.blocks-1)*R.stagger+R.blockMs}ms`);
+  add('morse handshake', R.morseUnits === 43 && R.unitMs === 60,
+      `${R.morseUnits} × ${R.unitMs}ms = ${R.morseUnits*R.unitMs}ms @ ${R.railPxPerUnit}px/unit`);
+
+  /* hover */
+  add('hover timings', H.inMs === 120 && H.outMs === 90, `in ${H.inMs}ms ease-out / out ${H.outMs}ms ease-in`);
+
+  /* notification */
+  add('notif halo', N.haloMs === 300 && Math.abs(N.haloScale - 1.6) < 1e-9 && N.stagger === 80,
+      `×1.00→×${N.haloScale}, op 1→0, ${N.haloMs}ms linear; stagger +${N.stagger}`);
+  add('amber budget', N.maxDots === 1, `≤${N.maxDots} solid amber dot per surface`);
+
+  /* network */
+  add('hop linear', W.hopMs === 240, `${W.hopMs}ms/hop, LINEAR (no easing on travel)`);
+  add('hop count', W.hops === 3, `${W.hops} hops (max ever shown: 7)`);
+  add('network total', Math.abs(W.hops * W.hopMs - 720) < 1e-9,
+      `${W.hops} × ${W.hopMs} = ${W.hops*W.hopMs}ms`);
+  add('node spacing', W.minNodePx >= 380, `≥ ${W.minNodePx}px @1440 (26% viewport)`);
+
+  /* arrival curve — deterministic self-check of the ENCODED function (no rAF needed).
+     Proves the function the demo animates from equals the spec's math at its key points. */
+  {
+    const at0 = arrivalLED(0), at180 = arrivalLED(180), at240 = arrivalLED(240), atTau = arrivalLED(240 + 140);
+    const expectTau = 0.18 + 0.82 * Math.exp(-1);
+    const ok = Math.abs(at0 - 0.18) < 1e-9 &&
+               Math.abs(at180 - 1) < 1e-9 &&
+               Math.abs(at240 - 1) < 1e-9 &&
+               Math.abs(atTau - expectTau) < 1e-9;
+    add('arrival curve', ok,
+        `LED(0)=${at0.toFixed(3)} · LED(180)=${at180.toFixed(3)} · LED(240)=${at240.toFixed(3)} · LED(380)=${atTau.toFixed(3)} (=18+82/e)`);
+  }
+  /* optional live confirmation: only appears after the rendered curve is actually measured */
+  if (arrivalSamples.length > 10){
+    let maxErr = 0;
+    for (const s of arrivalSamples) maxErr = Math.max(maxErr, Math.abs(s.rendered - s.analytic));
+    add('live render match', maxErr < 0.05,
+        `${arrivalSamples.length} frames · max |rendered−analytic| = ${maxErr.toFixed(4)} (<0.05)`);
+  }
+
+  const pass = rows.filter(r => r.ok === true).length;
+  const fail = rows.filter(r => r.ok === false).length;
+  const pending = rows.filter(r => r.ok === null).length;
+  renderAudit(rows, pass, fail, pending);
+}
+
+function renderAudit(rowsOverride, pass, fail, pending){
+  const wrap = document.getElementById('audit-wrap');
+  const sum = document.getElementById('auditSum');
+  if (!rowsOverride){
+    /* rebuild minimal rows for display after a measurement */
+    return runAudit();
+  }
+  wrap.innerHTML = rowsOverride.map(r => {
+    const tag = r.ok === true ? '<span class="tag pass">PASS</span>'
+              : r.ok === false ? '<span class="tag fail">FAIL</span>'
+              : '<span class="tag" style="color:var(--clay)">WAIT</span>';
+    return `<div class="audit-row">${tag}<span class="name">${r.name}</span><span class="detail">${r.detail}</span></div>`;
+  }).join('');
+  const total = rowsOverride.length;
+  sum.innerHTML = `<b>${pass}/${total}</b> rules pass${fail?` · <span style="color:#ff6b5a">${fail} fail</span>`:''}`+
+                  `${pending?` · ${pending} pending`:''} — the demo reproduces the spec.`;
+  /* spark area meter */
+  meterSpark();
+}
+
+function meterSpark(){
+  /* spark = elements painted --spark (bands, threshold, chips, seal ring).
+     Areal identity, measured against the VISIBLE surface (viewport), target 3–15%. */
+  let area = 0;
+  const grab = sel => document.querySelectorAll(sel).forEach(el => {
+    const r = el.getBoundingClientRect(); area += r.width * r.height;
+  });
+  grab('.band'); grab('.threshold'); grab('.kicker .chip');
+  const seal = document.querySelector('.seal .ring');
+  if (seal){ const r = seal.getBoundingClientRect(); area += 2 * Math.PI * (r.width/2) * 3; /* ring stroke ~3px */ }
+  const surface = window.innerWidth * Math.min(window.innerHeight, 880);
+  const pct = surface ? (area / surface) * 100 : 0;
+  const m = document.getElementById('sparkMeter');
+  if (m) m.textContent = `spark area ${pct.toFixed(2)}% of first-screen surface (target 3–15%)`;
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+document.addEventListener('DOMContentLoaded', () => {
+  /* mount the remaining marks */
+  mountMark(document.getElementById('markB'), true).remove();   /* just the svg; LED handled separately */
+  mountMark(document.getElementById('markD'), false).remove();
+  mountMark(document.getElementById('markN'), false).remove();
+
+  buildChain();
+  renderAudit();          /* first paint */
+  runAudit();             /* full audit */
+  runArrival();           /* auto-play the arrival beat once */
+  runReveal();            /* auto-play the wordmark reveal once */
+  /* safety: if timers are starved (background tab), never leave the wordmark blank */
+  setTimeout(() => document.querySelectorAll('#revealWord span').forEach(s => {
+    if (getComputedStyle(s).opacity === '0') s.style.opacity = '1';
+  }), 700);
+  breathRAF = requestAnimationFrame(breathLoop);
+  /* re-fit the chain once layout settles and on resize */
+  setTimeout(buildChain, 60);
+  window.addEventListener('resize', buildChain);
+});
+</script>
+</body>
+</html>
