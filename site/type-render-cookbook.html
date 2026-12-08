@@ -1,0 +1,70 @@
+<!doctype html><html><head><meta charset="utf-8"><title>chhk — Type · Render · Cookbook</title>
+<style>
+ :root { --ink:#1a1a1a; --paper:#faf8f5; --accent:#0a6b5d; --muted:#6b6b6b; --line:#e5e0d8; --spark:#d8ff00; }
+ * { margin:0; padding:0; box-sizing:border-box; }
+ body { font:15px/1.6 -apple-system,sans-serif; color:var(--ink); background:var(--paper); max-width:1080px; margin:0 auto; padding:48px 28px 64px; }
+ h1 { font-size:38px; letter-spacing:-0.03em; margin:8px 0 4px; }
+ h2 { font-size:22px; margin:40px 0 6px; padding-top:22px; border-top:1px solid var(--line); }
+ h3 { font-size:15px; margin:14px 0 4px; }
+ .kicker { font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); }
+ .muted { color:var(--muted); }
+ p { margin:8px 0; max-width:70ch; }
+ .row { display:flex; gap:16px; align-items:flex-start; margin:12px 0; flex-wrap:wrap; }
+ .col { flex:1; min-width:240px; }
+ .spec { border:1px solid var(--line); border-radius:10px; padding:10px; margin:8px 0; background:#fff; }
+ .spec img { max-width:100%; height:auto; display:block; }
+ .spec.dark { background:#211c16; }
+ .win { color:var(--accent); font-weight:600; }
+ table { border-collapse:collapse; width:100%; font-size:13px; margin:10px 0; }
+ th,td { padding:7px 10px; border:1px solid var(--line); text-align:left; vertical-align:top; }
+ th { font-size:10.5px; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); }
+ .note { font-size:12.5px; color:var(--muted); }
+ code { background:#efece6; padding:1px 5px; border-radius:4px; font-size:12.5px; }
+</style></head><body>
+<div class="kicker">The three things you asked for · type · render · cookbook</div>
+<h1>Type, Render, Cookbook</h1>
+
+<h2>1 · The wordmark — built on a real typeface</h2>
+<p>Three directions built from real Fontshare script families as outlined generative geometry (no font files ship). <span class="win">The pick: <b>rosaline-custom</b></span> — Rosaline's connected brush skeleton with our joins: the second arch lifted and opened (the round-1 double-h fix), the k junction cut, the static dash after the c. Vision verdict: legibility <b>B− (7–7.5)</b>, up from round 1's 5.5/C+, with the radio-burst character kept at 8. All three pass the 64px gate (letter_runs = 4).</p>
+<div class="row">
+ <div class="col"><h3>rosaline-custom — the pick</h3><div class="spec"><img src="show/type/rosaline-custom/wordmark-512.png"></div><div class="spec"><img src="show/type/rosaline-custom/lockup-512.png"></div></div>
+ <div class="col"><h3>telma-lift (spacing/join only)</h3><div class="spec"><img src="show/type/telma-lift/wordmark-512.png"></div><div class="spec"><img src="show/type/telma-lift/lockup-512.png"></div></div>
+ <div class="col"><h3>britney-lift (spacing/join only)</h3><div class="spec"><img src="show/type/britney-lift/wordmark-512.png"></div><div class="spec"><img src="show/type/britney-lift/lockup-512.png"></div></div>
+</div>
+<p class="note">For reference — round 1's winner (Duo CARRIER, the custom-geometry version, legibility B−): <img src="show/type/wordmark-512.png" style="height:64px;vertical-align:middle;border-radius:6px;border:1px solid var(--line)"></p>
+<table>
+<tr><th>Direction</th><th>Base (real typeface)</th><th>Our changes</th><th>64px gate</th><th>Shippable?</th></tr>
+<tr><td class="win">rosaline-custom</td><td>Rosaline Regular (ITF)</td><td>arch lift + k cut + dash + channel seal</td><td class="win">4/4</td><td>⚠ derivative — needs ITF consent or independent-interpretation doc</td></tr>
+<tr><td>telma-lift</td><td>Telma Bold (ITF)</td><td>spacing/join only (trim stubs, keyed dash, arch step)</td><td class="win">4/4</td><td class="win">yes — clean use</td></tr>
+<tr><td>britney-lift</td><td>Britney Bold (ITF)</td><td>spacing/join + keystone weld + k-mouth close</td><td class="win">4/4</td><td class="win">yes — clean use</td></tr>
+</table>
+<p class="note">Named next pass (if you want 8/8.5 legibility): the k's cut junction + looped leg — sharpen the leg exit or soften the cut. One edit, geometry-local.</p>
+
+<h2>2 · The render — the family made real</h2>
+<p>Blender 5.2.3 headless, Cycles on the Metal GPU (your M1 Max), geometry imported straight from <code>device.py</code> at runtime — the parametric source <i>is</i> the render source, nothing retyped. Sand-paper materials, loam void, spark accents, amber lens, AgX grade. Two passes: pass 2 added AO depth in the seams, the ghost UI in the dark window, a signature rim, and micro-roughness on the shells.</p>
+<div class="spec"><img src="show/render/family-group.png"></div>
+<div class="row">
+ <div class="col"><h3>hail — hero (3/4)</h3><div class="spec"><img src="show/render/hail-hero.png"></div></div>
+ <div class="col"><h3>hail — front</h3><div class="spec"><img src="show/render/hail-front.png"></div></div>
+</div>
+<div class="row">
+ <div class="col"><h3>T3 node — hero</h3><div class="spec"><img src="show/render/t3-hero.png"></div></div>
+ <div class="col"><h3>field — hero</h3><div class="spec"><img src="show/render/field-hero.png"></div></div>
+</div>
+<p class="note">Honest residuals: floor reflections are still shallow at this camera angle (a mirror-floor cheat is the known fix — one more pass if you want campaign-grade); the FIELD safety band reads coral under AgX rather than hi-vis orange; T3's grille sits ~1mm proud of the drawing. All documented in render-notes.md.</p>
+
+<h2>3 · The cookbook — build it yourself</h2>
+<p>The lastbook ethos, made physical: <b>15 manifold-verified STLs</b> (double-audited — manifold3d Euler/genus + trimesh independent, volume delta &lt;0.02%), print settings per part, 3MF with brand materials, and an 11-stage assembly manual. Sourcing tables carry the real prices <i>and substitution options</i> per line. Three firmware flash paths. License: <b>CERN-OHL-S v2</b> hardware · GPL-3.0 firmware · CC-BY-SA docs.</p>
+<table>
+<tr><th>SKU</th><th>Printed mass</th><th>Print time</th><th>Parts cost</th><th>All-in</th></tr>
+<tr><td><b>hail</b> (hero)</td><td>19.8 g</td><td>1 h 33</td><td>$16.34</td><td>~$25</td></tr>
+<tr><td>T3 node</td><td>48.2 g</td><td>3 h 11</td><td>$18.94</td><td>~$28</td></tr>
+<tr><td>field</td><td>36.0 g</td><td>2 h 30</td><td>$22.14</td><td>~$30</td></tr>
+</table>
+<p class="note">The docs state their own findings: the 5V buzzer won't sound on 2×AAA (buy 3V), and the standard AAA holder doesn't fit hail's bay. Nothing physically printed yet — the T3 1.2mm grille sheet is the risk print (~$15 spool proves it). Sample diagrams below; the full manual is <code>cookbook/ASSEMBLY.md</code>.</p>
+<div class="row">
+ <div class="col"><h3>hail — printed parts (stack)</h3><div class="spec"><img src="show/cookbook/stack-hail.svg"></div></div>
+ <div class="col"><h3>hail — parts sheet</h3><div class="spec"><img src="show/cookbook/parts-hail.svg"></div></div>
+</div>
+<p class="note">The full manual: <code>/Users/willpatterson/factory/projects/chhk-ship-round/cookbook/ASSEMBLY.md</code> · license frame in <code>LICENSE.md</code> · everything regenerates from <code>export.py --check</code> (21/21 doc numbers trace to the engine).</p>
+</body></html>
