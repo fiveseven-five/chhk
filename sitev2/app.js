@@ -43,7 +43,7 @@
         navLinks.forEach((l) => l.classList.toggle('on', l.getAttribute('href') === '#' + e.target.id));
       });
     }, { rootMargin: '-42% 0px -52% 0px', threshold: 0 });
-    ['mark', 'devices', 'mesh', 'voice', 'agents', 'specs'].forEach((id) => {
+    ['devices', 'mesh', 'voice', 'agents', 'specs', 'plans', 'brand'].forEach((id) => {
       const el = document.getElementById(id);
       if (el) spy.observe(el);
     });
