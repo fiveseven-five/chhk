@@ -7,6 +7,8 @@
 **Key property:** voice changes *nothing* in the crypto layer. A voice chunk is an
 ordinary v1.1 envelope whose payload happens to be audio. It is signed, verified,
 deduped, stored and forwarded exactly like text mail.
+**Speak-through:** voice can also be SHOW-flagged (`0x0C`) so the owner's device
+speaks it aloud; see [SPEAK.md](SPEAK.md). The payload is unchanged.
 
 ---
 
@@ -234,6 +236,10 @@ send_voice(path="", recipient_key_hash="<64 hex>", relay_host="127.0.0.1",
 `check_status` returns the relay JSON with an added `voice` note (flag, payload
 shape, pointing at `send_voice`), so an agent discovers the capability from status
 alone.
+
+`speak_voice(wav_path|data_hex, ...)` is the speak-through variant: identical
+chunking and sealing, plus `SHOW_FLAG` (flags `0x0C`), addressed to the owner's
+configured device hash. See [SPEAK.md](SPEAK.md).
 
 Example tool call:
 

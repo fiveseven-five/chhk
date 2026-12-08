@@ -61,6 +61,7 @@ assert d["verified"] and d["payload"] == b"hello, degraded internet"
 | [`docs/DESIGN.md`](docs/DESIGN.md) | Protocol design: envelope format v1.1, relay rules, failure modes, message journey |
 | [`docs/API.md`](docs/API.md) | Public API reference (envelope, relay) |
 | [`docs/VOICE.md`](docs/VOICE.md) | Voice mail: wire format, chunking, reassembly, NACK, MCP `send_voice` |
+| [`docs/SPEAK.md`](docs/SPEAK.md) | Speak-through: SHOW flag `0x08`, OLED takeover, spoken playback, contact gate, MCP `speak`/`speak_voice` |
 | [`docs/ERRORS.md`](docs/ERRORS.md) | Every error the code can raise and what to do about it |
 | [`chhk/notifier/BOM.md`](chhk/notifier/BOM.md) | Notifier hardware: parts list ($11.40), build notes |
 | [`docs/first-ten-users/`](docs/first-ten-users/) | The ten-persona gauntlet reports + every fix in [`FIXES.md`](docs/first-ten-users/FIXES.md) |
@@ -85,11 +86,15 @@ python3 -m pytest chhk/ -q
 
 ## Status & versioning
 
-**v0.2.0** — envelope v1.1 (domain-separated signing, mandatory verify), relay with
-end-to-end tests, notifier sketch + BOM, ten-persona gauntlet passed with fixes applied,
-and voice mail as a payload type (VOICE flag `0x04`).
+**v0.3.0** — speak-through: an agent can mail the owner's device a SHOW-flagged
+envelope (`0x08`) for an OLED takeover, or SHOW+VOICE (`0x0C`) to have the radio
+speak it aloud. Screen/speaker authority stays with the device's contacts file;
+SHOW is ignorable, never executable. Envelope crypto unchanged.
 
 Changelog:
+- **v0.3.0** — speak-through: `SHOW` flag `0x08`, `SHOW` text payload,
+  `build_display`/`parse_display`/`is_display`/`display_authorized`; MCP
+  `set_device`, `speak`, `speak_voice`; contact-gated device policy documented
 - **v0.2.0** — voice mail: `VOICE` flag `0x04`, `VOIC` payload, 400 B signed chunks,
   index reassembly + `VOICE-NACK`, MCP `send_voice`; envelope crypto unchanged
 - **v0.1.0** — first complete vertical slice: envelope, relay, notifier, gauntlet + redesign pass

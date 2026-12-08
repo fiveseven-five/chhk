@@ -7,8 +7,10 @@ Header layout (all signed except hop_count):
   96..97 sig_len u16 BE | 98.. sig
   then payload bytes.
 Flags: bit 0x04 = VOICE; the payload is then b'VOIC'+codec+... (see the voice
-section at the bottom of this module and docs/VOICE.md). Voice is payload-only:
-the crypto path is identical for every payload type.
+section at the bottom of this module and docs/VOICE.md). Bit 0x08 = SHOW: the
+sender asks the recipient DEVICE to surface the mail on its idle screen
+(b'SHOW'+hold_s+utf8 text, or a SHOW+VOICE combo — see docs/SPEAK.md). Both are
+payload-only: the crypto path is identical for every payload type.
 Signature input = DOMAIN || version || flags || sender_key_id || recipient_key_hash || expiry || nonce || payload_sha256.
 Dedup key = sha256(full signed envelope). verify is MANDATORY.
 """
@@ -356,6 +358,186 @@ def is_voice(obj):
     return False
 
 
+# ------------------------------------------------------------------ speak-through
+# SHOW-SPEC: an agent asks a DEVICE to put a message on its idle screen (or to
+# speak it aloud). No new crypto: a SHOW-flagged envelope is ordinary signed mail.
+#   flags bit 0x08 = SHOW
+#   text payload:  b'SHOW' | hold_s u16 BE | utf-8 text
+#   voice combo:   flags 0x0C (SHOW|VOICE), payload unchanged (VOIC...)
+#
+# SECURITY (the part firmware must enforce): SHOW is a REQUEST, never a command.
+# The signature proves WHO asked; it grants no authority to take over the screen.
+# A device honors SHOW only when the verified sender_key_id is in its CONTACTS
+# file — the "speaks through me" authorization the owner added once. A stranger's
+# SHOW-flagged mail is ordinary queued mail: is_display() returns True (the flag
+# is set, the ask was made) but display_authorized() returns False (the device
+# did not consent). SHOW is ignorable (the user may dismiss/ignore it) and never
+# executable: the payload is text to render or audio to play, never a command.
+SHOW_FLAG = 0x08                  # envelope header flags bit: sender asks to SHOW
+DISPLAY_MAGIC = b'SHOW'           # text payload prefix (4B)
+DISPLAY_HEADER_LEN = 4 + 2        # magic + hold_s u16 BE
+DISPLAY_HOLD_S = 30               # default idle-screen hold (seconds)
+DISPLAY_HOLD_MAX_S = 300          # firmware ceiling; longer holds are refused
+DISPLAY_MAX_BYTES = 512           # UTF-8 text cap the OLED can scroll sanely
+
+
+def _display_sender(sender):
+    """Normalize a display sender to (Ed25519PrivateKey, raw public key)."""
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+    from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
+    if isinstance(sender, (bytes, bytearray, memoryview)):
+        seed = bytes(sender)
+        if len(seed) != 32:
+            raise ValueError('sender seed must be 32 bytes')
+        try:
+            priv = Ed25519PrivateKey.from_private_bytes(seed)
+        except ValueError:
+            raise ValueError('sender is not a valid Ed25519 private key')
+    else:
+        priv = sender
+    try:
+        pub = priv.public_key().public_bytes(Encoding.Raw, PublicFormat.Raw)
+    except AttributeError:
+        raise ValueError('sender must be an Ed25519 private key or 32-byte seed')
+    return priv, pub
+
+
+def build_display(text, sender, recipient_pub, expiry, nonce, hold_s=DISPLAY_HOLD_S):
+    """Seal a SHOW-flagged text envelope for an idle-screen takeover.
+
+    text:          str or UTF-8 bytes, 1..DISPLAY_MAX_BYTES bytes.
+    sender:        Ed25519PrivateKey (or its 32-byte raw seed).
+    recipient_pub: the RECIPIENT DEVICE's 32-byte key hash (sha256 of its public
+                   key), i.e. the same value stored as `my_device_hash`.
+    expiry:        absolute UNIX seconds (build refuses a past expiry).
+    nonce:         16 fresh bytes.
+    hold_s:        how long the device may hold the screen, 1..300 s.
+
+    SECURITY: the SHOW bit is signed, but it is a request the device is free to
+    ignore. Screen takeover is gated by the DEVICE's CONTACTS file, not by this
+    function: a stranger can seal a perfectly valid SHOW envelope and the device
+    still will not display it. The payload is display data, never executable.
+    """
+    if isinstance(text, str):
+        raw = text.encode('utf-8')
+    elif isinstance(text, (bytes, bytearray, memoryview)):
+        raw = bytes(text)
+    else:
+        raise ValueError('display text must be str or utf-8 bytes')
+    if not raw:
+        raise ValueError('display text is empty')
+    if len(raw) > DISPLAY_MAX_BYTES:
+        raise ValueError(f'display text is {len(raw)}B; max {DISPLAY_MAX_BYTES}B '
+                         '(the OLED scrolls a short message, not a document)')
+    try:
+        raw.decode('utf-8')
+    except UnicodeDecodeError:
+        raise ValueError('display text must be valid UTF-8')
+    if not isinstance(recipient_pub, (bytes, bytearray)) or len(recipient_pub) != 32:
+        raise ValueError('recipient_pub must be a 32-byte device key hash')
+    if not isinstance(hold_s, int) or isinstance(hold_s, bool):
+        raise ValueError('hold_s must be an integer')
+    if not (1 <= hold_s <= DISPLAY_HOLD_MAX_S):
+        raise ValueError(f'hold_s must be 1..{DISPLAY_HOLD_MAX_S}')
+    priv, pub = _display_sender(sender)
+    payload = DISPLAY_MAGIC + struct.pack('>H', hold_s) + raw
+    return build(payload, priv, pub, bytes(recipient_pub), expiry, nonce,
+                 flags=SHOW_FLAG)
+
+
+def parse_display(payload):
+    """Parse a SHOW text PAYLOAD (verify the envelope first with parse()).
+
+    Returns {'text', 'text_bytes', 'hold_s', 'header_len'}. Raises ValueError on
+    wrong magic, truncation, impossible hold, empty/oversize text, or non-UTF-8.
+    A SHOW+VOICE envelope carries a VOIC payload instead; branch on is_voice()
+    before calling this.
+    """
+    if not isinstance(payload, (bytes, bytearray, memoryview)):
+        raise ValueError('display payload must be bytes')
+    p = bytes(payload)
+    if len(p) < DISPLAY_HEADER_LEN:
+        raise ValueError('display payload truncated')
+    if p[:4] != DISPLAY_MAGIC:
+        raise ValueError('not a display payload (bad magic)')
+    hold_s = struct.unpack('>H', p[4:6])[0]
+    if not (1 <= hold_s <= DISPLAY_HOLD_MAX_S):
+        raise ValueError(f'display hold_s must be 1..{DISPLAY_HOLD_MAX_S}')
+    raw = p[DISPLAY_HEADER_LEN:]
+    if not raw:
+        raise ValueError('display text empty')
+    if len(raw) > DISPLAY_MAX_BYTES:
+        raise ValueError(f'display text is {len(raw)}B; max {DISPLAY_MAX_BYTES}B')
+    try:
+        text = raw.decode('utf-8')
+    except UnicodeDecodeError:
+        raise ValueError('display text is not valid UTF-8')
+    return {'text': text, 'text_bytes': raw, 'hold_s': hold_s,
+            'header_len': DISPLAY_HEADER_LEN}
+
+
+def is_display(obj):
+    """True if this mail ASKS to be shown (flags bit 0x08). Accepts a raw
+    envelope, a parse()/parse_header() dict, or a bare payload starting b'SHOW'.
+
+    NOT an authorization check: it says the sender asked, not that the device
+    consented. Screen takeover requires display_authorized() (the contacts file).
+    Never raises; anything else is False.
+    """
+    if isinstance(obj, dict):
+        try:
+            return bool(int(obj.get('flags', 0)) & SHOW_FLAG)
+        except (TypeError, ValueError):
+            return False
+    if isinstance(obj, (bytes, bytearray, memoryview)):
+        b = bytes(obj)
+        if len(b) >= 6 and b[:4] == MAGIC:
+            return bool(b[5] & SHOW_FLAG)
+        return len(b) >= 4 and b[:4] == DISPLAY_MAGIC
+    return False
+
+
+def display_authorized(parsed_or_sender, contacts):
+    """Reference DEVICE policy for SHOW: honor it only for a CONTACTS sender.
+
+    parsed_or_sender: a dict from parse()/parse_header() (uses 'sender_key_id')
+                      or a sender_key_id hex string.
+    contacts: an iterable/set of trusted sender_key_id hex strings, or a mapping
+              whose keys are those ids (the device's contacts file).
+
+    Returns True only for a well-formed id present in contacts; False for
+    strangers, empty contacts, malformed input. This is deliberately SEPARATE
+    from is_display(): the flag is the ask, this is the consent. A device must
+    call it AFTER mandatory signature verification, against its own contacts
+    file, and must default to silence on any error.
+    """
+    if isinstance(parsed_or_sender, dict):
+        sid = parsed_or_sender.get('sender_key_id')
+    elif isinstance(parsed_or_sender, (bytes, bytearray, memoryview)):
+        try:
+            sid = bytes(parsed_or_sender).hex()
+        except Exception:
+            return False
+    else:
+        sid = parsed_or_sender
+    if not isinstance(sid, str) or not sid:
+        return False
+    try:
+        sid = sid.lower().strip()
+        bytes.fromhex(sid)
+        if len(sid) != 64:
+            return False
+    except ValueError:
+        return False
+    if not contacts:
+        return False
+    try:
+        ids = contacts.keys() if hasattr(contacts, 'keys') else contacts
+        return any(isinstance(c, str) and c.lower().strip() == sid for c in ids)
+    except TypeError:
+        return False
+
+
 def chunk_voice(data, chunk_bytes=VOICE_CHUNK_BYTES):
     """Split raw audio bytes into voice-chunk descriptors:
     [{'chunk_index', 'chunk_total', 'total_bytes', 'frame'}, ...].
@@ -386,13 +568,21 @@ def chunk_voice(data, chunk_bytes=VOICE_CHUNK_BYTES):
 
 
 def seal_voice(session_id, codec, data, priv_key, sender_pub, recipient_key_hash,
-               expires_at, chunk_bytes=VOICE_CHUNK_BYTES, nonces=None):
+               expires_at, chunk_bytes=VOICE_CHUNK_BYTES, nonces=None,
+               extra_flags=0):
     """Chunk `data` and seal EVERY chunk as a signed VOICE-flagged envelope.
 
-    Returns a list of envelope byte strings in chunk order. Each gets its own
-    fresh nonce (pass `nonces` only for deterministic tests). Every chunk is
-    independently verifiable first-class mail.
+    extra_flags ORs additional signed header bits onto every chunk — pass
+    SHOW_FLAG for speak-through (flags 0x0C = SHOW|VOICE), where the device may
+    both show and play the message. Returns a list of envelope byte strings in
+    chunk order. Each gets its own fresh nonce (pass `nonces` only for
+    deterministic tests). Every chunk is independently verifiable first-class mail.
     """
+    if not isinstance(extra_flags, int) or isinstance(extra_flags, bool):
+        raise ValueError('extra_flags must be an integer')
+    if not (0 <= extra_flags <= 0xFF):
+        raise ValueError('extra_flags must be 0..255')
+    flags = VOICE_FLAG | extra_flags
     chunks = chunk_voice(data, chunk_bytes)
     if nonces is not None and len(nonces) != len(chunks):
         raise ValueError('voice nonces must match chunk count')
@@ -402,7 +592,7 @@ def seal_voice(session_id, codec, data, priv_key, sender_pub, recipient_key_hash
                               c['total_bytes'], c['frame'])
         nonce = nonces[c['chunk_index']] if nonces is not None else os.urandom(16)
         envelopes.append(build(payload, priv_key, sender_pub, recipient_key_hash,
-                               expires_at, nonce, flags=VOICE_FLAG))
+                               expires_at, nonce, flags=flags))
     return envelopes
 
 

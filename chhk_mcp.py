@@ -11,6 +11,9 @@ Tools:
       chunk + seal + send a whole voice mail in one call (VOICE-SPEC v0)
   check_status(relay_host, relay_port) -> relay status JSON (+ voice note)
   my_key_id() -> this agent's key id (sha256 of its public key)
+  set_device(device_key_hash) -> configure the owner's device once (speak target)
+  speak(text, ...) -> seal a SHOW-flagged text envelope to that device + send
+  speak_voice(wav_path|data_hex, ...) -> SHOW+VOICE mail the device speaks aloud
 
 Run: python3 chhk_mcp.py        (stdio MCP server)
 """
@@ -39,13 +42,48 @@ server = MCPServer(
     description=("Seal, verify, announce and send CHHK mesh mail. The agent holds "
                  "its own Ed25519 keypair (auto-generated, persisted beside this "
                  "server). Verification is mandatory; the mesh is trust-on-first-use "
-                 "via self-certifying announcements."),
-    version="0.2.0",
+                 "via self-certifying announcements. speak/speak_voice mail a "
+                 "SHOW-flagged envelope to the owner's device for OLED/text or "
+                 "spoken playback."),
+    version="0.3.0",
 )
 
-_STATE = os.path.join(CHHK_DIR, ".chhk-mcp-state")
+_STATE = os.environ.get("CHHK_MCP_STATE") or os.path.join(CHHK_DIR, ".chhk-mcp-state")
 os.makedirs(_STATE, exist_ok=True)
 _KEYFILE = os.path.join(_STATE, "agent_key.hex")
+_DEVICE_FILE = os.path.join(_STATE, "device.hex")
+DEVICE_HASH_ENV = "CHHK_DEVICE_HASH"
+
+
+def _normalize_hash(value):
+    """Validate a 32-byte key hash (64 hex chars, optional 0x) -> lowercase hex."""
+    v = str(value or "").strip()
+    if v.lower().startswith("0x"):
+        v = v[2:]
+    if len(v) != 64:
+        raise ValueError("device_key_hash must be 32 bytes hex (64 hex chars)")
+    try:
+        bytes.fromhex(v)
+    except ValueError:
+        raise ValueError("device_key_hash must be hex")
+    return v.lower()
+
+
+def _get_device_hash():
+    """The owner's device key hash: env override, else the file set_device wrote.
+
+    This is the addressee of every speak-through envelope. It is NOT a trust
+    token — the device decides whether to display, using its own contacts file.
+    """
+    value = os.environ.get(DEVICE_HASH_ENV, "").strip()
+    if not value and os.path.exists(_DEVICE_FILE):
+        with open(_DEVICE_FILE) as fh:
+            value = fh.read().strip()
+    if not value:
+        raise RuntimeError(
+            "no device configured: call set_device(device_key_hash=...) once, "
+            f"or set {DEVICE_HASH_ENV}")
+    return _normalize_hash(value)
 
 
 def _get_priv():
@@ -304,7 +342,170 @@ def send_voice(path: str = "", recipient_key_hash: str = "",
 
 def my_key_id() -> str:
     pub = _pub(_get_priv())
-    return json.dumps({"key_id": hashlib.sha256(pub).hexdigest()})
+    out = {"key_id": hashlib.sha256(pub).hexdigest()}
+    try:
+        out["device_hash"] = _get_device_hash()
+    except (RuntimeError, ValueError):
+        out["device_hash"] = None
+        out["device_note"] = "call set_device(device_key_hash=...) to enable speak"
+    return json.dumps(out)
+
+
+def set_device(device_key_hash: str) -> str:
+    """Configure the owner's device key hash once (the addressee of `speak`).
+
+    Stored 0600 beside the agent key. The device must ALSO list this agent's key
+    id in its contacts file; configuring the address grants no display rights.
+    """
+    try:
+        device_hash = _normalize_hash(device_key_hash)
+    except ValueError as e:
+        return json.dumps({"error": str(e)})
+    fd = os.open(_DEVICE_FILE, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w") as fh:
+        fh.write(device_hash + "\n")
+    return json.dumps({
+        "configured": True, "device_hash": device_hash,
+        "note": ("speak targets this device; the device shows/spoken-plays SHOW "
+                 "mail only if this agent's key id is in its CONTACTS file"),
+    })
+
+
+def _speak_target():
+    """Return (device_hash_bytes, device_hash_hex) or raise RuntimeError/ValueError."""
+    device_hex = _get_device_hash()
+    return bytes.fromhex(device_hex), device_hex
+
+
+def _relay_after(relay_host, relay_port):
+    """Best-effort status read; never raises."""
+    try:
+        import urllib.request
+        with urllib.request.urlopen(
+                f"http://{relay_host}:{int(relay_port) + 1}/status", timeout=3) as r:
+            return json.loads(r.read().decode())
+    except Exception as e:  # status is informational, never fatal
+        return {"error": f"status unavailable: {e}"}
+
+
+def speak(text: str, relay_host: str = "127.0.0.1", relay_port: int = 9000,
+          hold_s: int = 30, ttl_hours: int = 72, deliver: bool = True,
+          check: bool = True) -> str:
+    """Seal a SHOW-flagged text envelope to the configured device and send it.
+
+    The agent 'speaks' by mailing the device. Returns the envelope digest (plus
+    the hex envelope so a caller can deliver it via `send`). Screen takeover is
+    the DEVICE's decision: it only honors SHOW from contacts. The payload is
+    text to display, never a command.
+    """
+    try:
+        rkh, device_hex = _speak_target()
+        ttl_hours = int(ttl_hours)
+        if not (1 <= ttl_hours <= 24 * 365):
+            return json.dumps({"error": "ttl_hours must be 1..8760"})
+        priv = _get_priv()
+        pub = _pub(priv)
+        expires_at = int(time.time()) + ttl_hours * 3600
+        env = env_mod.build_display(text, priv, rkh, expires_at, os.urandom(16),
+                                    hold_s=hold_s)
+    except (RuntimeError, ValueError, TypeError) as e:
+        return json.dumps({"error": f"{type(e).__name__}: {e}"})
+    digest = hashlib.sha256(env).hexdigest()
+    out = {"speak": True, "digest": digest, "envelope": env.hex(),
+           "to_device": device_hex, "from_key_id": hashlib.sha256(pub).hexdigest(),
+           "flags": "0x08", "hold_s": int(hold_s), "expires_at": expires_at,
+           "delivered": False}
+    if not deliver:
+        return json.dumps(out)
+    try:
+        _send_udp(env, relay_host, relay_port)
+    except OSError as e:
+        out["error"] = f"sealed but send failed: {e}"
+        return json.dumps(out)
+    out["delivered"] = True
+    out["to"] = f"{relay_host}:{relay_port}"
+    if check:
+        time.sleep(0.15)
+        out["relay"] = _relay_after(relay_host, relay_port)
+    return json.dumps(out)
+
+
+def speak_voice(wav_path: str = "", relay_host: str = "127.0.0.1",
+                relay_port: int = 9000, data_hex: str = "", codec: int = 1,
+                chunk_bytes: int = 400, ttl_hours: int = 72,
+                deliver: bool = True, check: bool = True) -> str:
+    """Send SHOW+VOICE mail to the configured device: it speaks the message aloud.
+
+    Provide a mono WAV path (`wav_path`) or raw Opus/PCM bytes (`data_hex`). Every
+    chunk is sealed with flags 0x0C (SHOW|VOICE) and is independently signed; the
+    device reassembles and plays through the voice-kit speaker, but only if the
+    sender is in its contacts file.
+    """
+    try:
+        rkh, device_hex = _speak_target()
+        ttl_hours = int(ttl_hours)
+        if not (1 <= ttl_hours <= 24 * 365):
+            return json.dumps({"error": "ttl_hours must be 1..8760"})
+        chunk_bytes = int(chunk_bytes)
+        if not (1 <= chunk_bytes <= 1024):
+            return json.dumps({"error": "chunk_bytes must be 1..1024"})
+        if codec not in env_mod.VOICE_CODECS:
+            return json.dumps({"error": "codec must be 1 (opus 16k) or 2 (mulaw 8k)"})
+        if not wav_path and not data_hex:
+            return json.dumps({"error": "provide wav_path or data_hex"})
+        data, meta = _read_voice_source(wav_path, data_hex)
+    except Exception as e:  # bad wav/hex/path/config must never crash the tool
+        return json.dumps({"error": f"{type(e).__name__}: {e}"})
+    if not data:
+        return json.dumps({"error": "voice source is empty"})
+    warm = None
+    if meta.get("source") == "wav":
+        want = 16000 if codec == env_mod.CODEC_OPUS_16K else 8000
+        if meta["sample_rate"] != want:
+            warm = (f"sample_rate {meta['sample_rate']}Hz but codec "
+                    f"{env_mod.VOICE_CODECS[codec]} expects {want}Hz — "
+                    "no transcoding is done here")
+    try:
+        chunks = env_mod.chunk_voice(data, chunk_bytes)
+        priv = _get_priv()
+        pub = _pub(priv)
+        sid = os.urandom(8)
+        expires_at = int(time.time()) + ttl_hours * 3600
+        envelopes = env_mod.seal_voice(sid, codec, data, priv, pub, rkh,
+                                       expires_at, chunk_bytes=chunk_bytes,
+                                       extra_flags=env_mod.SHOW_FLAG)
+    except (RuntimeError, ValueError) as e:
+        return json.dumps({"error": f"{type(e).__name__}: {e}"})
+    oversized = [len(e) for e in envelopes if len(e) > 65507]
+    if oversized:
+        return json.dumps({"error": f"envelope of {oversized[0]}B exceeds the 65507B "
+                                    "UDP payload limit; lower chunk_bytes"})
+    digests = []
+    if deliver:
+        try:
+            for env in envelopes:
+                _send_udp(env, relay_host, relay_port)
+                digests.append(hashlib.sha256(env).hexdigest())
+        except OSError as e:
+            return json.dumps({"error": f"send failed after {len(digests)} of "
+                                        f"{len(envelopes)} chunks: {e}",
+                               "session_id": sid.hex(), "digests": digests})
+    else:
+        digests = [hashlib.sha256(env).hexdigest() for env in envelopes]
+    out = {"speak_voice": True, "flags": "0x0c", "session_id": sid.hex(),
+           "to_device": device_hex, "codec": env_mod.VOICE_CODECS[codec],
+           "chunk_bytes": chunk_bytes, "total_bytes": len(data),
+           "chunks": chunks[0]["chunk_total"], "digests": digests,
+           "delivered": bool(deliver), "expires_at": expires_at,
+           "source": meta}
+    if warm:
+        out["warning"] = warm
+    if deliver:
+        out["to"] = f"{relay_host}:{relay_port}"
+        if check:
+            time.sleep(0.15)
+            out["relay"] = _relay_after(relay_host, relay_port)
+    return json.dumps(out)
 
 
 server.add_tool(seal, name="seal", description=(
@@ -323,8 +524,23 @@ server.add_tool(send_voice, name="send_voice", description=(
     "Send a voice mail end to end: chunk a wav/pcm source into 400B VOICE "
     "frames, seal EACH chunk as signed mail (flag 0x04), and deliver all to a "
     "relay. Provide path= or data_hex=; returns session id and chunk digests."))
+server.add_tool(set_device, name="set_device", description=(
+    "Configure the owner's device key hash once (32-byte hex). This is the "
+    "address `speak`/`speak_voice` mail; it grants no display rights — the "
+    "device honors SHOW only from keys in its contacts file."))
+server.add_tool(speak, name="speak", description=(
+    "Speak through the owner's device: seal a SHOW-flagged text envelope "
+    "(flag 0x08) addressed to the configured device and send it to a relay. "
+    "The device may take over its OLED for hold_s seconds; it is contact-gated, "
+    "ignorable and never executable. Returns the envelope digest."))
+server.add_tool(speak_voice, name="speak_voice", description=(
+    "Speak aloud through the owner's device: chunk a wav/pcm source, seal every "
+    "chunk as SHOW+VOICE mail (flags 0x0C), and send to a relay. The device "
+    "reassembles and plays it through the voice-kit speaker if the sender is a "
+    "contact. Returns session id and chunk digests."))
 server.add_tool(my_key_id, name="my_key_id", description=(
-    "This agent's CHHK key id (sha256 of its public key)."))
+    "This agent's CHHK key id (sha256 of its public key) and configured device "
+    "hash, if set."))
 
 if __name__ == "__main__":
     import anyio
