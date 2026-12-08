@@ -6,6 +6,7 @@ the loss/reassembly contract, and a live relay round-trip.
 """
 import hashlib
 import os
+import random
 import socket
 import struct
 import sys
@@ -18,9 +19,11 @@ sys.path.insert(0, os.path.dirname(HERE))   # repo root -> `chhk` package
 sys.path.insert(0, HERE)                    # flat modules for relay/envelope
 
 from chhk.envelope import (  # noqa: E402
-    CODEC_MULAW_8K, CODEC_OPUS_16K, VOICE_FLAG, VOICE_HEADER_LEN,
-    VOICE_MAGIC, VoiceAssembler, build, build_key_announce, build_voice,
-    build_voice_nack, chunk_voice, is_voice, parse, parse_voice, seal_voice)
+    CODEC_MULAW_8K, CODEC_OPUS_16K, MAX_SESSION_BYTES, VOICE_CHUNK_BYTES,
+    VOICE_ENCODER_BPS, VOICE_ENCODER_KBPS, VOICE_FLAG, VOICE_HEADER_LEN,
+    VOICE_MAGIC, VOICE_RECORD_CAP_BYTES, VOICE_RECORD_CAP_S, VoiceAssembler,
+    build, build_key_announce, build_voice, build_voice_nack, chunk_voice,
+    is_voice, is_voice_session_complete, parse, parse_voice, seal_voice)
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey  # noqa: E402
 from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat  # noqa: E402
 
@@ -302,4 +305,103 @@ def test_live_relay_delivers_every_voice_chunk():
         assert asm.reassemble() == data
     finally:
         node.sock.close()
+
+
+# ------------------------------------------- 40 s record cap (VOICE-40S amendment)
+# The firmware recipe is Opus 16 kHz mono @ 12 kbps with PTT_MAX_RECORD_S = 40.
+# These tests pin the three facts that make that recipe legal on a u16 wire:
+#   1. the full 40 s recording is exactly 150 chunks of 400 B and reassembles
+#      byte-exact through the ordinary signed/verified path;
+#   2. one chunk past the ceiling is refused, loudly, before anything is sealed;
+#   3. the arithmetic that chose 12 kbps lives in the suite, not in a comment.
+
+def test_40s_cap_150_chunks_reassembles_byte_exact():
+    """A full 40 s, 60 000 B session: 150 signed chunks, out-of-order, exact."""
+    priv, pub = _keys()
+    sid = os.urandom(8)
+    data = os.urandom(VOICE_RECORD_CAP_BYTES)          # 60 000 B == 40 s @ 12 kbps
+    assert len(data) == 150 * VOICE_CHUNK_BYTES
+    envelopes = seal_voice(sid, CODEC_OPUS_16K, data, priv, pub, b'\x22' * 32,
+                           int(time.time()) + 3600)
+    assert len(envelopes) == 150
+    payloads, digests = [], set()
+    for e in envelopes:
+        d = parse(e, pub)                              # every chunk verifies alone
+        assert d['verified'] is True and is_voice(d)
+        digests.add(d['sha256'])
+        payloads.append(d['payload'])
+    assert len(digests) == 150                         # 150 distinct datagrams
+    assert {parse_voice(p)['chunk_total'] for p in payloads} == {150}
+    assert {parse_voice(p)['total_bytes'] for p in payloads} == {60_000}
+
+    order = list(range(150))
+    random.Random(40).shuffle(order)                   # 40 s, seed 40 — arbitrary loss order
+    asm = VoiceAssembler(sid)
+    for i in order[:-1]:
+        asm.add(payloads[i])
+    assert not asm.complete()
+    assert is_voice_session_complete(asm) is False
+    assert asm.missing() == [order[-1]]
+    asm.add(payloads[order[-1]])
+    assert asm.complete()
+    assert is_voice_session_complete(asm) is True
+    assert asm.reassemble() == data                    # byte-exact, not just hash-equal
+
+
+def test_over_ceiling_164_chunk_session_rejected():
+    """65 600 B (164 x 400 B) is 65 bytes past the u16 ceiling: refuse to build it.
+
+    The assembler can never legitimately see such a session (total_bytes would
+    have to lie about its u16 range), so the rejection is enforced at the two
+    places that can create one — chunking and payload construction — and the
+    completion helper refuses a forged over-ceiling status as defence in depth.
+    """
+    over = 164 * VOICE_CHUNK_BYTES                     # 65 600 B
+    assert over == 65_600 and over > MAX_SESSION_BYTES
+    with pytest.raises(ValueError, match='65535'):
+        chunk_voice(b'\x00' * over)
+    with pytest.raises(ValueError, match='65535'):
+        build_voice(b'\x66' * 8, CODEC_OPUS_16K, 0, 164, over, b'\x00' * 400)
+    # 65 535 (the ceiling itself, 164 chunks) is still legal — the boundary is exact
+    assert len(chunk_voice(b'\x00' * MAX_SESSION_BYTES)) == 164
+    # a forged 'complete' status beyond the ceiling is never playable
+    forged = {'complete': True, 'total_bytes': over, 'total': 164}
+    assert is_voice_session_complete(forged) is False
+    assert is_voice_session_complete(forged, max_bytes=65_600) is True  # the knob works
+    assert is_voice_session_complete(None) is False
+    assert is_voice_session_complete({'complete': True, 'total_bytes': 0, 'total': 1}) is False
+
+
+def test_doc_40s_at_12kbps_arithmetic():
+    """Doc test for the pinned encoder constant — 40 s and 12 kbps are one fact.
+
+    12 kbps = 1 500 B/s; 40 s = 60 000 B = 150 frames x 400 B; the u16 ceiling
+    is 65 535 B, so the cap leaves ~8.4% headroom. 16 kbps would need 80 000 B
+    and 13.108 kbps would sit exactly on the ceiling — neither is shippable.
+    """
+    assert VOICE_ENCODER_KBPS == 12 and VOICE_ENCODER_BPS == 12_000
+    assert VOICE_RECORD_CAP_S == 40
+    bytes_per_sec = VOICE_ENCODER_BPS / 8
+    assert bytes_per_sec == 1_500
+    assert VOICE_RECORD_CAP_S * bytes_per_sec == 60_000 == VOICE_RECORD_CAP_BYTES
+
+    chunks = chunk_voice(b'\x00' * VOICE_RECORD_CAP_BYTES)
+    assert len(chunks) == 150
+    assert all(len(c['frame']) == 400 for c in chunks)
+    assert {c['chunk_total'] for c in chunks} == {150}
+    assert len(chunks) <= 163                          # 400 B frames under the u16 cap
+
+    seconds = VOICE_RECORD_CAP_BYTES * 8 / VOICE_ENCODER_BPS
+    assert seconds == 40.0
+    # ± one 400 B frame of container rounding (400 B = 0.267 s at 12 kbps)
+    assert abs(seconds - 40.0) <= 400 * 8 / VOICE_ENCODER_BPS
+
+    assert VOICE_RECORD_CAP_BYTES <= MAX_SESSION_BYTES
+    margin = (MAX_SESSION_BYTES - VOICE_RECORD_CAP_BYTES) / MAX_SESSION_BYTES
+    assert 0.05 < margin < 0.15                        # 9% of the ceiling, to be exact
+    max_fitting_bps = MAX_SESSION_BYTES * 8 / VOICE_RECORD_CAP_S
+    assert 13_100 < max_fitting_bps < 13_200           # 13 107 bit/s is the true ceiling
+    assert VOICE_ENCODER_BPS < max_fitting_bps         # 12 kbps fits with room
+    assert 16_000 > max_fitting_bps                    # the tempting upgrade does not
+    assert VOICE_RECORD_CAP_S * 16_000 / 8 == 80_000 > MAX_SESSION_BYTES
 

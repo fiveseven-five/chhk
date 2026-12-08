@@ -231,8 +231,31 @@ CODEC_MULAW_8K = 2                # G.711 mu-law, 8 kHz (PSTN fallback)
 VOICE_CODECS = {CODEC_OPUS_16K: 'opus16k', CODEC_MULAW_8K: 'mulaw8k'}
 VOICE_CHUNK_BYTES = 400           # default frame target: fits any relay MTU posture
 VOICE_HEADER_LEN = 4 + 1 + 1 + 1 + 2 + 8   # 17 bytes before the frame
-VOICE_MAX_TOTAL_BYTES = 0xFFFF    # total_bytes is u16 on the wire
+MAX_SESSION_BYTES = 0xFFFF        # total_bytes is u16 on the wire: 1..65535 per session
+VOICE_MAX_TOTAL_BYTES = MAX_SESSION_BYTES  # back-compat alias (same ceiling, one source)
 VOICE_MAX_CHUNKS = 0xFF           # chunk_total is u8 on the wire
+
+# ---------------------------------------------------------- firmware contract
+# These constants describe the NOTIFIER FIRMWARE's encoder recipe, not this
+# repo's code (the MCP tool ships bytes; it does not encode). They are exported
+# here so the wire limits and the recorder limits cannot drift apart, and so
+# the arithmetic that picked 12 kbps is testable in one place.
+#
+# Why 12 kbps and not 16: a session's whole length rides in the u16 total_bytes
+# field, ceiling 65 535 B. 40 s at 16 kbps = 80 000 B — 22% OVER the ceiling,
+# unrecoverable on the wire. 40 s at 13.1 kbps = 65 535 B — exactly the ceiling,
+# zero margin for a padding byte or a container tail. 40 s at 12 kbps = 60 000 B
+# = 150 chunks of 400 B, i.e. 9% headroom under the ceiling and well inside the
+# u8 chunk_total bound (150 <= 163 <= 255). Opus 16 kHz mono at 12 kbps is
+# transparent enough for speech; Apple voice notes are compressed harder still.
+VOICE_ENCODER_KBPS = 12                     # Opus 16 kHz mono, constant bitrate
+VOICE_ENCODER_BPS = VOICE_ENCODER_KBPS * 1000
+VOICE_RECORD_CAP_S = 40                     # firmware PTT_MAX_RECORD_S
+# 40 s * 12 000 bit/s / 8 = 60 000 B == 150 frames of 400 B.
+VOICE_RECORD_CAP_BYTES = VOICE_RECORD_CAP_S * VOICE_ENCODER_BPS // 8
+assert VOICE_RECORD_CAP_BYTES <= MAX_SESSION_BYTES, (
+    'record cap must fit the u16 session ceiling: '
+    f'{VOICE_RECORD_CAP_BYTES} > {MAX_SESSION_BYTES}')
 
 
 def build_voice(session_id, codec, chunk_index, chunk_total, total_bytes, frame_bytes):
@@ -340,9 +363,9 @@ def chunk_voice(data, chunk_bytes=VOICE_CHUNK_BYTES):
         raise ValueError('voice data is empty')
     if not isinstance(chunk_bytes, int) or not (1 <= chunk_bytes <= 1024):
         raise ValueError('chunk_bytes must be 1..1024')
-    if len(data) > VOICE_MAX_TOTAL_BYTES:
-        raise ValueError(f'voice data is {len(data)}B; total_bytes is u16 (max 65535) — '
-                         'split into multiple voice sessions')
+    if len(data) > MAX_SESSION_BYTES:
+        raise ValueError(f'voice data is {len(data)}B; total_bytes is u16 (max '
+                         f'{MAX_SESSION_BYTES}) — split into multiple voice sessions')
     total = (len(data) + chunk_bytes - 1) // chunk_bytes
     if total > VOICE_MAX_CHUNKS:
         raise ValueError(f'voice data needs {total} chunks at {chunk_bytes}B; chunk_total '
@@ -466,3 +489,36 @@ class VoiceAssembler:
         if len(data) != self.total_bytes:
             raise ValueError(f'voice reassembly size {len(data)} != total_bytes {self.total_bytes}')
         return data
+
+
+def is_voice_session_complete(obj, max_bytes=MAX_SESSION_BYTES):
+    """True only if a voice session is fully assembled AND legal on the wire.
+
+    'Complete' alone is not enough: a session whose signed total_bytes exceeds
+    MAX_SESSION_BYTES (65 535, the u16 ceiling) could never have been sealed by
+    build_voice/seal_voice, so it is either a bug or an attack and must never be
+    handed to the player.
+
+    Accepts a VoiceAssembler, its status() dict, or a parsed voice header dict
+    (from parse_voice — such a header is never 'complete' on its own). Returns
+    False for None, wrong types, incomplete sessions, and over-ceiling sessions;
+    never raises — the caller decides whether to NACK or drop.
+    """
+    if isinstance(obj, VoiceAssembler):
+        status = obj.status()
+    elif isinstance(obj, dict):
+        status = obj
+    else:
+        return False
+    if not status or not status.get('complete'):
+        return False
+    total_bytes = status.get('total_bytes')
+    if not isinstance(total_bytes, int) or isinstance(total_bytes, bool):
+        return False
+    if not (1 <= total_bytes <= max_bytes):
+        return False
+    total = status.get('total')
+    if total is not None and (not isinstance(total, int)
+                              or not (1 <= total <= VOICE_MAX_CHUNKS)):
+        return False
+    return True

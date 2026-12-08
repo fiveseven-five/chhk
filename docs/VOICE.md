@@ -1,6 +1,8 @@
 # CHHK Voice Mail — wire format and usage
 
 **Status:** implemented (envelope helpers, MCP `send_voice`, tests). Protocol v0.
+**Record cap:** 40 s per session at the pinned Opus 12 kbps encoder — 150 chunks,
+60 000 B (section 3).
 **Owner:** VOICE-SPEC v0 (`factory/projects/chhk-ship-round/VOICE-SPEC.md`).
 **Key property:** voice changes *nothing* in the crypto layer. A voice chunk is an
 ordinary v1.1 envelope whose payload happens to be audio. It is signed, verified,
@@ -51,25 +53,98 @@ Voice payload (17-byte header + frame):
 | 17 | n | `frame` | this chunk's audio bytes |
 
 Default frame size: **400 bytes** — one Opus 16 kHz mono packet region, chosen to
-fit any relay MTU posture. 400 B × 100 chunks ≈ 12.5 s of audio. The last chunk is
-short; nothing pads it.
+fit any relay MTU posture. At the pinned 12 kbps encoder (section 3) that is
+0.267 s of audio per frame, so a full **40 s** recording is exactly **150 frames
+/ 60 000 B**. The last chunk is short; nothing pads it.
 
 Limits that follow from the wire format:
 
-- `total_bytes` is u16 → **one session ≤ 65 535 bytes** (~20 s of Opus at 400 B
-  chunks; a 16 kHz 16-bit PCM WAV is ~2 s). Longer audio must be split into
-  multiple sessions (new `voice_session_id`).
+- `total_bytes` is u16 → **one session ≤ 65 535 bytes**. At 12 kbps that is
+  43.7 s of audio, i.e. more than the 40 s record cap, so what users feel is the
+  cap and its margin (section 3), not the wire. A 16 kHz 16-bit PCM WAV is ~2 s.
+  Longer audio must be split into multiple sessions (new `voice_session_id`) —
+  the auto-chain path is documented in section 3.
 - `chunk_total` is u8 (≤ 255) and the 400 B default yields ≤ 163 chunks under the
-  65 535-byte cap, so the u16 bound binds first.
+  65 535-byte cap, so the u16 bound binds first; a full 40 s note uses 150.
 - `chunk_bytes` may be 1..1024 in the helper; only 400 is a compatibility claim.
 
-## 3. Python API (`chhk/envelope.py`)
+## 3. Encoder constant and the 40 s record cap
+
+One PTT press records **up to 40 seconds** and sends it as one session. The
+encoder is pinned, because on a u16 wire the bitrate is a protocol decision, not
+a tuning knob:
+
+| Knob | Value | Lives in |
+|---|---|---|
+| encoder | Opus, **16 kHz mono, 12 kbps** CBR | firmware |
+| `PTT_MAX_RECORD_S` | **40** | firmware |
+| frame | 400 B | wire (`VOICE_CHUNK_BYTES`) |
+| chunks for a full note | **150** | 60 000 B ÷ 400 B |
+| bytes for a full note | **60 000 B** | 91.6 % of the u16 ceiling |
+
+Why 12 kbps and not the obvious 16 — `total_bytes` is u16, so a session cannot
+exceed **65 535 B**, and 40 s must fit *that*:
+
+- 40 s at **16 kbps = 80 000 B** — 22 % over the ceiling, unrepresentable. The
+  failure would surface at send time, after the user has spoken: unacceptable.
+- 40 s at **13.107 kbps = 65 535 B** — exactly the ceiling, zero headroom. One
+  Opus container tail byte and the last chunk cannot be sealed.
+- 40 s at **12 kbps = 60 000 B** — 150 frames of 400 B, **5 535 B (8.4 %) under
+  the ceiling** and well inside the u8 `chunk_total` bound (150 ≤ 163 ≤ 255).
+
+Opus at 12 kbps is transparent for speech; Apple's own voice notes compress
+harder still, so this is not a quality compromise — it is the quality the wire
+can carry with margin.
+
+Duration table (12 kbps = 1 500 B/s, 400 B frames; chunk counts round up because
+the last frame is short):
+
+| Hold | Audio bytes | Chunks | % of 65 535 B ceiling |
+|---|---|---|---|
+| 1 s | 1 500 | 4 | 2.3 % |
+| 5 s | 7 500 | 19 | 11.4 % |
+| 10 s | 15 000 | 38 | 22.9 % |
+| 15 s | 22 500 | 57 | 34.3 % |
+| 20 s | 30 000 | 75 | 45.8 % |
+| 30 s | 45 000 | 113 | 68.7 % |
+| **40 s** | **60 000** | **150** | **91.6 %** |
+
+At 12 kbps the u16 ceiling alone would permit 43.7 s; the 40 s cap is a UX and
+firmware bound with 3.7 s of real margin, not the wire running out.
+
+The limit is *visible*: before recording, the firmware shows `0:00 / 0:40` plus
+the chunk budget (150) on the OLED, so the cap is a budget, never a surprise
+truncation. UX copy: "40 seconds, 150 envelopes."
+
+The constants are exported from `chhk/envelope.py` (`VOICE_RECORD_CAP_S`,
+`VOICE_ENCODER_KBPS`, `VOICE_RECORD_CAP_BYTES`, `MAX_SESSION_BYTES`) so the wire
+limits and the recorder limits cannot drift apart, and the arithmetic above is a
+test, not a comment (`test_doc_40s_at_12kbps_arithmetic`). The firmware itself is
+out of scope for this repo.
+
+### 3.1 Extension path: auto-chain (documented, not built)
+
+A future firmware that wants more than 40 s needs **no wire change**. It closes
+the first session and immediately opens a second with a fresh 8-byte
+`voice_session_id`, flagging the link with a `chunk_total=1` "session-link"
+envelope that names the next session id in its frame. The peer assembles and
+plays session 1, follows the link, joins session 2 — every piece is an ordinary
+signed voice envelope, so deployed relays and parsers see nothing new.
+
+Not shipped here: the link payload's exact encoding, a player that auto-continues,
+and any recorder above 40 s. `MAX_SESSION_BYTES` stays 65 535 in every case;
+a true single-session >43.7 s note would need a v1 format with `total_bytes` as
+u32, which would break every deployed parser — hence the chain, not the widening.
+
+## 4. Python API (`chhk/envelope.py`)
 
 ```python
 import os, time
 from chhk.envelope import (build_voice, parse_voice, is_voice, chunk_voice,
                            seal_voice, VoiceAssembler, build_voice_nack,
-                           CODEC_OPUS_16K, VOICE_FLAG)
+                           is_voice_session_complete, CODEC_OPUS_16K,
+                           VOICE_FLAG, MAX_SESSION_BYTES, VOICE_RECORD_CAP_S,
+                           VOICE_ENCODER_KBPS, VOICE_RECORD_CAP_BYTES)
 
 sid = os.urandom(8)
 audio = open("note.opus", "rb").read()
@@ -110,12 +185,18 @@ if is_voice(d):                     # flags bit 0x04 (also accepts raw env/paylo
 - `reassemble()` refuses incomplete sessions and refuses a total length that
   disagrees with the signed header.
 
+Play-side gate: `is_voice_session_complete(asm)` is True only for a fully
+assembled session whose signed `total_bytes` is within `MAX_SESSION_BYTES`
+(65 535). It accepts a `VoiceAssembler` or a `status()` dict, never raises, and
+returns False for incomplete, forged over-ceiling, or non-session input — so a
+caller can play-or-NACK on one boolean instead of hand-checking three fields.
+
 Validation performed by `build_voice` / `parse_voice`: magic, codec ∈ {1,2},
 `0 <= index < total`, `1 <= total <= 255`, `1 <= total_bytes <= 65535`, non-empty
 frame, `len(frame) <= total_bytes`, and for single-chunk sessions
 `len(frame) == total_bytes`.
 
-## 4. Loss and NACK
+## 5. Loss and NACK
 
 Voice has no retransport of its own — it inherits the mesh's. A receiver that has
 a session with holes sends a **CTRL text mail** (ordinary envelope, flags 0) whose
@@ -130,7 +211,7 @@ missing frames (same `session_id`; `chunk_index`/`chunk_total` unchanged). Becau
 the relay dedupes on envelope digest, a resend is a new nonce and therefore a new
 datagram, not a duplicate drop.
 
-## 5. MCP: one call, whole voice mail
+## 6. MCP: one call, whole voice mail
 
 `chhk_mcp.py` exposes:
 
@@ -161,7 +242,7 @@ Example tool call:
  "relay_host": "127.0.0.1", "relay_port": 9000}
 ```
 
-## 6. Relay behavior
+## 7. Relay behavior
 
 No relay changes were required, and the test suite pins that: a live `Relay` with
 an empty keydir, a TOFU key announcement, then six sealed voice chunks — all six
@@ -170,15 +251,15 @@ sent (`test_voice.py::test_live_relay_delivers_every_voice_chunk`).
 
 Operational notes:
 
-- voice is bandwidth-heavy: a 65 KB session is ~164 datagrams; bursts can drop on
-  weak links. That is expected — NACK recovers.
+- voice is bandwidth-heavy: a full 40 s note is 150 datagrams; the 65 KB worst
+  case is ~164. Bursts can drop on weak links — expected, NACK recovers.
 - relay `seen`/`queue_depth` counts chunks, not "messages". Dashboards should not
   read a 100-chunk voice note as 100 texts.
 - expiry is per chunk (`expires_at`); a long recording gets one TTL for all chunks.
 
-## 7. Tests
+## 8. Tests
 
-`chhk/test_voice.py` (26 tests):
+`chhk/test_voice.py` (29 tests):
 
 - build/parse round-trip for both codecs, first/middle/last/single chunk, hex or
   bytes session ids, exact header offsets;
@@ -191,7 +272,15 @@ Operational notes:
 - full session: 9 chunks, distinct digests, reverse-order reassembly equals input;
 - loss: missing [2,5] → `missing()`, NACK text, out-of-order refill;
 - assembler session mismatch and conflicting duplicate;
-- live relay end-to-end (TOFU announce → 6 chunks → reassemble).
+- live relay end-to-end (TOFU announce → 6 chunks → reassemble);
+- **40 s cap**: a full 60 000 B session seals as 150 independently verified
+  chunks, feeds the assembler in shuffled order, and reassembles byte-exact;
+- **over-ceiling**: 65 600 B (164 chunks) is rejected by `chunk_voice` and
+  `build_voice`; a forged "complete" status beyond `MAX_SESSION_BYTES` is
+  refused by `is_voice_session_complete`;
+- **arithmetic doc test**: 12 kbps → 1 500 B/s → 60 000 B → 150 × 400 B →
+  40.0 s, with 16 kbps (80 000 B) and 13.107 kbps (exactly 65 535 B) pinned as
+  not shippable.
 
 Run everything:
 
@@ -203,19 +292,21 @@ env -i HOME=$HOME PATH=/usr/bin:/bin .venv/bin/python chhk/test_rotation.py
 env -i HOME=$HOME PATH=/usr/bin:/bin .venv/bin/python chhk/test_tofu.py
 ```
 
-## 8. Device UX contract (from the spec, for the notifier firmware)
+## 9. Device UX contract (from the spec, for the notifier firmware)
 
-- PTT hold = record (MAX9814 amp + electret mic); release = send as signed voice
-  mail. No streaming, no call setup: the gesture and the NAME meet.
+- PTT hold = record (MAX9814 amp + electret mic), capped at **40 s** = 150
+  envelopes; release = send as signed voice mail. No streaming, no call setup:
+  the gesture and the NAME meet.
 - OLED: a voice item is the 3×9 column at **5 cells** (between reading 2 and
   sending 7) plus a speaker glyph row.
 - playback: tap a voice item; reassembly is done by the recipient node, not the
   relay.
 
-## 9. Non-goals / open items
+## 10. Non-goals / open items
 
 - no Opus encoder in this repo: the MCP tool ships bytes, the caller encodes;
 - no cross-session interleaving: one `session_id` per utterance;
 - no partial-playback streaming: reassemble, then play;
-- `total_bytes` u16 caps a session at ~20 s of Opus — longer notes split into
-  sessions (documented above), or a v1 format moves the length to u32.
+- `total_bytes` u16 caps a session at 43.7 s of Opus at 12 kbps — the 40 s
+  record cap sits under it (section 3); longer notes split into sessions via the
+  documented auto-chain path, or a v1 format moves the length to u32.
