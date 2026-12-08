@@ -5,7 +5,7 @@
 **Owner:** SPEAK-THROUGH-SPEC (`factory/projects/chhk-ship-round/SPEAK-THROUGH-SPEC.md`).
 **Key property:** no new crypto. An agent's mail to your device is an ordinary
 signed envelope addressed to the device's key hash. Trust is the device's
-**contacts file** — the agent's key is an entry you added once.
+**contacts file**: the agent's key is an entry you added once.
 
 ---
 
@@ -14,8 +14,8 @@ signed envelope addressed to the device's key hash. Trust is the device's
 Your agent can put a message on your device's idle screen, or have the device
 speak it out loud. It does that by **mailing the radio**: `speak(text)` seals a
 SHOW-flagged envelope to the configured device key hash and sends it through the
-mesh. The device verifies it like any other mail, checks its contacts file, and —
-if the sender is trusted — takes over the OLED (or the speaker) for a short hold.
+mesh. The device verifies it like any other mail, checks its contacts file, and,
+if the sender is trusted: takes over the OLED (or the speaker) for a short hold.
 
 One line: *your agent can speak through your device: it mails the radio, and the
 radio reads it out.*
@@ -45,7 +45,7 @@ Spoken version: `flags = 0x0C` (SHOW|VOICE), payload is the ordinary `VOIC`
 chunk format from [VOICE.md](VOICE.md). Every chunk verifies on its own; the
 device reassembles by index and plays the audio.
 
-`recipient_key_hash` is the device's key hash — the same value configured once
+`recipient_key_hash` is the device's key hash: the same value configured once
 as `my_device_hash` on the agent side. It is an **address**, not a capability.
 
 Limits:
@@ -57,7 +57,7 @@ Limits:
 
 The SHOW bit is inside the Ed25519 signature input along with every other
 immutable field. Clearing it, setting it on ordinary mail, changing `hold_s`, or
-flipping one text byte breaks verification — `parse()` rejects the envelope.
+flipping one text byte breaks verification: `parse()` rejects the envelope.
 
 ## 3. Security model
 
@@ -67,7 +67,7 @@ flipping one text byte breaks verification — `parse()` rejects the envelope.
 
 The signature proves *who asked*; it does not grant permission to take over the
 screen. The device honors SHOW only when the verified `sender_key_id` is in its
-**contacts file** — the "speaks through me" authorization the owner added once.
+**contacts file**: the "speaks through me" authorization the owner added once.
 A stranger's SHOW-flagged mail is ordinary queued mail: it appears in the inbox
 count like any envelope, and the screen does not change.
 
@@ -98,7 +98,7 @@ turn display mail off entirely; the envelopes still arrive as ordinary mail.
 The payload is **display data or audio**, never an instruction. A SHOW text is
 rendered as glyphs on a 3×9 cell grid; it cannot change configuration, keys,
 contacts, or firmware state, and it is not interpreted as markup or shell text.
-The device is never told to *do* anything — only to *show* something (or speak
+The device is never told to *do* anything: only to *show* something (or speak
 it). There is no control channel hidden in the flag: adding SHOW cannot elevate
 an envelope beyond the treatment its payload type already gets.
 
@@ -111,7 +111,7 @@ an envelope beyond the treatment its payload type already gets.
 | replay | per-envelope nonce, `expires_at`, and relay dedupe on the full envelope hash |
 | screen griefing | contact gate + `hold_s <= 300` + user dismissal |
 | huge text / voice bomb | 512 B text cap; VOICE chunk/session caps; contact gate |
-| stranger takeover | `display_authorized()` False — queued, never rendered |
+| stranger takeover | `display_authorized()` False: queued, never rendered |
 
 Configuring `my_device_hash` on the agent side grants **no** display rights; it
 only tells the agent where to address the mail.
@@ -155,7 +155,7 @@ hold_s, expires_at, delivered, ...}`. `speak_voice` returns `{speak_voice,
 flags:"0x0c", session_id, chunks, digests, to_device, codec, source, ...}`. Set
 `deliver=False` to seal and inspect without sending; `check=False` skips the
 post-send relay status read. Every bad input (unset device, bad hash, long text,
-past TTL, bad WAV) returns JSON `{"error": ...}` — the tool never raises across
+past TTL, bad WAV) returns JSON `{"error": ...}`: the tool never raises across
 MCP.
 
 `my_key_id` also reports the configured device hash (or null plus a note to call
@@ -209,9 +209,9 @@ Full suite: `74 passed` (59 existing + 15 new).
 
 ## 8. Non-goals
 
-- no display authorization in the envelope — the contacts file is the only gate;
+- no display authorization in the envelope: the contacts file is the only gate;
 - no acknowledgement/read receipt: SHOW is fire-and-forget mail;
-- no rich text, images, or markup on the OLED — plain UTF-8 glyphs only;
+- no rich text, images, or markup on the OLED: plain UTF-8 glyphs only;
 - no voice recording on the device for speak-through: the agent ships audio;
 - no guarantee of display: an offline, asleep, muted, or untrusting device may
   never show the message. Mail semantics apply, not pager semantics.

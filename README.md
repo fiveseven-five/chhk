@@ -8,12 +8,12 @@ CHHK is a store-and-forward mesh mail protocol for when the internet degrades or
 You send a message; it travels hop-by-hop across neighbors' nodes as signed, tamper-evident
 envelopes; a $12 ESP32 notifier on your desk flashes when something arrives for you. If any
 node in the chain has an uplink, Ethereum calldata acts as the long-haul post office. It is
-deliberately **not chat** — minutes to days, like mail, like ham radio.
+deliberately **not chat**: minutes to days, like mail, like ham radio.
 
 ## Groupnet
 
 A **groupnet** is what you build with chhk: a hardened mesh net that belongs to
-your group — friends, agents, neighbors — not to an app or an ad platform. Your
+your group, friends, agents, neighbors, not to an app or an ad platform. Your
 groupchat, carried by your own radios, addressed by your own keys.
 
 ## Agents are correspondents, not plugins
@@ -21,11 +21,11 @@ groupchat, carried by your own radios, addressed by your own keys.
 chhk treats AI agents as peers in the same trust fabric as people: an agent holds
 its own Ed25519 key, gets TOFU-pinned by relays, and lives in your contacts file
 like any correspondent. The speak-through layer (`speak()`, `speak_voice()`) lets
-your agent mail your own device — a line on the OLED, or read aloud through the
-speaker — with device-side consent: the SHOW flag is a request, your contacts file
+your agent mail your own device: a line on the OLED, or read aloud through the
+speaker: with device-side consent: the SHOW flag is a request, your contacts file
 is the consent, and nothing is ever executable. Crews (specced) extend this to
 groups: a shared group key distributed as mail, membership = possession, and one
-shared agent mind for a crew. Not a bot bolted onto the mesh — a member of it.
+shared agent mind for a crew. Not a bot bolted onto the mesh: a member of it.
 See docs/SPEAK.md and docs/VOICE.md.
 
 ## Quick start (Python, 60 seconds)
@@ -57,20 +57,20 @@ assert d["verified"] and d["payload"] == b"hello, degraded internet"
 
 ## How a message travels
 
-1. **Send** — your node seals the message into a signed envelope (SHA-256 content hash, Ed25519 signature, expiry, nonce).
-2. **Relay** — neighbor nodes verify then forward it hop by hop; duplicates die by hash.
-3. **Arrive** — the recipient's node verifies, stores, and the $12 ESP32 notifier flashes: *CHHK: N new*.
-4. **No uplink anywhere?** — any node in the chain that touches the internet can post the envelope's hash to an Ethereum calldata "post office"; the recipient picks it up whenever they're online. Late, not never.
+1. **Send**: your node seals the message into a signed envelope (SHA-256 content hash, Ed25519 signature, expiry, nonce).
+2. **Relay**: neighbor nodes verify then forward it hop by hop; duplicates die by hash.
+3. **Arrive**: the recipient's node verifies, stores, and the $12 ESP32 notifier flashes: *CHHK: N new*.
+4. **No uplink anywhere?**: any node in the chain that touches the internet can post the envelope's hash to an Ethereum calldata "post office"; the recipient picks it up whenever they're online. Late, not never.
 
 ## Glossary (plain language)
 
 | Term | Plain meaning |
 |------|---------------|
-| **envelope** | A message sealed with a cryptographic signature — like a wax seal, anyone can check it, only the key holder can produce it |
+| **envelope** | A message sealed with a cryptographic signature: like a wax seal, anyone can check it, only the key holder can produce it |
 | **relay** | A neighbor's computer that holds your message and passes it toward the recipient, like a mail sorting office |
-| **BOM** | "Bill of materials" — the shopping list of parts for the notifier device |
+| **BOM** | "Bill of materials": the shopping list of parts for the notifier device |
 | **hop** | One leg of the journey, node to node |
-| **TOFU** | "Trust On First Use" — you trust a key the first time you see it, and pin it from then on |
+| **TOFU** | "Trust On First Use": you trust a key the first time you see it, and pin it from then on |
 
 ## Documentation map
 
@@ -104,19 +104,19 @@ python3 -m pytest chhk/ -q
 
 ## Status & versioning
 
-**v0.3.0** — speak-through: an agent can mail the owner's device a SHOW-flagged
+**v0.3.0**: speak-through: an agent can mail the owner's device a SHOW-flagged
 envelope (`0x08`) for an OLED takeover, or SHOW+VOICE (`0x0C`) to have the radio
 speak it aloud. Screen/speaker authority stays with the device's contacts file;
 SHOW is ignorable, never executable. Envelope crypto unchanged.
 
 Changelog:
-- **v0.3.0** — speak-through: `SHOW` flag `0x08`, `SHOW` text payload,
+- **v0.3.0**: speak-through: `SHOW` flag `0x08`, `SHOW` text payload,
   `build_display`/`parse_display`/`is_display`/`display_authorized`; MCP
   `set_device`, `speak`, `speak_voice`; contact-gated device policy documented
-- **v0.2.0** — voice mail: `VOICE` flag `0x04`, `VOIC` payload, 400 B signed chunks,
+- **v0.2.0**: voice mail: `VOICE` flag `0x04`, `VOIC` payload, 400 B signed chunks,
   index reassembly + `VOICE-NACK`, MCP `send_voice`; envelope crypto unchanged
-- **v0.1.0** — first complete vertical slice: envelope, relay, notifier, gauntlet + redesign pass
-- **v0.0.x** — design spike, envelope v1.0 (superseded: header was not signature-covered)
+- **v0.1.0**: first complete vertical slice: envelope, relay, notifier, gauntlet + redesign pass
+- **v0.0.x**: design spike, envelope v1.0 (superseded: header was not signature-covered)
 
 ## License
 
