@@ -1,0 +1,65 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Color Study — Three Directions</title>
+<style>
+ :root { --ink:#1a1a1a; --paper:#faf8f5; --accent:#0a6b5d; --muted:#6b6b6b; --line:#e5e0d8; }
+ * { margin:0; padding:0; box-sizing:border-box; }
+ body { font:15px/1.6 -apple-system,sans-serif; color:var(--ink); background:var(--paper); max-width:1080px; margin:0 auto; padding:48px 28px 64px; }
+ h1 { font-size:38px; letter-spacing:-0.03em; margin:8px 0 4px; }
+ h2 { font-size:22px; margin:40px 0 6px; }
+ .kicker { font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); }
+ .quote { font-style:italic; font-family:Georgia,serif; color:var(--muted); font-size:16px; margin:4px 0 10px; }
+ .swb { width:56px; height:40px; border-radius:6px; border:1px solid rgba(0,0,0,.1); display:inline-block; margin-right:6px; }
+ .row { display:flex; gap:24px; align-items:flex-start; margin:14px 0; flex-wrap:wrap; }
+ .col { flex:1; min-width:300px; }
+ .col h3 { font-size:15px; margin:0 0 6px; }
+ .spec { border:1px solid var(--line); border-radius:10px; padding:10px; margin:8px 0; background:#fff; }
+ .spec img { max-width:100%; height:auto; display:block; }
+ .note { font-size:12.5px; color:var(--muted); }
+ .win { color:var(--accent); font-weight:600; }
+ p { margin:8px 0; max-width:70ch; }
+ table { border-collapse:collapse; width:100%; font-size:13px; margin:10px 0; }
+ th,td { padding:6px 10px; border:1px solid var(--line); text-align:left; }
+ th { font-size:10.5px; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); }
+</style></head><body>
+<div class="kicker">Color study wave · 3 directions · operator framing verbatim · 2026-12-07</div>
+<h1>The Color Study</h1>
+<p class="note">Every direction: tokens.json + WCAG contrast table + palette.md citing your phrasing + two recolored specimens (CHHK lockup, Smoke badge) + dark variants. Machine-verified: D1 88 pairs (51 AAA/37 AA/0 fail), D2 290 checks exit 0, D3 528 checks 0 failures.</p>
+
+<h2>D1 · Joyous Brutalism</h2>
+<div class="quote">"joyous brutalism -- poppy vibrant colors, flat design, brutalist"</div>
+<div class="swb" style="background:#FFFDF4" title="#FFFDF4"></div><div class="swb" style="background:#111111" title="#111111"></div><div class="swb" style="background:#FF2E88" title="#FF2E88"></div><div class="swb" style="background:#1F3BFF" title="#1F3BFF"></div><div class="swb" style="background:#C8FF3D" title="#C8FF3D"></div>
+<div class="note">CHALK · INK · SHOUT (magenta) · VOLT (electric blue) · LIME — three max-chroma fills, one fill per shape, ink as mass. Amber reconciled by absence: no warm token exists; the event stays a single amber mark at 10.24:1 on ink.</div>
+<div class="row">
+ <div class="col"><h3>CHHK lockup</h3><div class="spec"><img src="/site/color/d1/specimens_chhk-lockup-light.svg"></div><div class="spec"><img src="/site/color/d1/specimens_chhk-lockup-dark.svg"></div></div>
+ <div class="col"><h3>Smoke badge</h3><div class="spec"><img src="/site/color/d1/specimens_smoke-badge-light.svg"></div><div class="spec"><img src="/site/color/d1/specimens_smoke-badge-dark.svg"></div></div>
+</div>
+
+<h2>D2 · Spark</h2>
+<div class="quote">"Spark-- earth tones plus hi-vis emergency color pop. The color pop is the spark of inspiration to bring us back into the physical world but also doubles as a high-vis emergency note because this system is also built for that too"</div>
+<div class="swb" style="background:#EFE3D0" title="#EFE3D0"></div><div class="swb" style="background:#211C16" title="#211C16"></div><div class="swb" style="background:#8E5232" title="#8E5232"></div><div class="swb" style="background:#4E5A4E" title="#4E5A4E"></div><div class="swb" style="background:#D8FF00" title="#D8FF00"></div>
+<div class="note">sand · loam · clay · moss · <b>spark #D8FF00</b> (C* 98.5 fluorescent). The dual meaning resolved as ONE instruction: the pop is a MATERIAL (tape/webbing) obeying an area law, not a tint ladder — rationed 3–15% of surface (measured: lockup 3.50%, badge 9.45%). Spark and amber are DIFFERENTIATED by area law: spark is areal/permanent/identity (one band), amber is punctate/transient/state (one dot, ≤0.15%). Spark is luminance-blind by design (1.10:1 on sand) — ships with a sewn-against-loam or fluorescent-spot-ink ruling (14.67:1 against loam).</div>
+<div class="row">
+ <div class="col"><h3>CHHK lockup</h3><div class="spec"><img src="/site/color/d2/chhk-lockup-spark-light.svg"></div><div class="spec"><img src="/site/color/d2/chhk-lockup-spark-dark.svg"></div></div>
+ <div class="col"><h3>Smoke badge (BEACON)</h3><div class="spec"><img src="/site/color/d2/smoke-badge-beacon-spark-light.svg"></div><div class="spec"><img src="/site/color/d2/smoke-badge-beacon-spark-dark.svg"></div></div>
+</div>
+
+<h2>D3 · Reconnect</h2>
+<div class="quote">"reconnect with the physical world-- earth colors, with a bright accent"</div>
+<div class="swb" style="background:#E9E1D0" title="#E9E1D0"></div><div class="swb" style="background:#AF6C4A" title="#AF6C4A"></div><div class="swb" style="background:#55663C" title="#55663C"></div><div class="swb" style="background:#3B2C22" title="#3B2C22"></div><div class="swb" style="background:#1A1512" title="#1A1512"></div><div class="swb" style="background:#2C6CE0" title="#2C6CE0"></div>
+<div class="note">bone · clay · moss · bark · loam + <b>cobalt #2C6CE0</b> — "a mineral pigment that is still earth." Cobalt is the only chroma clearing 3:1 on both grounds (3.73 pale / 3.98 dark) at one lightness; exactly one occurrence per specimen, never a glyph (a rim notch in the lockups, the last charge dot in badges, repositioned so its neighbors clear). Amber appears zero times — the accent replaces it without spending the event channel.</div>
+<div class="row">
+ <div class="col"><h3>CHHK lockup</h3><div class="spec"><img src="/site/color/d3/specimen-chhk-lockup-light.svg"></div><div class="spec"><img src="/site/color/d3/specimen-chhk-lockup-dark.svg"></div></div>
+ <div class="col"><h3>Smoke badge</h3><div class="spec"><img src="/site/color/d3/specimen-smoke-badge-light.svg"></div><div class="spec"><img src="/site/color/d3/specimen-smoke-badge-dark.svg"></div></div>
+</div>
+
+<h2>The comparison</h2>
+<table>
+<tr><th></th><th>D1 Joyous Brutalism</th><th>D2 Spark</th><th>D3 Reconnect</th></tr>
+<tr><td>Register</td><td>Loud, flat, urban</td><td>Grounded + voltage</td><td>Quiet, natural, mineral</td></tr>
+<tr><td>Chroma strategy</td><td>3 max-chroma fills</td><td>1 fluorescent, area-rationed</td><td>1 cobalt accent, ≤1 occurrence</td></tr>
+<tr><td>Amber event</td><td>Kept (absence of warm tokens)</td><td>Differentiated by area law</td><td>Replaced by cobalt (0 amber uses)</td></tr>
+<tr><td>Darkest risk</td><td>Shout on chalk 3.2:1 (large only)</td><td>Spark on sand 1.10 (ruled, by design)</td><td>Near-dark seams 1.35–2.14 (forbidden pairs documented)</td></tr>
+<tr><td>Verification</td><td class="win">88 pairs, 0 fail</td><td class="win">290 checks, exit 0</td><td class="win">528 checks, 0 fail</td></tr>
+<tr><td>Best fit</td><td>Marketing surfaces, launch moments</td><td class="win">The physical device + field story</td><td>Long-lived surfaces, reading, mail UI</td></tr>
+</table>
+<p class="note">D2's solve is the most interesting design move of the wave: it doesn't pick a color, it picks an area LAW — which is exactly how hi-vis works in the physical world (coverage ratio, ANSI 107). D3's cobalt notch is the cleanest event-channel solution. D1 is the most fun and the least durable.</p>
+</body></html>

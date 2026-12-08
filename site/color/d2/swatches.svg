@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="420" viewBox="0 0 1240 420" role="img" aria-label="SPARK palette, light and dark" data-palette="SPARK">
+<rect width="1240" height="238" fill="#EFE3D0"/>
+<text x="32" y="36" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="0.16em" fill="#211C16">SPARK — 10 TOKENS, TWO SCHEMES</text>
+<text x="32" y="56" font-family="SFMono-Regular,Menlo,monospace" font-size="10" fill="#63543F">core five: sand · loam · clay · moss · spark    spark = hi-vis, spot only, 3–15% of surface, once</text>
+<text x="32" y="82" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="0.14em" fill="#211C16">LIGHT SCHEME — FIELD #EFE3D0</text>
+<rect x="32" y="96" width="104" height="84" fill="#EFE3D0" stroke="#211C16" stroke-width="1" data-token="sand"/>
+<text x="40" y="154" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#211C16">sand</text>
+<text x="40" y="168" font-family="SFMono-Regular,Menlo,monospace" font-size="10" fill="#211C16">#EFE3D0</text>
+<rect x="148" y="96" width="104" height="84" fill="#E2D1B6" stroke="#211C16" stroke-width="1" data-token="sand-2"/>
+<text x="156" y="154" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#211C16">sand-2</text>
+<text x="156" y="168" font-family="SFMono-Regular,Menlo,monospace" font-size="10" fill="#211C16">#E2D1B6</text>
+<rect x="264" y="96" width="104" height="84" fill="#211C16" stroke="#211C16" stroke-width="1" data-token="loam"/>
+<text x="272" y="154" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#EFE3D0">loam</text>
+<text x="272" y="168" font-family="SFMono-Regular,Menlo,monospace" font-size="10" fill="#EFE3D0">#211C16</text>
+<rect x="380" y="96" width="104" height="84" fill="#63543F" stroke="#211C16" stroke-width="1" data-token="ink-soft"/>
+<text x="388" y="154" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#EFE3D0">ink-soft</text>
+<text x="388" y="168" font-family="SFMono-Regular,Menlo,monospace" font-size="10" fill="#EFE3D0">#63543F</text>
+<rect x="496" y="96" width="104" height="84" fill="#8E5232" stroke="#211C16" stroke-width="1" data-token="clay"/>
+<text x="504" y="154" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#EFE3D0">clay</text>
+<text x="504" y="168" font-family="SFMono-Regular,Menlo,monospace" font-size="10" fill="#EFE3D0">#8E5232</text>
+<rect x="612" y="96" width="104" height="84" fill="#4E5A4E" stroke="#211C16" stroke-width="1" data-token="moss"/>
+<text x="620" y="154" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#EFE3D0">moss</text>
+<text x="620" y="168" font-family="SFMono-Regular,Menlo,monospace" font-size="10" fill="#EFE3D0">#4E5A4E</text>
+<rect x="728" y="96" width="104" height="84" fill="#D8FF00" stroke="#211C16" stroke-width="1" data-token="spark"/>
+<text x="736" y="154" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#211C16">spark</text>
+<text x="736" y="168" font-family="SFMono-Regular,Menlo,monospace" font-size="10" fill="#211C16">#D8FF00</text>
+<rect x="844" y="96" width="104" height="84" fill="#4E5C00" stroke="#211C16" stroke-width="1" data-token="spark-ink"/>
+<text x="852" y="154" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#EFE3D0">spark-ink</text>
+<text x="852" y="168" font-family="SFMono-Regular,Menlo,monospace" font-size="10" fill="#EFE3D0">#4E5C00</text>
+<rect x="960" y="96" width="104" height="84" fill="#FFB020" stroke="#211C16" stroke-width="1" data-token="amber"/>
+<text x="968" y="154" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#211C16">amber</text>
+<text x="968" y="168" font-family="SFMono-Regular,Menlo,monospace" font-size="10" fill="#211C16">#FFB020</text>
+<rect x="1076" y="96" width="104" height="84" fill="#7A5512" stroke="#211C16" stroke-width="1" data-token="amber-ink"/>
+<text x="1084" y="154" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#EFE3D0">amber-ink</text>
+<text x="1084" y="168" font-family="SFMono-Regular,Menlo,monospace" font-size="10" fill="#EFE3D0">#7A5512</text>
+<rect x="0" y="238" width="1240" height="182" fill="#211C16"/>
+<text x="32" y="274" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="0.14em" fill="#EFE3D0">DARK SCHEME — FIELD #211C16</text>
+<text x="32" y="278" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="0.14em" fill="#EFE3D0"></text>
+<rect x="32" y="292" width="104" height="84" fill="#211C16" stroke="#EFE3D0" stroke-width="1" data-token="sand"/>
+<text x="40" y="350" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#EFE3D0">sand</text>
+<text x="40" y="364" font-family="SFMono-Regular,Menlo,monospace" font-size="10" fill="#EFE3D0">#211C16</text>
+<rect x="148" y="292" width="104" height="84" fill="#352E26" stroke="#EFE3D0" stroke-width="1" data-token="sand-2"/>
+<text x="156" y="350" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#EFE3D0">sand-2</text>
+<text x="156" y="364" font-family="SFMono-Regular,Menlo,monospace" font-size="10" fill="#EFE3D0">#352E26</text>
+<rect x="264" y="292" width="104" height="84" fill="#EFE3D0" stroke="#EFE3D0" stroke-width="1" data-token="loam"/>
+<text x="272" y="350" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#211C16">loam</text>
+<text x="272" y="364" font-family="SFMono-Regular,Menlo,monospace" font-size="10" fill="#211C16">#EFE3D0</text>
+<rect x="380" y="292" width="104" height="84" fill="#B9AA95" stroke="#EFE3D0" stroke-width="1" data-token="ink-soft"/>
+<text x="388" y="350" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#211C16">ink-soft</text>
+<text x="388" y="364" font-family="SFMono-Regular,Menlo,monospace" font-size="10" fill="#211C16">#B9AA95</text>
+<rect x="496" y="292" width="104" height="84" fill="#D09272" stroke="#EFE3D0" stroke-width="1" data-token="clay"/>
+<text x="504" y="350" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#211C16">clay</text>
+<text x="504" y="364" font-family="SFMono-Regular,Menlo,monospace" font-size="10" fill="#211C16">#D09272</text>
+<rect x="612" y="292" width="104" height="84" fill="#A0AC9E" stroke="#EFE3D0" stroke-width="1" data-token="moss"/>
+<text x="620" y="350" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#211C16">moss</text>
+<text x="620" y="364" font-family="SFMono-Regular,Menlo,monospace" font-size="10" fill="#211C16">#A0AC9E</text>
+<rect x="728" y="292" width="104" height="84" fill="#D8FF00" stroke="#EFE3D0" stroke-width="1" data-token="spark"/>
+<text x="736" y="350" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#211C16">spark</text>
+<text x="736" y="364" font-family="SFMono-Regular,Menlo,monospace" font-size="10" fill="#211C16">#D8FF00</text>
+<rect x="844" y="292" width="104" height="84" fill="#D8FF00" stroke="#EFE3D0" stroke-width="1" data-token="spark-ink"/>
+<text x="852" y="350" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#211C16">spark-ink</text>
+<text x="852" y="364" font-family="SFMono-Regular,Menlo,monospace" font-size="10" fill="#211C16">#D8FF00</text>
+<rect x="960" y="292" width="104" height="84" fill="#FFB020" stroke="#EFE3D0" stroke-width="1" data-token="amber"/>
+<text x="968" y="350" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#211C16">amber</text>
+<text x="968" y="364" font-family="SFMono-Regular,Menlo,monospace" font-size="10" fill="#211C16">#FFB020</text>
+<rect x="1076" y="292" width="104" height="84" fill="#FFB020" stroke="#EFE3D0" stroke-width="1" data-token="amber-ink"/>
+<text x="1084" y="350" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#211C16">amber-ink</text>
+<text x="1084" y="364" font-family="SFMono-Regular,Menlo,monospace" font-size="10" fill="#211C16">#FFB020</text>
+<text x="32" y="404" font-family="SFMono-Regular,Menlo,monospace" font-size="9" fill="#B9AA95">dark: spark-ink and amber-ink resolve to their base values (14.67 / 9.24 on loam) - the darkened relatives have no job on a dark ground</text>
+<text x="32" y="212" font-family="SFMono-Regular,Menlo,monospace" font-size="9" fill="#63543F">light: spark is spot-only. spark-ink #4E5C00 is the type-safe relative (5.80 on sand) and is NOT hi-vis</text>
+</svg>

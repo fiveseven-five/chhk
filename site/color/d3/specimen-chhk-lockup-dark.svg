@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="160" viewBox="0 0 960 300" role="img" aria-label="CHHK RIM TRANSMITS lockup — reconnect, dark" aria-roledescription="color specimen" data-concept="c1" data-seed="1017" data-form="lockup" data-mark-h="173.72" data-cap="143.4" data-strip-dot="33.7" data-strip-width="559" data-tier="full" data-palette="reconnect" data-scheme="dark" data-accent-count="1" data-variant="dark">
+  <title>CHHK — RIM TRANSMITS, lockup</title>
+  <rect width="960" height="300" fill="#141110" data-role="ground"/>
+  <g transform="translate(92.13 63.14)">
+  <g fill="none" stroke="#DED4C0" data-role="rim" stroke-width="19" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="2">
+    <path d="M 121.16 20.36 L 128.86 20.36 A 24.5 24.5 0 0 1 147.83 29.35" class="rim-mark" data-sym="-"/>
+    <path d="M 152.37 37.96 A 24.5 24.5 0 0 1 153.36 44.86 L 153.36 47.66" class="rim-mark" data-sym="."/>
+    <path d="M 153.36 57.46 L 153.36 86.86" class="rim-mark" data-sym="-"/>
+    <path d="M 153.36 96.66 L 153.36 106.46" class="rim-mark" data-sym="." stroke="#2E6FDE" data-role="accent" data-order="1"/>
+    <path d="M 152.37 135.76 A 24.5 24.5 0 0 1 147.83 144.37" class="rim-mark" data-sym="."/>
+    <path d="M 140.29 150.53 A 24.5 24.5 0 0 1 130.95 153.27" class="rim-mark" data-sym="."/>
+    <path d="M 121.16 153.36 L 111.36 153.36" class="rim-mark" data-sym="."/>
+    <path d="M 101.56 153.36 L 91.76 153.36" class="rim-mark" data-sym="."/>
+    <path d="M 62.36 153.36 L 52.56 153.36" class="rim-mark" data-sym="."/>
+    <path d="M 42.77 153.27 A 24.5 24.5 0 0 1 33.43 150.53" class="rim-mark" data-sym="."/>
+    <path d="M 25.89 144.37 A 24.5 24.5 0 0 1 21.35 135.76" class="rim-mark" data-sym="."/>
+    <path d="M 20.36 126.06 L 20.36 116.26" class="rim-mark" data-sym="."/>
+    <path d="M 20.36 86.86 L 20.36 57.46" class="rim-mark" data-sym="-"/>
+    <path d="M 20.36 47.66 L 20.36 44.86 A 24.5 24.5 0 0 1 21.35 37.96" class="rim-mark" data-sym="."/>
+    <path d="M 25.89 29.35 A 24.5 24.5 0 0 1 44.86 20.36 L 52.56 20.36" class="rim-mark" data-sym="-"/>
+  </g>
+  </g>
+  <text x="298.01" y="221.7" font-family="Helvetica, Arial, sans-serif" font-weight="800" font-size="200" letter-spacing="-0.02em" textLength="559" lengthAdjust="spacingAndGlyphs" fill="#DED4C0" data-tier="T1-mark" data-wordmark="helvetica-800-proxy">CHHK</text>
+  <rect x="298.01" y="243.7" width="39" height="33.7" fill="#DED4C0" class="strip-mark"/>
+  <rect x="350.01" y="243.7" width="13" height="33.7" fill="#DED4C0" class="strip-mark"/>
+  <rect x="376.01" y="243.7" width="39" height="33.7" fill="#DED4C0" class="strip-mark"/>
+  <rect x="428.01" y="243.7" width="13" height="33.7" fill="#DED4C0" class="strip-mark"/>
+  <rect x="480.01" y="243.7" width="13" height="33.7" fill="#DED4C0" class="strip-mark"/>
+  <rect x="506.01" y="243.7" width="13" height="33.7" fill="#DED4C0" class="strip-mark"/>
+  <rect x="532.01" y="243.7" width="13" height="33.7" fill="#DED4C0" class="strip-mark"/>
+  <rect x="558.01" y="243.7" width="13" height="33.7" fill="#DED4C0" class="strip-mark"/>
+  <rect x="610.01" y="243.7" width="13" height="33.7" fill="#DED4C0" class="strip-mark"/>
+  <rect x="636.01" y="243.7" width="13" height="33.7" fill="#DED4C0" class="strip-mark"/>
+  <rect x="662.01" y="243.7" width="13" height="33.7" fill="#DED4C0" class="strip-mark"/>
+  <rect x="688.01" y="243.7" width="13" height="33.7" fill="#DED4C0" class="strip-mark"/>
+  <rect x="740.01" y="243.7" width="39" height="33.7" fill="#DED4C0" class="strip-mark"/>
+  <rect x="792.01" y="243.7" width="13" height="33.7" fill="#DED4C0" class="strip-mark"/>
+  <rect x="818.01" y="243.7" width="39" height="33.7" fill="#DED4C0" class="strip-mark"/>
+</svg>
