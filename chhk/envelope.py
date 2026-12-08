@@ -221,7 +221,7 @@ def parse_key_transition(env):
 # Nothing in the crypto layer changes: flags bit 0x04 marks the envelope VOICE,
 # and the payload is self-describing:
 #   b'VOIC' | codec u8 | chunk_index u8 | chunk_total u8 | total_bytes u16 BE
-#   | voice_session_id (8B) | frame bytes
+#   | voice_session_id (8B) | frame bytes (1..1024; one datagram per chunk)
 # Each chunk is FIRST-CLASS signed mail: it verifies on its own, dedupes on its own
 # content hash, and may arrive in any order. Reassembly is by chunk_index.
 VOICE_FLAG = 0x04                 # envelope header flags bit: payload is voice
@@ -230,6 +230,7 @@ CODEC_OPUS_16K = 1                # Opus, 16 kHz mono (the device default)
 CODEC_MULAW_8K = 2                # G.711 mu-law, 8 kHz (PSTN fallback)
 VOICE_CODECS = {CODEC_OPUS_16K: 'opus16k', CODEC_MULAW_8K: 'mulaw8k'}
 VOICE_CHUNK_BYTES = 400           # default frame target: fits any relay MTU posture
+VOICE_MAX_FRAME_BYTES = 1024      # a frame must share one UDP datagram with the header
 VOICE_HEADER_LEN = 4 + 1 + 1 + 1 + 2 + 8   # 17 bytes before the frame
 MAX_SESSION_BYTES = 0xFFFF        # total_bytes is u16 on the wire: 1..65535 per session
 VOICE_MAX_TOTAL_BYTES = MAX_SESSION_BYTES  # back-compat alias (same ceiling, one source)
@@ -287,6 +288,9 @@ def build_voice(session_id, codec, chunk_index, chunk_total, total_bytes, frame_
         raise ValueError('voice total_bytes must be 1..65535 (split longer audio into sessions)')
     if not isinstance(frame_bytes, (bytes, bytearray)) or len(frame_bytes) == 0:
         raise ValueError('voice frame must be non-empty bytes')
+    if len(frame_bytes) > VOICE_MAX_FRAME_BYTES:
+        raise ValueError(f'voice frame is {len(frame_bytes)}B; a chunk must fit one datagram '
+                         f'(max {VOICE_MAX_FRAME_BYTES}B) — split into more chunks')
     if len(frame_bytes) > total_bytes:
         raise ValueError('voice frame longer than total_bytes')
     if chunk_total == 1 and len(frame_bytes) != total_bytes:
@@ -322,6 +326,9 @@ def parse_voice(payload):
     frame = payload[VOICE_HEADER_LEN:]
     if not frame:
         raise ValueError('voice frame empty')
+    if len(frame) > VOICE_MAX_FRAME_BYTES:
+        raise ValueError(f'voice frame is {len(frame)}B; a chunk must fit one datagram '
+                         f'(max {VOICE_MAX_FRAME_BYTES}B)')
     if len(frame) > total_bytes:
         raise ValueError('voice frame longer than total_bytes')
     if chunk_total == 1 and len(frame) != total_bytes:
@@ -415,7 +422,9 @@ def build_voice_nack(session_id, missing, chunk_total=None):
     missing = sorted({int(i) for i in missing})
     if not missing:
         raise ValueError('voice NACK needs at least one missing index')
-    if any(i < 0 or i > VOICE_MAX_CHUNKS for i in missing):
+    if any(i < 0 or i >= VOICE_MAX_CHUNKS for i in missing):
+        # chunk_index is 0-based and must stay below chunk_total, whose ceiling is
+        # 255, so 255 can never be a legal index (max is 254).
         raise ValueError('voice NACK index out of range')
     body = (b'VOICE-NACK ' + bytes(session_id).hex().encode()
             + b' missing=' + b','.join(str(i).encode() for i in missing))
@@ -431,19 +440,30 @@ class VoiceAssembler:
     payload must parse (and, at the transport, must already have verified).
     """
 
-    def __init__(self, session_id=None):
+    def __init__(self, session_id=None, sender_key_id=None):
         if isinstance(session_id, str):
             session_id = bytes.fromhex(session_id)
         if session_id is not None and len(session_id) != 8:
             raise ValueError('voice session_id must be 8 bytes')
         self.session_id = bytes(session_id) if session_id is not None else None
+        # Bind a session to ONE sender when the transport supplies its key id.
+        # The session_id travels in clear (VOICE-NACK), so without this binding a
+        # third party who overhears it can fill a gap with their own signed chunk.
+        self.sender_key_id = sender_key_id
         self.chunk_total = None
         self.total_bytes = None
         self.codec = None
         self.chunks = {}
 
-    def add(self, payload):
+    def add(self, payload, sender_key_id=None):
         d = parse_voice(payload)
+        if self.sender_key_id is not None:
+            if sender_key_id is None:
+                raise ValueError('voice chunk sender_key_id required for a bound session')
+            if sender_key_id != self.sender_key_id:
+                raise ValueError('voice session sender mismatch')
+        elif sender_key_id is not None:
+            self.sender_key_id = sender_key_id
         sid = bytes.fromhex(d['session_id'])
         if self.session_id is None:
             self.session_id = sid
@@ -452,7 +472,10 @@ class VoiceAssembler:
         if self.chunk_total is None:
             self.chunk_total, self.total_bytes, self.codec = (
                 d['chunk_total'], d['total_bytes'], d['codec'])
-        elif (d['chunk_total'], d['total_bytes']) != (self.chunk_total, self.total_bytes):
+        elif (d['chunk_total'], d['total_bytes'], d['codec']) != (
+                self.chunk_total, self.total_bytes, self.codec):
+            # codec is part of the session identity: mixing opus and mu-law chunks
+            # reassembles into audio that is silently wrong, so refuse it loudly.
             raise ValueError('voice session metadata mismatch')
         i = d['chunk_index']
         if i in self.chunks:
@@ -474,6 +497,7 @@ class VoiceAssembler:
 
     def status(self):
         return {'session_id': self.session_id.hex() if self.session_id else None,
+                'sender_key_id': self.sender_key_id,
                 'codec': self.codec, 'have': len(self.chunks),
                 'total': self.chunk_total, 'missing': self.missing(),
                 'total_bytes': self.total_bytes, 'complete': self.complete()}

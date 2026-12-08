@@ -143,10 +143,7 @@
   const copyButtons = $$('.copy-list');
 
   const copyText = (text) => {
-    if (navigator.clipboard && window.isSecureContext) {
-      return navigator.clipboard.writeText(text);
-    }
-    return new Promise((resolve, reject) => {
+    const legacy = () => new Promise((resolve, reject) => {
       const area = document.createElement('textarea');
       area.value = text;
       area.setAttribute('readonly', '');
@@ -159,6 +156,12 @@
       document.body.removeChild(area);
       ok ? resolve() : reject(new Error('copy blocked'));
     });
+    if (navigator.clipboard && window.isSecureContext) {
+      // The async Clipboard API can exist and still reject (permissions policy,
+      // iframe, lost activation) — retry with the legacy path before failing.
+      return navigator.clipboard.writeText(text).catch(legacy);
+    }
+    return legacy();
   };
 
   copyButtons.forEach((btn) => {

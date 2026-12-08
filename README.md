@@ -23,9 +23,9 @@ from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
 alice, bob = Ed25519PrivateKey.generate(), Ed25519PrivateKey.generate()
 pub = lambda p: p.public_key().public_bytes(Encoding.Raw, PublicFormat.Raw)
 
-env = build(b"hello, degraded internet", alice, pub(bob), b"\x22"*32,
+env = build(b"hello, degraded internet", alice, pub(alice), b"\x22"*32,
             int(time.time()) + 3600, os.urandom(16))
-d = parse(env, bob.public_key())          # verification is mandatory, not optional
+d = parse(env, alice.public_key())        # verification is mandatory, not optional
 assert d["verified"] and d["payload"] == b"hello, degraded internet"
 ```
 
@@ -33,6 +33,8 @@ assert d["verified"] and d["payload"] == b"hello, degraded internet"
 
 - Python ≥ 3.10
 - `pip install cryptography` (envelope signing)
+- Optional, per surface: `pip install mcp` for `chhk_mcp.py` (the MCP server);
+  `pip install titanoboa eth-account eth-keys` for `chhk/daemon.py` (Tier-2 bridge)
 - For the notifier only: ESP-IDF / Arduino toolchain + the parts in [`chhk/notifier/BOM.md`](chhk/notifier/BOM.md)
 
 ## How a message travels

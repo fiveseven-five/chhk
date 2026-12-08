@@ -29,6 +29,11 @@ class Relay:
         self.rotations = {}                # old_id(hex) -> new_id(hex), old-key-signed
         self.verify_failures = 0           # envelopes that failed mandatory verification
         self.last_verify_error = ""
+        self.forward_overflows = 0         # forwards skipped when the thread budget was full
+        # A voice mail is up to 150 datagrams; a storm must not spawn unlimited
+        # threads. Bounded forwarders: excess forwards are dropped (the envelope is
+        # still queued locally), never queued as unbounded threads.
+        self._forward_slots = threading.BoundedSemaphore(64)
         self.sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
         # flood robustness (fuzz finding F-H3): the default UDP receive buffer dropped
         # datagrams during a 1500-packet storm; enlarge it so bursts don't lose mail.
@@ -104,7 +109,12 @@ class Relay:
                         # operator-chain-of-custody verified.
                         self.keydir[new_id] = Ed25519PublicKey.from_public_bytes(new_pub)
                 continue  # control traffic: never stored
-            key = d['sha256']
+            # Dedup identity is (sender, recipient, payload) — NOT the bare payload
+            # digest. Keying on payload alone silently discarded a second sender's
+            # identical body, or the same body addressed to a different recipient.
+            # Falling back to the header id keeps the seen-set stable across hops
+            # (the unsigned hop byte may change in flight).
+            key = (d['sender_key_id'], d['recipient_key_hash'], d['sha256'])
             with self.lock:
                 if key in self.seen:
                     continue
@@ -116,26 +126,50 @@ class Relay:
                 self.queue.append((d, data))
                 if len(self.queue) > self.seen_max:  # bound memory under floods
                     self.queue.pop(0)
-            threading.Thread(target=self._forward, args=(data,), daemon=True).start()
+            if self.peers and self._forward_slots.acquire(blocking=False):
+                threading.Thread(target=self._forward, args=(data,), daemon=True).start()
+            elif self.peers:
+                with self.lock:
+                    self.forward_overflows += 1
 
     def _forward(self, data):
-        """Re-broadcast to peers with exponential backoff between sends."""
-        delay = self.backoff_base
-        for p in self.peers:
+        """Re-broadcast to peers with exponential backoff between sends.
+
+        Increments the unsigned hop byte before sending: the hop limit is only a
+        limit if every hop raises it. Reaching hops_max stops forwarding."""
+        try:
+            hop = int.from_bytes(data[94:96], 'big')
+            if hop >= self.hops_max:
+                return
+            wire = bytearray(data)
+            wire[94:96] = (hop + 1).to_bytes(2, 'big')
+            data = bytes(wire)
+            delay = self.backoff_base
+            for p in self.peers:
+                try:
+                    self.sock.sendto(data, ('127.0.0.1', p))
+                except OSError:
+                    pass
+                time.sleep(delay)
+                delay = min(delay * 2, self.backoff_max)
+        finally:
             try:
-                self.sock.sendto(data, ('127.0.0.1', p))
-            except OSError:
+                self._forward_slots.release()
+            except ValueError:
                 pass
-            time.sleep(delay)
-            delay = min(delay * 2, self.backoff_max)
 
     def status(self):
         with self.lock:
+            # The daemon's outbound half posts queued digests onchain; without this
+            # field it polls an empty list forever (Tier-2 bridge was dead).
+            digests = [d['sha256'] for d, _raw in self.queue][-256:]
             return {'port': self.port, 'queue_depth': len(self.queue),
                     'pending': len(self.queue),   # notifier contract: notify.ino polls {"pending": N}
                     'seen': len(self.seen), 'peers': self.peers,
+                    'digests': digests,
                     'dropped_unpinned': self.dropped_unpinned,
                     'tofu_pins': self.tofu_pins,
+                    'forward_overflows': self.forward_overflows,
                     'verify_failures': self.verify_failures}
 
 def status_server(relay):

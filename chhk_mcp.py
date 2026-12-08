@@ -99,12 +99,30 @@ def seal(msg: str, recipient_key_hash: str, ttl_hours: int = 72) -> str:
                        "expires_at": int(time.time()) + ttl_hours * 3600})
 
 
-def verify(envelope_hex: str) -> str:
+def verify(envelope_hex: str, sender_pub_hex: str = "") -> str:
+    """Verify an envelope. With sender_pub_hex (64 hex chars) the signature is
+    checked against THAT key — the normal case for mail a peer sent you; without
+    it the agent's own key is used (self-sent mail only)."""
     priv = _get_priv()
     try:
         env = bytes.fromhex(envelope_hex.replace("0x", ""))
-        d = env_mod.parse(env, priv.public_key())
-        return json.dumps({"verified": d["verified"], "payload": d["payload"].decode("utf-8", "replace")})
+        if sender_pub_hex:
+            pub = bytes.fromhex(sender_pub_hex.replace("0x", ""))
+            if len(pub) != 32:
+                return json.dumps({"verified": False,
+                                   "error": "sender_pub_hex must be 32 bytes hex"})
+            d = env_mod.parse(env, pub)
+        else:
+            d = env_mod.parse(env, priv.public_key())
+        out = {"verified": d["verified"], "from_key_id": d["sender_key_id"],
+               "flags": d["flags"], "sha256": d["sha256"]}
+        if env_mod.is_voice(d):
+            v = env_mod.parse_voice(d["payload"])
+            out["voice"] = {k: v[k] for k in ("codec_name", "chunk_index",
+                                              "chunk_total", "total_bytes", "session_id")}
+        else:
+            out["payload"] = d["payload"].decode("utf-8", "replace")
+        return json.dumps(out)
     except ValueError as e:
         return json.dumps({"verified": False, "error": str(e)})
 
@@ -154,19 +172,44 @@ def check_status(relay_host: str, relay_port: int) -> str:
     return json.dumps({"relay": status, "voice": VOICE_NOTE})
 
 
+VOICE_SOURCE_MAX_BYTES = 2 * 1024 * 1024   # refuse to slurp an arbitrary huge file
+VOICE_SOURCE_EXTS = (".wav", ".pcm", ".raw", ".opus", ".ogg", ".ulaw", ".s16", ".bin")
+
+
 def _read_voice_source(path, data_hex):
     """Return (audio_bytes, meta). WAV is unwrapped with the stdlib wave module
     (headers stripped, PCM frames kept); anything else is treated as raw
-    Opus/PCM. This tool does NOT transcode — the caller picks the codec."""
+    Opus/PCM. This tool does NOT transcode — the caller picks the codec.
+
+    The path is a trust boundary: an MCP caller must not be able to point this at
+    a key ring or /etc/passwd and mail it out. Only audio-looking files are read
+    (extension allow-list or a RIFF/WAVE header); anything else needs data_hex."""
     if data_hex:
+        data_hex = data_hex.strip()
+        if len(data_hex) > 2 * VOICE_SOURCE_MAX_BYTES:
+            raise ValueError("data_hex is larger than any legal voice session")
         try:
             return bytes.fromhex(data_hex.replace("0x", "")), {"source": "hex"}
         except ValueError:
             raise ValueError("data_hex must be hex")
-    path = os.path.expanduser(os.path.expandvars(path))
+    if not path:
+        raise ValueError("provide path (wav/pcm file) or data_hex")
+    path = os.path.expanduser(os.path.expandvars(str(path)))
+    try:
+        size = os.path.getsize(path)
+    except OSError as e:
+        raise ValueError(f"cannot read {path!r}: {e.strerror}")
+    if size > VOICE_SOURCE_MAX_BYTES:
+        raise ValueError(f"{path} is {size}B; voice sources must be under "
+                         f"{VOICE_SOURCE_MAX_BYTES}B (512 kb at 8 kHz mono is a long memo)")
     with open(path, "rb") as fh:
-        blob = fh.read()
-    if blob[:4] == b"RIFF" and blob[8:12] == b"WAVE":
+        blob = fh.read(VOICE_SOURCE_MAX_BYTES + 1)
+    is_wav = blob[:4] == b"RIFF" and blob[8:12] == b"WAVE"
+    if not is_wav and not path.lower().endswith(VOICE_SOURCE_EXTS):
+        raise ValueError(
+            "voice source must be a .wav/.pcm/.raw/.opus/.ogg file (or a RIFF/WAVE); "
+            "refusing to read an arbitrary file — pass data_hex for raw bytes")
+    if is_wav:
         import io
         import wave
         with wave.open(io.BytesIO(blob), "rb") as w:
@@ -227,10 +270,19 @@ def send_voice(path: str = "", recipient_key_hash: str = "",
     expires_at = int(time.time()) + ttl_hours * 3600
     envelopes = env_mod.seal_voice(sid, codec, data, priv, pub, rkh,
                                    expires_at, chunk_bytes=chunk_bytes)
+    oversized = [len(e) for e in envelopes if len(e) > 65507]  # UDP payload ceiling
+    if oversized:
+        return json.dumps({"error": f"envelope of {oversized[0]}B exceeds the 65507B UDP "
+                                    "payload limit; lower chunk_bytes"})
     digests = []
-    for env in envelopes:
-        _send_udp(env, relay_host, relay_port)
-        digests.append(hashlib.sha256(env).hexdigest())
+    try:
+        for env in envelopes:
+            _send_udp(env, relay_host, relay_port)
+            digests.append(hashlib.sha256(env).hexdigest())
+    except OSError as e:
+        return json.dumps({"error": f"send failed after {len(digests)} of "
+                                    f"{len(envelopes)} chunks: {e}",
+                           "session_id": sid.hex(), "digests": digests})
     out = {"sent": len(envelopes), "session_id": sid.hex(),
            "codec": env_mod.VOICE_CODECS[codec], "chunk_bytes": chunk_bytes,
            "total_bytes": len(data), "chunks": chunks[0]["chunk_total"],
