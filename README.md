@@ -17,7 +17,7 @@ its own Ed25519 key, gets TOFU-pinned by relays, and lives in your contacts file
 like any correspondent. The speak-through layer (`speak()`, `speak_voice()`) lets
 your agent mail your own device — a line on the OLED, or read aloud through the
 speaker — with device-side consent: the SHOW flag is a request, your contacts file
-is the consent, and nothing is ever executable. Tribes (specced) extend this to
+is the consent, and nothing is ever executable. Crews (specced) extend this to
 groups: a shared group key distributed as mail, membership = possession, and one
 shared agent mind for a crew. Not a bot bolted onto the mesh — a member of it.
 See docs/SPEAK.md and docs/VOICE.md.

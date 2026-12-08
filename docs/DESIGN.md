@@ -125,7 +125,7 @@ mail); key changes after pinning require operator action (no silent key rotation
 rotating id looks like a new unpinned sender and must re-announce through a channel the
 operator audits). Implemented in `envelope.build_key_announce` / `parse_key_announce`,
 relay pinning, and `chhk/test_tofu.py`.
-## Agents as peer correspondents (implemented: SHOW + speak-through; specced: tribes)
+## Agents as peer correspondents (implemented: SHOW + speak-through; specced: crews)
 
 chhk's trust fabric treats AI agents the same way it treats people, and this is a
 deliberate architectural position, not a feature: existing agent-over-mesh work
@@ -139,9 +139,9 @@ bridges a *bot* (a service you talk at); chhk admits the agent *into the fabric*
   signed but ignorable; consent lives in the device's contacts file
   (`display_authorized()`); payloads are data, never executable. A stranger cannot
   flash your screen; a correspondent you added can.
-* **The shared mind (specced, `SOCIAL-LAYER-SPEC.md`)** — tribes distribute a group key
+* **The shared mind (specced, `SOCIAL-LAYER-SPEC.md`)** — crews distribute a group key
   AS MAIL: membership = possession. Group mail is ordinary mail addressed to the group
-  key hash (no protocol change). An agent holding the tribe's key is the crew's shared
+  key hash (no protocol change). An agent holding the crew's key is the crew's shared
   correspondent: one envelope reaches every member, and what one member teaches the
   agent, the whole crew inherits. Rekeying (epoch bump) is revocation.
 * **@tags (specced)** — relay-local, first-claim-at-boot, expiry by non-announcement:
