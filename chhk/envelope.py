@@ -27,6 +27,12 @@ def _signer():
 def build(msg, priv_key, sender_pub, recipient_key_hash, expires_at, nonce, flags=0):
     if len(sender_pub) != 32 or len(recipient_key_hash) != 32 or len(nonce) != 16:
         raise ValueError('bad key/nonce lengths')
+    if not isinstance(expires_at, int) or isinstance(expires_at, bool):
+        raise ValueError('expires_at must be an integer UNIX timestamp')
+    if not (0 <= expires_at <= 0xFFFFFFFFFFFFFFFF):
+        raise ValueError('expires_at must fit the u64 wire field')
+    if not isinstance(flags, int) or isinstance(flags, bool) or not (0 <= flags <= 0xFF):
+        raise ValueError('flags must be an integer 0..255')
     if expires_at <= int(time.time()):
         raise ValueError('expiry must be in the future')
     sender_key_id = hashlib.sha256(sender_pub).digest()
@@ -165,7 +171,8 @@ def parse_key_announce(env):
     """Parse + verify a key announcement. Returns the sender_pub on success.
     Verifies the signature against the ANNOUNCED key (self-certifying): an attacker
     cannot announce someone else's key, and cannot announce a key they don't hold."""
-    assert env[:4] == MAGIC
+    if env[:4] != MAGIC:
+        raise ValueError('bad magic')
     hdr = parse_header(env)
     o = 98 + hdr['sig_len']
     payload = env[o:]
@@ -419,7 +426,10 @@ def build_display(text, sender, recipient_pub, expiry, nonce, hold_s=DISPLAY_HOL
     still will not display it. The payload is display data, never executable.
     """
     if isinstance(text, str):
-        raw = text.encode('utf-8')
+        try:
+            raw = text.encode('utf-8')
+        except UnicodeEncodeError:
+            raise ValueError('display text is not encodable as UTF-8 (lone surrogate)')
     elif isinstance(text, (bytes, bytearray, memoryview)):
         raw = bytes(text)
     else:

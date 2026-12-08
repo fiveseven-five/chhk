@@ -11,13 +11,19 @@ import envelope
 
 class Relay:
     def __init__(self, port, peers=(), seen_max=4096, backoff_base=0.1,
-                 backoff_max=2.0, ttl_hours=24, hops_max=8, keydir=None):
+                 backoff_max=2.0, ttl_hours=24, hops_max=8, keydir=None,
+                 keydir_max=4096):
         self.port = port
         self.peers = list(peers)
         from collections import OrderedDict
         self.seen = OrderedDict()  # insertion-ordered: eviction drops the OLDEST seen
         self.queue = []
         self.seen_max = seen_max
+        # TOFU pinning must be bounded: an unauthenticated announce flood from
+        # fresh keys would otherwise grow the key directory without limit (one
+        # datagram per entry). Operator-pinned keys always fit; new pins are
+        # refused once the directory reaches this ceiling.
+        self.keydir_max = keydir_max
         self.lock = threading.Lock()
         self.backoff_base = backoff_base
         self.backoff_max = backoff_max
@@ -50,87 +56,105 @@ class Relay:
                 data, _addr = self.sock.recvfrom(65535)
             except OSError:
                 break
+            self._ingest(data)
+
+    def _pin_key(self, key_id, pub_bytes):
+        """Pin key_id -> pub_bytes subject to the keydir ceiling.
+
+        Returns True when the pin is in place (fresh pin or rotation update of an
+        already-pinned id), False when the directory is full and this is a NEW id.
+        Callers hold their own bookkeeping (tofu_pins / rotations) outside the lock.
+        """
+        from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+        with self.lock:
+            if key_id in self.keydir:
+                self.keydir[key_id] = Ed25519PublicKey.from_public_bytes(pub_bytes)
+                return True
+            if len(self.keydir) >= self.keydir_max:
+                self.dropped_unpinned += 1
+                return False
+            self.keydir[key_id] = Ed25519PublicKey.from_public_bytes(pub_bytes)
+            return True
+
+    def _ingest(self, data):
+        """Process one received datagram. Extracted from _listen so adversarial
+        frames can be driven synchronously in tests (no sockets, no threads)."""
+        try:
+            hdr = envelope.parse_header(data)
+        except Exception:
+            return  # structurally invalid: not an envelope
+        # verify against the configured key directory (TOFU auto-pin is NOT done
+        # here — see docs/DESIGN.md TOFU gap; a relay only accepts envelopes from
+        # senders whose public key its operator has pinned).
+        vk = self.keydir.get(hdr['sender_key_id'])
+        if vk is None:
+            # TOFU: an unpinned sender may announce its key with a SELF-CERTIFYING
+            # announcement (payload = announced pub, signed BY that pub). Only the
+            # key holder can produce a valid announcement, so pinning on it is sound.
+            # Trade-off (cross-audit #5, now CLOSED): a MITM present at first contact
+            # can pin their own key — the same trust-on-first-use trade every mesh
+            # protocol makes; operator-pinned keys always take precedence.
             try:
-                hdr = envelope.parse_header(data)
+                announced = envelope.parse_key_announce(data)
             except Exception:
-                continue  # structurally invalid: not an envelope
-            # verify against the configured key directory (TOFU auto-pin is NOT done
-            # here — see docs/DESIGN.md TOFU gap; a relay only accepts envelopes from
-            # senders whose public key its operator has pinned).
-            vk = self.keydir.get(hdr['sender_key_id'])
-            if vk is None:
-                # TOFU: an unpinned sender may announce its key with a SELF-CERTIFYING
-                # announcement (payload = announced pub, signed BY that pub). Only the
-                # key holder can produce a valid announcement, so pinning on it is sound.
-                # Trade-off (cross-audit #5, now CLOSED): a MITM present at first contact
-                # can pin their own key — the same trust-on-first-use trade every mesh
-                # protocol makes; operator-pinned keys always take precedence.
-                try:
-                    announced = envelope.parse_key_announce(data)
-                except Exception:
-                    announced = None
-                if announced is not None:
-                    with self.lock:
-                        self.keydir[hdr['sender_key_id']] =                             __import__('cryptography.hazmat.primitives.asymmetric.ed25519',
-                                       fromlist=['Ed25519PublicKey']).Ed25519PublicKey.from_public_bytes(announced)
-                        self.tofu_pins += 1
-                    vk = self.keydir[hdr['sender_key_id']]
-                else:
-                    with self.lock:
-                        self.dropped_unpinned += 1
-                    continue
-            try:
-                d = envelope.parse(data, vk)
-            except Exception as e:
-                with self.lock:  # operator-visible telemetry (fuzz lesson: silent
-                    # drops hid a real bug for a whole test cycle)
-                    self.verify_failures = getattr(self, "verify_failures", 0) + 1
-                    self.last_verify_error = f"{type(e).__name__}: {e}"
-                continue  # failed mandatory verification: tampered or key mismatch
-            # key announcements are control traffic: pin (above) but never store/forward
-            if d["payload"][:4] == envelope.KEY_ANNOUNCE_MAGIC:
-                continue
-            # key TRANSITIONS: the OLD pinned key announces its successor. Verify with
-            # the OLD key (must already be pinned — rotation is not for strangers),
-            # record old_id -> new_id so mail for the old identity follows the rotation.
-            if d["payload"][:4] == envelope.KEY_TRANSITION_MAGIC:
-                try:
-                    old_pub, new_pub = envelope.parse_key_transition(data)
-                except Exception:
-                    continue  # malformed/forge: drop
-                old_id = hashlib.sha256(old_pub).hexdigest()
-                new_id = hashlib.sha256(new_pub).hexdigest()
-                if old_id in self.keydir:  # only pinned keys can rotate
-                    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
-                    with self.lock:
-                        self.rotations[old_id] = new_id
-                        # trust the NEW KEY (not a copy of the old vk object!): the
-                        # transition was signed by the old key, so the new pub is
-                        # operator-chain-of-custody verified.
-                        self.keydir[new_id] = Ed25519PublicKey.from_public_bytes(new_pub)
-                continue  # control traffic: never stored
-            # Dedup identity is (sender, recipient, payload) — NOT the bare payload
-            # digest. Keying on payload alone silently discarded a second sender's
-            # identical body, or the same body addressed to a different recipient.
-            # Falling back to the header id keeps the seen-set stable across hops
-            # (the unsigned hop byte may change in flight).
-            key = (d['sender_key_id'], d['recipient_key_hash'], d['sha256'])
-            with self.lock:
-                if key in self.seen:
-                    continue
-                self.seen[key] = True
-                if len(self.seen) > self.seen_max:
-                    # drop the OLDEST seen entries (insertion order), keep half
-                    while len(self.seen) > self.seen_max // 2:
-                        self.seen.popitem(last=False)
-                self.queue.append((d, data))
-                if len(self.queue) > self.seen_max:  # bound memory under floods
-                    self.queue.pop(0)
-            if self.peers and self._forward_slots.acquire(blocking=False):
-                threading.Thread(target=self._forward, args=(data,), daemon=True).start()
-            elif self.peers:
+                announced = None
+            if announced is not None and self._pin_key(hdr['sender_key_id'], announced):
                 with self.lock:
-                    self.forward_overflows += 1
+                    self.tofu_pins += 1
+                vk = self.keydir[hdr['sender_key_id']]
+            else:
+                with self.lock:
+                    self.dropped_unpinned = self.dropped_unpinned + (0 if announced else 1)
+                return
+        try:
+            d = envelope.parse(data, vk)
+        except Exception as e:
+            with self.lock:  # operator-visible telemetry (fuzz lesson: silent
+                # drops hid a real bug for a whole test cycle)
+                self.verify_failures = getattr(self, "verify_failures", 0) + 1
+                self.last_verify_error = f"{type(e).__name__}: {e}"
+            return  # failed mandatory verification: tampered or key mismatch
+        # key announcements are control traffic: pin (above) but never store/forward
+        if d["payload"][:4] == envelope.KEY_ANNOUNCE_MAGIC:
+            return
+        # key TRANSITIONS: the OLD pinned key announces its successor. Verify with
+        # the OLD key (must already be pinned — rotation is not for strangers),
+        # record old_id -> new_id so mail for the old identity follows the rotation.
+        if d["payload"][:4] == envelope.KEY_TRANSITION_MAGIC:
+            try:
+                old_pub, new_pub = envelope.parse_key_transition(data)
+            except Exception:
+                return  # malformed/forge: drop
+            old_id = hashlib.sha256(old_pub).hexdigest()
+            new_id = hashlib.sha256(new_pub).hexdigest()
+            if old_id in self.keydir:  # only pinned keys can rotate
+                if not self._pin_key(new_id, new_pub):
+                    return  # keydir full: cannot follow this rotation safely
+                with self.lock:
+                    self.rotations[old_id] = new_id
+            return  # control traffic: never stored
+        # Dedup identity is (sender, recipient, payload) — NOT the bare payload
+        # digest. Keying on payload alone silently discarded a second sender's
+        # identical body, or the same body addressed to a different recipient.
+        # Falling back to the header id keeps the seen-set stable across hops
+        # (the unsigned hop byte may change in flight).
+        key = (d['sender_key_id'], d['recipient_key_hash'], d['sha256'])
+        with self.lock:
+            if key in self.seen:
+                return
+            self.seen[key] = True
+            if len(self.seen) > self.seen_max:
+                # drop the OLDEST seen entries (insertion order), keep half
+                while len(self.seen) > self.seen_max // 2:
+                    self.seen.popitem(last=False)
+            self.queue.append((d, data))
+            if len(self.queue) > self.seen_max:  # bound memory under floods
+                self.queue.pop(0)
+        if self.peers and self._forward_slots.acquire(blocking=False):
+            threading.Thread(target=self._forward, args=(data,), daemon=True).start()
+        elif self.peers:
+            with self.lock:
+                self.forward_overflows += 1
 
     def _forward(self, data):
         """Re-broadcast to peers with exponential backoff between sends.
