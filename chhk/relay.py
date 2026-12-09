@@ -12,12 +12,21 @@ import envelope
 class Relay:
     def __init__(self, port, peers=(), seen_max=4096, backoff_base=0.1,
                  backoff_max=2.0, ttl_hours=24, hops_max=8, keydir=None,
-                 keydir_max=4096):
+                 keydir_max=4096, tag_ttl_s=900):
         self.port = port
         self.peers = list(peers)
         from collections import OrderedDict
         self.seen = OrderedDict()  # insertion-ordered: eviction drops the OLDEST seen
         self.queue = []
+        # Priority lane: parallel flags list, same length as queue. A priority
+        # envelope is inserted ahead of standard mail, FIFO within each class.
+        self._queue_prio = []
+        self.priority_queued = 0
+        # @tag board: relay-local first claim. tag -> {key_id, claimed_at, refreshed}
+        self.tag_ttl_s = int(tag_ttl_s)
+        self.tags = {}
+        self.tag_claims = 0
+        self.tag_conflicts = 0
         self.seen_max = seen_max
         # TOFU pinning must be bounded: an unauthenticated announce flood from
         # fresh keys would otherwise grow the key directory without limit (one
@@ -159,12 +168,34 @@ class Relay:
                 with self.lock:
                     self.rotations[old_id] = new_id
             return  # control traffic: never stored
+        # @TAG claims: control traffic. First claim at this relay wins; a second
+        # key claiming a live tag is counted and ignored (never reassign a name
+        # out from under the person carrying it). Same key re-announcing is
+        # attendance and refreshes the clock.
+        if envelope.is_tag_claim(d["payload"]):
+            try:
+                tag = envelope.parse_tag_claim(d["payload"])
+            except ValueError:
+                return
+            now = time.time()
+            with self.lock:
+                cur = self.tags.get(tag)
+                if cur is None or (now - cur["refreshed"]) > self.tag_ttl_s:
+                    self.tags[tag] = {"key_id": d["sender_key_id"],
+                                      "claimed_at": now, "refreshed": now}
+                    self.tag_claims += 1
+                elif cur["key_id"] == d["sender_key_id"]:
+                    cur["refreshed"] = now
+                else:
+                    self.tag_conflicts += 1
+            return  # control traffic: never stored, never forwarded
         # Dedup identity is (sender, recipient, payload) — NOT the bare payload
         # digest. Keying on payload alone silently discarded a second sender's
         # identical body, or the same body addressed to a different recipient.
         # Falling back to the header id keeps the seen-set stable across hops
         # (the unsigned hop byte may change in flight).
         key = (d['sender_key_id'], d['recipient_key_hash'], d['sha256'])
+        prio = bool(d['flags'] & envelope.PRIORITY_FLAG)
         with self.lock:
             if key in self.seen:
                 return
@@ -173,9 +204,20 @@ class Relay:
                 # drop the OLDEST seen entries (insertion order), keep half
                 while len(self.seen) > self.seen_max // 2:
                     self.seen.popitem(last=False)
-            self.queue.append((d, data))
+            if prio:
+                idx = 0
+                while idx < len(self._queue_prio) and self._queue_prio[idx]:
+                    idx += 1
+                self.queue.insert(idx, (d, data))
+                self._queue_prio.insert(idx, True)
+            else:
+                self.queue.append((d, data))
+                self._queue_prio.append(False)
+            self.priority_queued = sum(1 for p in self._queue_prio if p)
             if len(self.queue) > self.seen_max:  # bound memory under floods
                 self.queue.pop(0)
+                self._queue_prio.pop(0)
+                self.priority_queued = sum(1 for p in self._queue_prio if p)
         if self.peers and self._forward_slots.acquire(blocking=False):
             threading.Thread(target=self._forward, args=(data,), daemon=True).start()
         elif self.peers:
@@ -213,10 +255,22 @@ class Relay:
             # The daemon's outbound half posts queued digests onchain; without this
             # field it polls an empty list forever (Tier-2 bridge was dead).
             digests = [d['sha256'] for d, _raw in self.queue][-256:]
+            now = time.time()
+            tags = {t: {'key_id': v['key_id'][:8],
+                        'claimed_at': round(v['claimed_at'], 2)}
+                    for t, v in self.tags.items()
+                    if now - v['refreshed'] <= self.tag_ttl_s}
+            head = [{'prio': bool(p), 'digest': d['sha256'][:12]}
+                    for (d, _raw), p in zip(self.queue[:64], self._queue_prio[:64])]
             return {'port': self.port, 'queue_depth': len(self.queue),
                     'pending': len(self.queue),   # notifier contract: notify.ino polls {"pending": N}
                     'seen': len(self.seen), 'peers': self.peers,
                     'digests': digests,
+                    'priority_queued': sum(1 for p in self._queue_prio if p),
+                    'queue_head': head,
+                    'tags': tags,
+                    'tag_claims': self.tag_claims,
+                    'tag_conflicts': self.tag_conflicts,
                     'dropped_unpinned': self.dropped_unpinned,
                     'tofu_pins': self.tofu_pins,
                     'rotation_conflicts': self.rotation_conflicts,

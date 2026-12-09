@@ -235,6 +235,57 @@ def parse_key_transition(env):
     return old_pub, new_pub
 
 
+# ------------------------------------------------------------------ @tag claim
+# A handle is a relay-local, first-claim name. The claim is ordinary signed mail
+# addressed to a well-known board id; the relay consumes it like a key announce
+# (pin, verify, record, never store or forward). No global registry, no auction.
+TAG_MAGIC = b'TAG1'
+TAG_BOARD_ID = hashlib.sha256(b'chhk:tagboard:v1').digest()
+TAG_MAX = 24
+TAG_CHARS = set('abcdefghijklmnopqrstuvwxyz0123456789_-')
+
+
+def normalize_tag(tag):
+    if isinstance(tag, (bytes, bytearray)):
+        try:
+            tag = bytes(tag).decode('ascii')
+        except UnicodeDecodeError:
+            raise ValueError('tag must be ascii')
+    if not isinstance(tag, str):
+        raise ValueError('tag must be a string')
+    t = tag.strip().lstrip('@').lower()
+    if not t or len(t) > TAG_MAX or any(c not in TAG_CHARS for c in t):
+        raise ValueError('tag must be 1..%d of a-z 0-9 _ -' % TAG_MAX)
+    return t
+
+
+def build_tag_claim(tag, sender_priv, sender_pub, expires_at=None, nonce=None):
+    """Announce a handle. First claim at a relay wins; re-announcing is attendance."""
+    t = normalize_tag(tag).encode()
+    payload = TAG_MAGIC + bytes([len(t)]) + t
+    priv = sender_priv
+    pub = sender_pub
+    return build(payload, priv, pub, TAG_BOARD_ID,
+                 expires_at or int(time.time()) + 86400,
+                 nonce or os.urandom(16))
+
+
+def parse_tag_claim(payload):
+    """Parse a TAG1 payload (verification is the caller's parse() call)."""
+    p = bytes(payload)
+    if len(p) < 5 or p[:4] != TAG_MAGIC:
+        raise ValueError('not a tag claim')
+    n = p[4]
+    if n < 1 or len(p) != 5 + n:
+        raise ValueError('tag claim truncated')
+    return normalize_tag(p[5:5 + n])
+
+
+def is_tag_claim(payload):
+    return isinstance(payload, (bytes, bytearray, memoryview)) and \
+        bytes(payload)[:4] == TAG_MAGIC
+
+
 # ------------------------------------------------------------------ voice mail
 # VOICE-SPEC v0: voice rides as a PAYLOAD TYPE of an ordinary signed envelope.
 # Nothing in the crypto layer changes: flags bit 0x04 marks the envelope VOICE,
@@ -391,6 +442,10 @@ def is_voice(obj):
 # did not consent). SHOW is ignorable (the user may dismiss/ignore it) and never
 # executable: the payload is text to render or audio to play, never a command.
 SHOW_FLAG = 0x08                  # envelope header flags bit: sender asks to SHOW
+# 0x10 = PRIORITY: the relay queues this envelope ahead of standard mail at the
+# same hop. It is a LANE, not a guarantee: a downed relay still loses the queue.
+# Signed like every other flag, and ignored by any relay that has no lane.
+PRIORITY_FLAG = 0x10
 DISPLAY_MAGIC = b'SHOW'           # text payload prefix (4B)
 DISPLAY_HEADER_LEN = 4 + 2        # magic + hold_s u16 BE
 DISPLAY_HOLD_S = 30               # default idle-screen hold (seconds)

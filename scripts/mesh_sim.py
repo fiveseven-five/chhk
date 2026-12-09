@@ -40,9 +40,11 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
 from chaos_proxy import ChaosPipe, config_from_severity  # noqa: E402
+import mesh_profiles  # noqa: E402
 from envelope import (  # noqa: E402
-    CODEC_OPUS_16K, VOICE_CHUNK_BYTES, VOICE_FLAG, VoiceAssembler, build,
-    build_voice_nack, parse, parse_header, parse_voice, seal_voice)
+    CODEC_OPUS_16K, PRIORITY_FLAG, VOICE_CHUNK_BYTES, VOICE_FLAG, VoiceAssembler,
+    build, build_tag_claim, build_voice_nack, parse, parse_header, parse_voice,
+    seal_voice)
 
 ED25519 = None
 PUBLIC_RAW = None
@@ -309,7 +311,19 @@ class SentRecord:
 class Battle:
     def __init__(self, nodes=10, chaos=0.2, duration=20.0, seed=1,
                  text_messages=100, voice_seconds=40, kill_count=2,
-                 partition_s=None, verbose=True):
+                 partition_s=None, verbose=True, profile=None, record=None):
+        self.profile = profile
+        self.record_path = record
+        self.profile_def = mesh_profiles.get(profile) if profile else None
+        if self.profile_def:
+            d = self.profile_def
+            nodes = d["nodes"]
+            chaos = d["chaos"]
+            duration = d["duration"]
+            text_messages = d["messages"]
+            voice_seconds = d["voice_seconds"]
+            kill_count = d["kill_count"]
+            partition_s = d["partition_s"]
         if nodes < 4:
             raise ValueError("nodes must be >= 4")
         self.nodes = int(nodes)
@@ -334,10 +348,31 @@ class Battle:
         self.unexpected_deaths = []
         self.relay_statuses = {}
         self.relay_procs = []
+        # Deliberate terminations, tracked by process identity rather than node
+        # index. An index-level set would either flag the kill/restart window or
+        # permanently excuse that node after one restart; a proc-level set flags
+        # exactly the process we ended, and the replacement is watched normally.
         self.expected_dead = set()
         self.stopping = False
         self.forgery_attempts = 0
         self.forgery_delivered = 0
+        # social surface (profiles): tags, lanes, churn, tier crossing
+        self.tag_plan = []
+        self.tag_sent = []
+        self.priority_result = {}
+        self.churn_log = []
+        self.tier_result = {}
+        self.tier = {"digests": [], "payload_bytes": 0}
+        self.frames = []
+        self.events = []
+        self.recording = bool(record)
+        self.recorder_thread = None
+        self.churn_thread = None
+        self._social_lock = threading.Lock()
+        self.churn_nodes = set()
+        if self.profile_def:
+            for ev in self.profile_def.get("churn") or []:
+                self.churn_nodes.update(ev.get("nodes") or [])
 
         # timeline
         self.send_window = self.duration * 0.90
@@ -373,6 +408,23 @@ class Battle:
         self.chaos_edges = 0
         self._build_topology()
         self._build_pipes()
+        self._apply_tier_pipe()
+
+    def _apply_tier_pipe(self):
+        """The trans-ocean hop is a real long-haul link: jitter and loss on the
+        gateway<->remote edge, configured before any traffic starts."""
+        t = (self.profile_def or {}).get("tier")
+        if not t:
+            return
+        a, b = t["gateway"], t["remote"]
+        edge = tuple(sorted((a, b)))
+        for meta, pipe in zip(self.pipe_meta, self.pipes):
+            if tuple(sorted((meta["src"], meta["dst"]))) != edge:
+                continue
+            pipe.config["jitter_s"] = float(t.get("jitter_s", 0.0))
+            pipe.config["loss"] = max(float(t.get("loss", 0.0)),
+                                      pipe.config["loss"])
+            self.pipes_meta_tier = getattr(self, "pipes_meta_tier", 0) + 1
 
     # -- topology --------------------------------------------------------
     def _build_topology(self):
@@ -433,6 +485,14 @@ class Battle:
         self.sender_thread.start()
         self.monitor_thread = threading.Thread(target=self._monitor_loop, daemon=True)
         self.monitor_thread.start()
+        if self.profile_def and self.profile_def.get("churn"):
+            self.churn_thread = threading.Thread(target=self._churn_worker,
+                                                 daemon=True)
+            self.churn_thread.start()
+        if self.recording:
+            self.recorder_thread = threading.Thread(target=self._recorder_loop,
+                                                    daemon=True)
+            self.recorder_thread.start()
 
     def _spawn_relays(self):
         for i, port in enumerate(self.relay_ports):
@@ -469,11 +529,17 @@ class Battle:
             time.sleep(0.6)
             if self.stopping or self.monitor_stop:
                 return
-            for i, proc in enumerate(self.relay_procs):
-                if proc.poll() is not None and i not in self.expected_dead:
+            for i, proc in enumerate(list(self.relay_procs)):
+                if proc.poll() is not None and proc not in self.expected_dead:
                     with self.lock:
                         if i not in self.unexpected_deaths:
                             self.unexpected_deaths.append(i)
+                            try:
+                                tail = proc.stderr.read().decode(errors="replace")[-600:]
+                            except Exception:
+                                tail = ""
+                            self._death_tails = getattr(self, "_death_tails", {})
+                            self._death_tails[i] = tail
             for i, port in enumerate(self.relay_ports):
                 st = relay_status(port, timeout=0.4)
                 if st is None:
@@ -486,6 +552,10 @@ class Battle:
         self.stopping = True
         self.monitor_stop = True
         self.sender_stop.set()
+        if self.churn_thread is not None:
+            self.churn_thread.join(timeout=3.0)
+        if self.recorder_thread is not None:
+            self.recorder_thread.join(timeout=1.5)
         if self.monitor_thread is not None:
             self.monitor_thread.join(timeout=1.2)
         for p in self.pipes:
@@ -617,7 +687,28 @@ class Battle:
             report = self.evaluate()
         finally:
             self.stop()
+        if self.record_path:
+            self._write_recording(report)
         return report
+
+    def _write_recording(self, report):
+        d = self.profile_def or {}
+        payload = {
+            "profile": self.profile or "custom",
+            "meta": {
+                "title": d.get("title") or "CUSTOM BATTLE",
+                "story": d.get("story") or "",
+                "disclaimer": d.get("disclaimer"),
+                "nodes": self.nodes, "chaos": self.chaos,
+                "duration": self.duration, "seed": self.seed,
+            },
+            "frames": self.frames,
+            "events": self.events,
+            "report": report,
+        }
+        with open(self.record_path, "w") as fh:
+            json.dump(payload, fh, indent=1)
+        return self.record_path
 
     def _scenario(self):
         n = self.nodes
@@ -632,9 +723,13 @@ class Battle:
             due = self.send_window * i / max(1, self.text_messages - 1)
             payload = (f"battle:{self.seed}:{i}: from {sender} to {recipient} "
                        f"— the mesh is not a server").encode()
+            prio = (self.profile_def is not None and
+                    float(self.profile_def.get("priority_ratio") or 0.0) > 0 and
+                    (i % 10) < round(float(self.profile_def["priority_ratio"]) * 10))
             raw = build(payload, self.keys[sender].priv, self.keys[sender].pub,
                         self.keys[recipient].id,
-                        int(time.time()) + 24 * 3600, os.urandom(16))
+                        int(time.time()) + 24 * 3600, os.urandom(16),
+                        flags=PRIORITY_FLAG if prio else 0)
             self.register(raw, "text", sender, recipient, i, payload, due)
 
         # one voice mail: 40 s at 12 kbps = 60 000 B = 150 x 400 B chunks
@@ -665,15 +760,29 @@ class Battle:
         }
 
         # timeline
+        if self.profile_def:
+            self._wait_until(min(0.4, self.duration * 0.05))
+            self._send_tags(self.profile_def.get("tags") or [], "boot")
         self._wait_until(self.kill_at)
         self._kill_relays()
+        waves = (self.profile_def or {}).get("tag_waves") or []
+        for k, wave in enumerate(waves):
+            self._wait_until(self.duration * (0.34 + 0.26 * k))
+            self._send_tags(wave, "wave%d" % (k + 1))
         self._wait_until(self.partition_at)
         self._set_partition(True)
+        if self.profile_def and float(self.profile_def.get("priority_ratio") or 0) > 0:
+            self._wait_until(self.partition_at + 0.3)
+            self._priority_probe()
         self._wait_until(self.partition_at + self.partition_s)
         self._set_partition(False)
 
         # one forged sender (unpinned) and one tampered copy, mid-battle
         self._inject_forgeries()
+
+        # the trans-ocean tier, when the profile asks for it
+        if (self.profile_def or {}).get("tier"):
+            self._tier_crossing()
 
         # MCP agent joins the battle
         self._wait_until(min(self.voice_at - 2.0, self.duration * 0.55))
@@ -707,11 +816,227 @@ class Battle:
             time.sleep(0.2)
         self.drain_s = round(time.monotonic() - (self.t0 + self.duration), 2)
 
-    def _kill_relays(self):
-        victims = self.rng.sample(range(self.nodes), min(self.kill_count, self.nodes))
-        for i in victims:
+    # -- social surface (profile demos) ----------------------------------
+    def _event(self, kind, **kw):
+        t = 0.0 if self.t0 is None else time.monotonic() - self.t0
+        with self._social_lock:
+            self.events.append(dict(kind=kind, t=round(t, 2), **kw))
+
+    def _recorder_loop(self):
+        """Sample relay status every 500 ms. The dashboard replays these frames;
+        it never invents one."""
+        while not self.stopping:
+            sample = []
+            for i, port in enumerate(self.relay_ports):
+                st = relay_status(port, timeout=0.3)
+                if st is None:
+                    sample.append({"idx": i, "port": port, "alive": False})
+                    continue
+                sample.append({
+                    "idx": i, "port": port, "alive": True,
+                    "queue_depth": int(st.get("queue_depth", 0)),
+                    "seen": int(st.get("seen", 0)),
+                    "peers": len(st.get("peers") or []),
+                    "verify_failures": int(st.get("verify_failures", 0)),
+                    "priority_queued": int(st.get("priority_queued", 0)),
+                    "tags": sorted((st.get("tags") or {}).keys()),
+                })
+            with self._social_lock:
+                self.frames.append({
+                    "t": round(time.monotonic() - self.t0, 2),
+                    "nodes": sample,
+                    "delivered": self.delivered_count,
+                })
+                if len(self.frames) > 2400:      # 20 minutes at 2 Hz
+                    del self.frames[:200]
+            time.sleep(0.5)
+
+    def _send_tags(self, items, label):
+        """Claims go to one relay, in order, because first claim is the rule.
+        A claim is control traffic: it never enters the queue and never forwards."""
+        for tag, idx in items:
+            raw = build_tag_claim(tag, self.keys[idx].priv, self.keys[idx].pub)
+            self._raw_send(raw, self.relay_ports[0])
+            with self._social_lock:
+                self.tag_sent.append({"tag": tag, "node": idx, "wave": label})
+            self._event("tag_claim", tag=tag, node=idx, wave=label)
+            time.sleep(0.05)
+        time.sleep(0.15)
+
+    def _priority_probe(self):
+        """Three standard then two priority envelopes into one relay behind a
+        partition. The queue must read P,P,S,S,S at the head. This is the lane
+        proven, not asserted."""
+        port = self.relay_ports[0]
+        sender, recipient = 1, 2
+        if self.nodes < 4:
+            sender, recipient = 0, 1
+        sent = []
+        for i in range(3):
+            payload = b"probe: standard %d" % i
+            raw = build(payload, self.keys[sender].priv, self.keys[sender].pub,
+                        self.keys[recipient].id, int(time.time()) + 3600,
+                        os.urandom(16))
+            self.register(raw, "probe", sender, recipient, 8000 + i, payload,
+                          time.monotonic() - self.t0)
+            self._raw_send(raw, port)
+            sent.append({"class": "s", "digest": hashlib.sha256(payload).hexdigest()[:12]})
+            time.sleep(0.02)
+        for i in range(2):
+            payload = b"probe: priority %d" % i
+            raw = build(payload, self.keys[sender].priv, self.keys[sender].pub,
+                        self.keys[recipient].id, int(time.time()) + 3600,
+                        os.urandom(16), flags=PRIORITY_FLAG)
+            self.register(raw, "probe", sender, recipient, 8100 + i, payload,
+                          time.monotonic() - self.t0)
+            self._raw_send(raw, port)
+            sent.append({"class": "p", "digest": hashlib.sha256(payload).hexdigest()[:12]})
+            time.sleep(0.02)
+        time.sleep(0.5)
+        st = relay_status(port, timeout=0.8) or {}
+        head = st.get("queue_head") or []
+        pos = {h["digest"]: i for i, h in enumerate(head)}
+        p_pos = [pos[s["digest"]] for s in sent if s["class"] == "p" and s["digest"] in pos]
+        s_pos = [pos[s["digest"]] for s in sent if s["class"] == "s" and s["digest"] in pos]
+        ok = bool(p_pos) and (not s_pos or max(p_pos) < min(s_pos))
+        self.priority_result = {
+            "probe_ok": ok,
+            "order": [h["prio"] for h in head[:8]],
+            "priority_found": len(p_pos),
+            "standard_found": len(s_pos),
+            "queue_depth": st.get("queue_depth"),
+        }
+        self._event("priority_probe", ok=ok, order=[h["prio"] for h in head[:5]])
+        return ok
+
+    def _tier_crossing(self):
+        """The Ethereum post office, modeled honestly: the digest crosses, then
+        the envelope bytes travel out of band. Nothing but the digest is stored."""
+        t = (self.profile_def or {}).get("tier")
+        if not t:
+            return
+        g, r = t["gateway"], t["remote"]
+        payload = b"hello vyper: one letter across the water"
+        raw = build(payload, self.keys[g].priv, self.keys[g].pub,
+                    self.keys[r].id, int(time.time()) + 3600, os.urandom(16))
+        rec = self.register(raw, "tier", g, r, 7000, payload,
+                            time.monotonic() - self.t0)
+        digest = hashlib.sha256(raw).hexdigest()
+        posted_at = time.monotonic()
+        with self._social_lock:
+            self.tier["digests"].append(digest)
+        self._event("tier_post", digest=digest[:12], gateway=g, remote=r)
+        time.sleep(float(t.get("block_s", 2.0)))
+        # the far side fetches the letter out of band, then the local mesh carries it
+        for _ in range(3):
+            self._raw_send(raw, self.relay_ports[r])
+            deadline = time.monotonic() + 2.0
+            while time.monotonic() < deadline:
+                if self.is_delivered(rec.env_hash):
+                    break
+                time.sleep(0.05)
+            if self.is_delivered(rec.env_hash):
+                break
+            time.sleep(0.3)
+        delivered = self.is_delivered(rec.env_hash)
+        self.tier_result = {
+            "posted": digest in self.tier["digests"],
+            "delivered": delivered,
+            "block_s": float(t.get("block_s", 2.0)),
+            "payload_onchain": self.tier["payload_bytes"] > 0,
+            "crossing_s": round(time.monotonic() - posted_at, 2),
+            "digest": digest[:12],
+        }
+        self._event("tier_delivered", ok=delivered,
+                    crossing_s=self.tier_result["crossing_s"])
+
+    def _expect_death(self, i):
+        """Declare the CURRENT process on node i a deliberate termination.
+
+        Called before the kill signal: the monitor ticks every 0.6 s and would
+        otherwise sample the gap between kill and restart as an unexpected death.
+        """
+        with self.lock:
             proc = self.relay_procs[i]
-            self.expected_dead.add(i)
+            self.expected_dead.add(proc)
+            return proc
+
+    def _restart_relay(self, i):
+        port = self.relay_ports[i]
+        peers = [m["port"] for m in self.pipe_meta if m["src"] == i]
+        peers.append(self.end_ports[i])
+        if i == 0:
+            peers.append(self.end_ports[self.nodes])
+        cmd = [sys.executable, os.path.abspath(__file__), "--relay-child",
+               "--port", str(port), "--peers", ",".join(str(p) for p in peers),
+               "--backoff-base", "0.02", "--backoff-max", "0.08"]
+        env = os.environ.copy()
+        env["CHHK_KEYDIR"] = json.dumps(
+            {sid: pub.public_bytes(*PUBLIC_RAW).hex()
+             for sid, pub in self.keydir.items()})
+        proc = subprocess.Popen(
+            cmd, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+            stderr=subprocess.PIPE, env=env)
+        with self.lock:
+            # The process being replaced is expected to exit; its replacement is
+            # not, so a restart that crashes shows up as an unexpected death.
+            self.expected_dead.add(self.relay_procs[i])
+            self.relay_procs[i] = proc
+        # A restarted relay has to rebuild its socket, keydir and peers before
+        # the status port answers. A fixed 6 s probe lost slow restarts under
+        # churn load; poll with backoff up to 15 s, then confirm it stays up.
+        deadline = time.monotonic() + 15.0
+        delay = 0.05
+        answered = False
+        while time.monotonic() < deadline:
+            if proc.poll() is not None:
+                return False
+            if relay_status(port, timeout=0.5) is not None:
+                answered = True
+                break
+            time.sleep(delay)
+            delay = min(delay * 1.5, 0.5)
+        if not answered:
+            return False
+        time.sleep(0.25)
+        return proc.poll() is None and relay_status(port, timeout=0.5) is not None
+
+    def _churn_worker(self):
+        events = sorted((self.profile_def or {}).get("churn") or [],
+                        key=lambda e: e["at"])
+        for ev in events:
+            self._wait_until(ev["at"])
+            if self.stopping:
+                return
+            idxs = list(ev.get("nodes") or [])
+            entry = {"at": ev["at"], "nodes": idxs,
+                     "down_s": ev.get("down_s", 1.0), "recovered": False}
+            for i in idxs:
+                proc = self._expect_death(i)
+                if proc.poll() is None:
+                    proc.kill()
+                    try:
+                        proc.wait(timeout=2)
+                    except subprocess.TimeoutExpired:
+                        pass
+            with self._social_lock:
+                self.churn_log.append(entry)
+            self._event("churn_down", nodes=idxs, down_s=entry["down_s"])
+            self._wait_until(ev["at"] + entry["down_s"])
+            if self.stopping:
+                return
+            recovered = True
+            for i in idxs:
+                recovered = self._restart_relay(i) and recovered
+            entry["recovered"] = recovered
+            self._event("churn_up", nodes=idxs, ok=recovered)
+
+    def _kill_relays(self):
+        pool = [i for i in range(self.nodes) if i not in self.churn_nodes]
+        victims = self.rng.sample(pool or list(range(self.nodes)),
+                                 min(self.kill_count, len(pool or range(self.nodes))))
+        for i in victims:
+            proc = self._expect_death(i)
             if proc.poll() is None:
                 proc.kill()
             try:
@@ -719,27 +1044,7 @@ class Battle:
             except subprocess.TimeoutExpired:
                 pass
         for i in victims:
-            port = self.relay_ports[i]
-            peers = [m["port"] for m in self.pipe_meta if m["src"] == i]
-            peers.append(self.end_ports[i])
-            if i == 0:
-                peers.append(self.end_ports[self.nodes])
-            cmd = [sys.executable, os.path.abspath(__file__), "--relay-child",
-                   "--port", str(port), "--peers", ",".join(str(p) for p in peers),
-                   "--backoff-base", "0.02", "--backoff-max", "0.08"]
-            env = os.environ.copy()
-            env["CHHK_KEYDIR"] = json.dumps(
-                {sid: pub.public_bytes(*PUBLIC_RAW).hex()
-                 for sid, pub in self.keydir.items()})
-            self.relay_procs[i] = subprocess.Popen(
-                cmd, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
-                stderr=subprocess.PIPE, env=env)
-        deadline = time.monotonic() + 6
-        for i in victims:
-            while time.monotonic() < deadline:
-                if relay_status(self.relay_ports[i], timeout=0.25) is not None:
-                    break
-                time.sleep(0.05)
+            self._restart_relay(i)
         self.killed = victims
 
     def _set_partition(self, on):
@@ -872,7 +1177,34 @@ class Battle:
                     self.max_queue = max(self.max_queue, int(st.get("queue_depth", 0)))
 
     # -- assertions ------------------------------------------------------
+    def _settle_churn(self):
+        """Wait for the churn worker before reading its log.
+
+        Restarts and the scenario clock are concurrent: wave two starts at
+        10.5 s and a restart that lands at 16 s can still be probing when the
+        scenario ends at 18 s. Evaluating mid-flight read recovered=False for a
+        relay that was seconds from answering. Join the worker, then prove each
+        churned node answers right now.
+        """
+        th = self.churn_thread
+        if th is not None and th.is_alive() and not self.stopping:
+            th.join(timeout=40.0)
+        if not self.churn_log:
+            return
+        deadline = time.monotonic() + 5.0
+        while time.monotonic() < deadline:
+            pending = [i for e in self.churn_log for i in e["nodes"]
+                       if relay_status(self.relay_ports[i], timeout=0.4) is None]
+            if not pending:
+                break
+            time.sleep(0.2)
+        for e in self.churn_log:
+            live = all(relay_status(self.relay_ports[i], timeout=0.5) is not None
+                       for i in e["nodes"])
+            e["recovered"] = bool(e["recovered"] and live)
+
     def evaluate(self):
+        self._settle_churn()
         checks = {}
         failures = []
         relays = {}
@@ -1002,6 +1334,44 @@ class Battle:
         if not checks["corruption_rejected"]:
             failures.append("corrupted traffic produced no verification rejections")
 
+        # 11. social surface, when the profile exercises it
+        tags = {}
+        tag_conflicts = 0
+        for st in relays.values():
+            for tag, info in (st.get("tags") or {}).items():
+                tags.setdefault(tag, info)
+            tag_conflicts += int(st.get("tag_conflicts", 0))
+        expected = list((self.profile_def or {}).get("tags") or [])
+        for wave in (self.profile_def or {}).get("tag_waves") or []:
+            expected.extend(wave)
+        expected_first = {}
+        for tag, node in expected:
+            expected_first.setdefault(tag, node)
+        if expected_first:
+            wrong = [t for t, node in expected_first.items()
+                     if (tags.get(t) or {}).get("key_id")
+                     != self.keys[node].id_hex[:8]]
+            checks["tag_first_claim"] = not wrong
+            if wrong:
+                failures.append("tags not held by their first claimant: "
+                                + ", ".join(sorted(wrong)))
+        if self.priority_result:
+            checks["priority_lane"] = bool(self.priority_result.get("probe_ok"))
+            if not checks["priority_lane"]:
+                failures.append("priority probe order was "
+                                + str(self.priority_result.get("order")))
+        if self.churn_log:
+            checks["churn_survived"] = all(e["recovered"] for e in self.churn_log) \
+                and not self.unexpected_deaths
+            if not checks["churn_survived"]:
+                failures.append("a churned relay did not come back")
+        if self.tier_result:
+            checks["tier_crossed"] = bool(self.tier_result.get("posted")
+                                          and self.tier_result.get("delivered")
+                                          and not self.tier_result.get("payload_onchain"))
+            if not checks["tier_crossed"]:
+                failures.append("tier crossing failed: " + str(self.tier_result))
+
         ok = all(checks.values())
         report = {
             "ok": ok,
@@ -1067,8 +1437,18 @@ class Battle:
                                         for st in relays.values()),
                 "forward_overflows": sum(int(st.get("forward_overflows", 0))
                                          for st in relays.values()),
+                "death_tails": getattr(self, "_death_tails", {}),
             },
             "chaos_stats": chaos,
+            "profile": self.profile,
+            "social": {
+                "tags": tags,
+                "tag_conflicts": tag_conflicts,
+                "tag_claims_sent": len(self.tag_sent),
+                "priority": self.priority_result,
+                "churn": self.churn_log,
+                "tier": self.tier_result,
+            },
             "checks": checks,
             "failures": failures,
         }
@@ -1205,6 +1585,17 @@ def format_report(r):
         f"  checks     {sum(1 for x in r['checks'].values() if x)}/"
         f"{len(r['checks'])} passed" + ("" if r["ok"] else " — FAILED"),
     ]
+    s = r.get("social") or {}
+    if r.get("profile"):
+        pr = s.get("priority") or {}
+        tier = s.get("tier") or {}
+        lines.append(
+            f"  social     @tags {len(s.get('tags') or {})} · "
+            f"conflicts {s.get('tag_conflicts', 0)} · "
+            f"lane {'OK' if pr.get('probe_ok') else 'n/a'} · "
+            f"churn {len(s.get('churn') or [])} · "
+            + (f"tier {tier.get('crossing_s')}s {'OK' if tier.get('delivered') else 'FAIL'}"
+               if tier else "tier none"))
     if r["failures"]:
         lines.append("  failures   " + " | ".join(r["failures"]))
     return "\n".join(lines)
@@ -1229,12 +1620,22 @@ def main(argv=None):
     ap.add_argument("--messages", type=int, default=100,
                     help="text envelopes to send (default 100)")
     ap.add_argument("--json", action="store_true", help="print the report as JSON")
+    ap.add_argument("--profile", choices=mesh_profiles.names(),
+                    help="run one of the four demo profiles "
+                         "(outing, sar, meetup, ocean)")
+    ap.add_argument("--record", metavar="PATH",
+                    help="write the run as a dashboard recording "
+                         "(frames + events + report)")
     ap.add_argument("--quiet", action="store_true")
     args = ap.parse_args(argv)
 
-    battle = Battle(nodes=args.nodes, chaos=args.chaos, duration=args.duration,
-                    seed=args.seed, text_messages=args.messages,
-                    verbose=not args.quiet)
+    kwargs = dict(verbose=not args.quiet, profile=args.profile,
+                  record=args.record)
+    if args.profile is None:
+        kwargs.update(nodes=args.nodes, chaos=args.chaos,
+                      duration=args.duration, seed=args.seed,
+                      text_messages=args.messages)
+    battle = Battle(**kwargs)
     report = battle.run()
     if args.json:
         print(json.dumps(report, indent=2))
