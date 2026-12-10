@@ -136,10 +136,8 @@
   </a>
   <nav class="nav" aria-label="Primary">
     <a href="#devices">Devices</a>
-    <a href="#mesh">The mesh</a>
-    <a href="#voice">Voice</a>
+    <a href="#stack">The mesh</a>
     <a href="#agents">Agents</a>
-    <a href="#specs">Specs</a>
     <a href="#plans">Plans</a>
     <a href="#brand">Brand kit</a>
   </nav>
@@ -147,12 +145,9 @@
   <details class="menu">
     <summary>Menu</summary>
     <nav aria-label="Primary, mobile">
-      <a href="#stack">The stack</a>
       <a href="#devices">Devices</a>
-      <a href="#mesh">The mesh</a>
-      <a href="#voice">Voice</a>
+      <a href="#stack">The mesh</a>
       <a href="#agents">Agents</a>
-      <a href="#specs">Specs</a>
       <a href="#plans">Plans</a>
       <a href="#brand">Brand kit</a>
     </nav>
@@ -181,8 +176,7 @@
       </h1>
 
       <p class="hero-line">upgrade your<br>groupchat to<br>a groupnet.</p>
-      <p class="hero-sub">Invite your friends, bring your agents and neighbors, and launch your own hardened mesh net that keeps you connected no matter what.</p>
-      <p class="hero-sub">Each chhk device is a node for amplifying the network and comes agent-ready. Send a voice or text memo to your network or agent from anywhere. Meaning, your agent can help your whole crew in any situation wherever you go.</p>
+            <p class="hero-sub">Your groupchat deserves to stay live, no matter what happens to the internet. Send voice memos to your crew, your neigbors, and your agent from a hardened meshnet amplified by a handheld device. The more devices, the stronger the network. Or tap into Ethereum to send a message anywhere in the world. Every device can be built at home with minimal investment.</p>
 
       <div class="hero-actions">
         <a class="btn" href="#reserve">Found a node <span aria-hidden="true">→</span></a>
@@ -209,37 +203,6 @@
   </div>
 </section>
 
-
-
-<section class="s s-stack" id="stack">
-  <div class="wrap">
-    <header class="stack-head">
-      <h2 class="reveal">Three ways to get there.<br>None of them need<br>the cloud.</h2>
-      <p class="lede reveal">chhk gets slower and more patient the further it has to go. Pick the tier the day allows.</p>
-    </header>
-
-    <div class="tiers">
-      <article class="tier reveal">
-        <h3>Direct</h3>
-        <p>Two nodes, one radio, line of sight. The shortest distance between two people is a cable you don’t need.</p>
-        <p class="tier-spec">WiFi, 2.4 GHz ESP-NOW. Milliseconds. Two nodes.</p>
-      </article>
-      <article class="tier reveal">
-        <h3>Relay</h3>
-        <p>A neighbour’s node holds the envelope, checks the seal, and passes it on. Duplicates die by hash. TTL is the deadline; the next neighbour is the route.</p>
-        <p class="tier-spec">UDP. SHA-256 dedupe. Eight hops, checked at every relay.</p>
-      </article>
-      <article class="tier reveal">
-        <h3>Post office</h3>
-        <p>If the chain touches the internet anywhere, it posts the digest to Ethereum calldata. Twelve-second blocks make it mail, not chat. No owner, no pause, no upgrade key.</p>
-        <p class="tier-spec">Ethereum L1. About 26k gas. $1.58 at 20 gwei.</p>
-      </article>
-    </div>
-
-    <p class="stack-note reveal">Default depth is three hops. An unbounded web is a diagram, not a radio.</p>
-  </div>
-</section>
-
 <section class="s s-devices" id="devices">
   <div class="wrap">
     <header class="devices-head">
@@ -251,7 +214,35 @@
   <div class="family-stage reveal">
     <div class="wrap">
       <img class="family-svg" src="os/family-sheet.svg" alt="The chhk family drawn to scale: the Hail pocket radio, the taller T3 desk node with a dot grille and one large disc, and the Field radio with a hi-vis band across its lower body." style="width:100%;height:auto;display:block;background:#0F0D0A">
+    </div>
   </div>
+    <div class="wrap">
+      <div class="device-cards">
+        <div class="device-card reveal">
+          <h3>Hail</h3>
+          <p class="role">The pocket radio. A screen, a key, a voice well.</p>
+          <p class="spec">56 × 95 × 19 mm. Five printed parts, ten solder joints, two AAA cells. The screen is the interface: mail, people, nets, the knowledge base.</p>
+          <p class="status"><span class="dot"></span>About $23.50 built at home. Two hours on a bench that already has an iron.</p>
+        </div>
+        <div class="device-card reveal">
+          <h3>T3 Node</h3>
+          <p class="role">The desk node. A grille over one large disc.</p>
+          <p class="spec">66 × 116 × 27 mm, one dial you can find in the dark. The always-on node that holds the mesh together while the pocket radios sleep.</p>
+          <p class="status"><span class="dot"></span>About $24.40 built at home. Four and a half hours, most of it the printer's.</p>
+        </div>
+        <div class="device-card reveal">
+          <h3>Field</h3>
+          <p class="role">The sealed node. Wall-mountable, weather-bound.</p>
+          <p class="spec">68 × 118 × 27 mm, a hi-vis band, four screws on the face. Built for the shed, the gate, the roofline: wherever the mesh needs one more hop.</p>
+          <p class="status"><span class="dot"></span>About $28.90 built at home. Four hours and a gasket.</p>
+        </div>
+      </div>
+      <p class="bom reveal"><strong>Every device can be built at home.</strong> The parts are bought, not sourced: an $8 screen, a $4 radio, filament, and a handful of ten-cent pieces. The full bill of materials — part numbers, street prices, substitutions — lives in the <a href="https://github.com/fiveseven-five/chhk/blob/main/cookbook/ASSEMBLY.md" target="_blank" rel="noopener">cookbook</a>. No build passes $29; the ceiling we design to is $39.</p>
+      <div class="field-note reveal">
+        <p>Claim the build guide when you reserve. Kits follow the founding batch.</p>
+        <a class="go" href="#reserve">Found a node →</a>
+      </div>
+    </div>
 
   <div class="wrap">
     <p class="mesh-caption reveal"><span>A simulated mesh of twelve nodes.</span><span>Three hops. No server in the middle.</span></p>
@@ -363,6 +354,35 @@
   </div>
 </section>
 
+<section class="s s-stack" id="stack">
+  <div class="wrap">
+    <header class="stack-head">
+      <h2 class="reveal">Three ways to get there.<br>None of them need<br>the cloud.</h2>
+      <p class="lede reveal">chhk gets slower and more patient the further it has to go. Pick the tier the day allows.</p>
+    </header>
+
+    <div class="tiers">
+      <article class="tier reveal">
+        <h3>Direct</h3>
+        <p>Two nodes, one radio, line of sight. The shortest distance between two people is a cable you don’t need.</p>
+        <p class="tier-spec">WiFi, 2.4 GHz ESP-NOW. Milliseconds. Two nodes.</p>
+      </article>
+      <article class="tier reveal">
+        <h3>Relay</h3>
+        <p>A neighbour’s node holds the envelope, checks the seal, and passes it on. Duplicates die by hash. TTL is the deadline; the next neighbour is the route.</p>
+        <p class="tier-spec">UDP. SHA-256 dedupe. Eight hops, checked at every relay.</p>
+      </article>
+      <article class="tier reveal">
+        <h3>Post office</h3>
+        <p>If the chain touches the internet anywhere, it posts the digest to Ethereum calldata. Twelve-second blocks make it mail, not chat. No owner, no pause, no upgrade key.</p>
+        <p class="tier-spec">Ethereum L1. About 26k gas. $1.58 at 20 gwei.</p>
+      </article>
+    </div>
+
+    <p class="stack-note reveal">Default depth is three hops. An unbounded web is a diagram, not a radio.</p>
+  </div>
+</section>
+
 <section class="s s-agents" id="agents">
   <div class="wrap agents-grid">
     <div class="agents-copy">
@@ -394,80 +414,6 @@
         <li><b>Speak voice</b> through the speaker.</li>
       </ul>
 
-    </div>
-  </div>
-</section>
-
-<section class="s s-specs" id="specs">
-  <div class="wrap">
-    <header class="specs-head">
-      <h2 class="reveal">Small enough to read.<br>Serious enough to audit.</h2>
-      <p class="lede reveal">Every line below is a claim the code has to keep. No roadmap adjectives.</p>
-    </header>
-
-    <div class="specs-grid">
-      <div class="spec-group reveal">
-        <h3>Envelope <span>v1.1</span></h3>
-        <dl>
-          <div><dt>Magic</dt><dd>CHHK, four bytes</dd></div>
-          <div><dt>Header</dt><dd>version u8, flags u8, hop u16</dd></div>
-          <div><dt>Signature</dt><dd>Ed25519, domain-separated</dd></div>
-          <div><dt>Payload hash</dt><dd>SHA-256, signed</dd></div>
-          <div><dt>Expiry</dt><dd>absolute, signed</dd></div>
-          <div><dt>Verify</dt><dd>mandatory at every hop</dd></div>
-          <div><dt>Voice</dt><dd>forty-second notes, 150 envelopes</dd></div>
-        </dl>
-      </div>
-
-      <div class="spec-group reveal">
-        <h3>Relay</h3>
-        <dl>
-          <div><dt>Transport</dt><dd>UDP, store and forward</dd></div>
-          <div><dt>Trust</dt><dd>pin the key hash on first use</dd></div>
-          <div><dt>Duplicates</dt><dd>die by the signed hash</dd></div>
-          <div><dt>Voice chunks</dt><dd>400 bytes, signed on their own</dd></div>
-          <div><dt>Hop ceiling</dt><dd>8</dd></div>
-          <div><dt>Range, plainly</dt><dd>one hop at a time: your range is the mesh you build</dd></div>
-          <div><dt>Default depth</dt><dd>3</dd></div>
-          <div><dt>Queue</dt><dd>capped, oldest drops</dd></div>
-        </dl>
-      </div>
-
-      <div class="spec-group reveal">
-        <h3>Post office <span>Ethereum L1</span></h3>
-        <dl>
-          <div><dt>Payload</dt><dd>calldata, about 164 bytes</dd></div>
-          <div><dt>Gas</dt><dd>about 26,240</dd></div>
-          <div><dt>Cost</dt><dd>about $1.58 at 20 gwei, $3,000&nbsp;ETH</dd></div>
-          <div><dt>Batch</dt><dd>about $0.08 a message</dd></div>
-          <div><dt>Authority</dt><dd>no owner, no pause</dd></div>
-          <div><dt>Replay</dt><dd>digest-guarded</dd></div>
-        </dl>
-      </div>
-
-      <div class="spec-group reveal">
-        <h3>Radio</h3>
-        <dl>
-          <div><dt>Range</dt><dd>200–400 m line of sight</dd></div>
-          <div><dt>Through walls</dt><dd>30–60 m, two interior walls</dd></div>
-          <div><dt>Runtime</dt><dd>about 25 days on 2 × AAA</dd></div>
-          <div><dt>Band</dt><dd>2.4 GHz ESP-NOW, channel 6</dd></div>
-        </dl>
-        <p class="spec-link">Not a rescue device. No GPS, no SOS, no satellite. It carries mail between nodes you own.</p>
-      </div>
-
-      <div class="spec-group reveal">
-        <h3>Audit <span>audited 2026-12-07</span></h3>
-        <dl>
-          <div><dt>Fuzz batteries</dt><dd>five, clean after fixes</dd></div>
-          <div><dt>Adversarial cases</dt><dd>6,000+ generated, 169 tests</dd></div>
-          <div><dt>Forgeries accepted</dt><dd>zero</dd></div>
-          <div><dt>Findings</dt><dd>ten raised, eight real, all fixed</dd></div>
-          <div><dt>Dependencies</dt><dd>cryptography, pytest</dd></div>
-          <div><dt>License</dt><dd>MIT, planned</dd></div>
-        </dl>
-        <p class="spec-link"><a href="https://github.com/fiveseven-five/chhk/blob/main/docs/DUAL-AUDIT-20261207.md" target="_blank" rel="noopener">Read the audit trail</a></p>
-      </div>
     </div>
   </div>
 </section>
@@ -569,6 +515,7 @@
     <p class="plans-cta reveal"><a href="#reserve">Found a node</a></p>
   </div>
 </section>
+
 <section class="s s-reserve" id="reserve">
   <div class="wrap">
     <header class="reserve-head">
@@ -759,8 +706,7 @@
       <nav aria-label="Protocol">
         <p class="fh">Protocol</p>
         <a href="#stack">Relay rules</a>
-        <a href="#specs">Envelope v1.1</a>
-        <a href="#voice">Voice notes</a>
+                <a href="#voice">Voice notes</a>
         <a href="#agents">MCP tools</a>
       </nav>
       <nav aria-label="Devices">
