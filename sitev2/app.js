@@ -211,7 +211,7 @@
       }
     } catch (e) { /* private mode */ }
 
-    form.addEventListener('submit', (ev) => {
+    form.addEventListener('submit', async (ev) => {
       ev.preventDefault();
       const value = (email.value || '').trim();
       const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
@@ -223,15 +223,36 @@
         return;
       }
       email.removeAttribute('aria-invalid');
-      try { localStorage.setItem('chhk-reserve', value); } catch (e) { /* private mode */ }
-      note.textContent = 'A place is held in this browser for ' + value + '. The real list opens with the first batch; nothing left this page.';
-      note.classList.add('ok');
       const btn = form.querySelector('button');
-      if (btn) {
-        btn.textContent = 'Held here ✓';
-        btn.style.background = 'var(--sand)';
+      if (btn) btn.disabled = true;
+      note.textContent = 'Sending. One hop.';
+      note.classList.remove('ok');
+      try {
+        const res = await fetch('/api/cohort', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ email: value })
+        });
+        const out = await res.json().catch(() => ({}));
+        if (res.ok && out.ok) {
+          try { localStorage.setItem('chhk-reserve', value); } catch (e) { /* private mode */ }
+          note.textContent = 'You are on the list. Cookbook updates, firmware drops, a handle at first boot. Nothing else.';
+          note.classList.add('ok');
+          if (btn) {
+            btn.textContent = 'On the list ✓';
+            btn.style.background = 'var(--sand)';
+          }
+        } else {
+          note.textContent = out.error || 'The relay dropped that one. Try again.';
+          note.classList.remove('ok');
+          if (btn) btn.disabled = false;
+        }
+      } catch (e) {
+        note.textContent = 'No route to the list right now. Try again in a minute.';
+        note.classList.remove('ok');
+        if (btn) btn.disabled = false;
       }
-    });
+    }););
   }
 
   /* ---------- quiet pointer parallax on the hero device ---------- */
@@ -271,3 +292,33 @@
       setTimeout(() => { btn.textContent = was; btn.classList.remove('copied'); }, 1400);
     });
   });
+
+
+/* ---- OS boot frame player (protocol timing: 8 x 82.5 ms) ---- */
+(function(){
+  var img = document.getElementById('os-boot-frame');
+  if (!img) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var q = new URLSearchParams(location.search);
+  var FRAMES = 8, STEP = 82.5;
+  function pad(i){ return (i < 10 ? '0' : '') + i; }
+  function show(i){ img.src = 'os/boot-' + pad(i) + '.svg'; }
+  if (q.has('t')) {
+    show(Math.min(FRAMES - 1, Math.floor((parseFloat(q.get('t')) || 0) / STEP)));
+    return;
+  }
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      var i = 0;
+      show(0);
+      var timer = setInterval(function(){
+        i += 1;
+        if (i >= FRAMES) { clearInterval(timer); show(FRAMES - 1); return; }
+        show(i);
+      }, STEP);
+    });
+  }, {threshold: 0.4});
+  io.observe(img);
+})();

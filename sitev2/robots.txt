@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chhk.will-patterson.com/sitemap.xml
+Sitemap: https://chhk-site.fivesevenfive.workers.dev/sitemap.xml

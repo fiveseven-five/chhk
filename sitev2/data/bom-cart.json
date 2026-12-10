@@ -1,0 +1,30 @@
+{
+  "generated_from": "cookbook/ASSEMBLY.md §1",
+  "currency": "USD",
+  "skus": [
+    {
+      "sku": "HAIL",
+      "name": "Hail",
+      "file": "hail/bom-cart.json",
+      "kit_total": 19.24,
+      "all_in_total": 20.6,
+      "parts_count": 10
+    },
+    {
+      "sku": "T3",
+      "name": "T3 Node",
+      "file": "t3/bom-cart.json",
+      "kit_total": 21.84,
+      "all_in_total": 23.2,
+      "parts_count": 8
+    },
+    {
+      "sku": "FIELD",
+      "name": "Field",
+      "file": "field/bom-cart.json",
+      "kit_total": 25.04,
+      "all_in_total": 26.4,
+      "parts_count": 11
+    }
+  ]
+}

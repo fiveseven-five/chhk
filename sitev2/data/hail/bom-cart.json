@@ -1,0 +1,133 @@
+{
+  "sku": "HAIL",
+  "name": "Hail",
+  "slug": "hail",
+  "currency": "USD",
+  "kit_total": 19.24,
+  "all_in_total": 20.6,
+  "parts_count": 10,
+  "difficulty": {
+    "level": 2,
+    "of": 5
+  },
+  "print_time": "1 h 33",
+  "print_mass_g": 19.8,
+  "bench_time": "2 h 40",
+  "source": "cookbook/ASSEMBLY.md §1.1",
+  "upgrade": {
+    "cart_url_template": "https://www.amazon.com/gp/aws/cart/add.html?ASIN.1={asin}&Quantity.1={qty}",
+    "note": "Search links now: they never rot. Once every line has a verified ASIN (one manual pass), swap search_url for the cart-url template and add an 'Add all parts' action that opens the cart URLs in sequence."
+  },
+  "lines": [
+    {
+      "n": 1,
+      "part": "128 × 64 0.96″ OLED, I2C, SSD1306",
+      "qty": 1,
+      "price": 8.0,
+      "arrives": "a 27 × 27 mm module, 4 pins, 3.3 V",
+      "search_url": "https://www.amazon.com/s?k=0.96+inch+128x64+OLED+I2C+SSD1306+4+pin",
+      "substitution": "1.3″ SH1106 128 × 64 ($9.50): bigger window, print the faceplate with WINDOW at 30 × 24; or 0.91″ 128 × 32 ($7.00): half the rows, edit the firmware's PANEL_H",
+      "substitution_url": "https://www.amazon.com/s?k=1.3+inch+SH1106+128x64+OLED+I2C",
+      "delta": "+1.50 / −1.00"
+    },
+    {
+      "n": 2,
+      "part": "ESP32-C3 SuperMini",
+      "qty": 1,
+      "price": 4.0,
+      "arrives": "22.5 × 18 mm, USB-C, 4 MB flash",
+      "search_url": "https://www.amazon.com/s?k=ESP32-C3+SuperMini+USB-C",
+      "substitution": "ESP32-S3-Zero ($6.00), same footprint, build -DCHHK_MCU=s3; or XIAO ESP32C3 ($5.00), change 4 pin defines in board.h",
+      "substitution_url": "https://www.amazon.com/s?k=ESP32-S3-Zero",
+      "delta": "+1.00 to +2.00"
+    },
+    {
+      "n": 3,
+      "part": "12 mm tactile switch, 20-pack",
+      "qty": 1,
+      "price": 0.4,
+      "arrives": "20 switches, 6 × 6 mm body, 4.3 mm stem",
+      "search_url": "https://www.amazon.com/s?k=12mm+tactile+switch+6x6mm+20+pack",
+      "substitution": "any 6 mm through-hole tact; shorten the cap stem by the difference (2.4 mm is drawn for a 4.3 mm stem)",
+      "substitution_url": "https://www.amazon.com/s?k=6mm+tactile+switch+through+hole",
+      "delta": "0"
+    },
+    {
+      "n": 4,
+      "part": "5 V active buzzer, 12 mm, 10-pack",
+      "qty": 1,
+      "price": 0.7,
+      "arrives": "10 buzzers, 2 leads",
+      "search_url": "https://www.amazon.com/s?k=3V+active+buzzer+12mm+10+pack",
+      "substitution": "buy 3 V active, not 5 V — see §1.4. Same price, same 10-pack",
+      "substitution_url": "https://www.amazon.com/s?k=3V+active+buzzer+12mm",
+      "delta": "0"
+    },
+    {
+      "n": 5,
+      "part": "2 × AAA holder with tabs",
+      "qty": 1,
+      "price": 0.7,
+      "arrives": "57 × 25 × 14 mm plastic holder, or 2 PCB clips",
+      "search_url": "https://www.amazon.com/s?k=2x+AAA+battery+holder+with+tabs",
+      "substitution": "2 × AAA PCB clips + a printed strap: cheaper, 1.2 mm thinner, more soldering",
+      "substitution_url": "https://www.amazon.com/s?k=AAA+battery+PCB+clips",
+      "delta": "−0.20"
+    },
+    {
+      "n": 6,
+      "part": "M3 heat-set inserts + screws, 100 ea",
+      "qty": 1,
+      "price": 0.24,
+      "arrives": "100 inserts (4.0 × 6.0) + 100 M3 × 8",
+      "search_url": "https://www.amazon.com/s?k=M3+heat+set+inserts+M3x8+screws+100",
+      "substitution": "M3 × 8 self-tapping into a 2.7 mm hole: print the body with INS_D=2.7, no iron needed, holds twice then strips",
+      "substitution_url": "https://www.amazon.com/s?k=M3x8+self+tapping+screws",
+      "delta": "−0.20"
+    },
+    {
+      "n": 7,
+      "part": "5 mm RGB LED, 20-pack",
+      "qty": 1,
+      "price": 0.3,
+      "arrives": "20 LEDs, 4 legs",
+      "search_url": "https://www.amazon.com/s?k=5mm+RGB+LED+20+pack",
+      "substitution": "5 mm amber LED, 20-pack ($0.20): one resistor instead of three",
+      "substitution_url": "https://www.amazon.com/s?k=5mm+amber+LED+20+pack",
+      "delta": "−0.10"
+    },
+    {
+      "n": 8,
+      "part": "2 mm paracord + cord lock",
+      "qty": 1,
+      "price": 1.2,
+      "arrives": "3 m + 2 locks",
+      "search_url": "https://www.amazon.com/s?k=2mm+paracord+3m+cord+lock",
+      "substitution": "2 mm reflective cord, or a 3 mm shock cord (needs the Ø5 bore opened to 5.6)",
+      "substitution_url": "https://www.amazon.com/s?k=2mm+reflective+paracord",
+      "delta": "0"
+    },
+    {
+      "n": 9,
+      "part": "PETG, 40 g",
+      "qty": 1,
+      "price": 0.8,
+      "arrives": "sand + loam + spark, two colour swaps",
+      "search_url": "https://www.amazon.com/s?k=PETG+filament+1.75mm",
+      "substitution": "PETG-HF prints cleaner; ASA if the device lives in a car. PLA will creep at 55 °C and the band will not hold",
+      "substitution_url": "https://www.amazon.com/s?k=PETG+HF+filament+1.75mm",
+      "delta": "+0.10"
+    },
+    {
+      "n": 10,
+      "part": "Voice kit: MAX9814 mic amp + MAX98357A amp + 8 Ω speaker",
+      "qty": 1,
+      "price": 2.9,
+      "arrives": "three modules, pre-wired leads, 100 mm",
+      "search_url": "https://www.amazon.com/s?k=MAX9814+MAX98357A+8+ohm+speaker+module",
+      "substitution": "MAX4466 + PAM8302 modules (−$0.50): no AGC, more hiss; §1.4",
+      "substitution_url": "https://www.amazon.com/s?k=MAX4466+PAM8302+microphone+amplifier",
+      "delta": "−0.50"
+    }
+  ]
+}

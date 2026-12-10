@@ -1,0 +1,111 @@
+{
+  "sku": "T3",
+  "name": "T3 Node",
+  "slug": "t3",
+  "currency": "USD",
+  "kit_total": 21.84,
+  "all_in_total": 23.2,
+  "parts_count": 8,
+  "difficulty": {
+    "level": 3,
+    "of": 5
+  },
+  "print_time": "3 h 11",
+  "print_mass_g": 48.2,
+  "bench_time": "4 h 30",
+  "source": "cookbook/ASSEMBLY.md §1.2",
+  "upgrade": {
+    "cart_url_template": "https://www.amazon.com/gp/aws/cart/add.html?ASIN.1={asin}&Quantity.1={qty}",
+    "note": "Search links now: they never rot. Once every line has a verified ASIN (one manual pass), swap search_url for the cart-url template and add an 'Add all parts' action that opens the cart URLs in sequence."
+  },
+  "lines": [
+    {
+      "n": 1,
+      "part": "128 × 32 0.91″ OLED strip, I2C",
+      "qty": 1,
+      "price": 8.0,
+      "arrives": "27 × 12 mm module",
+      "search_url": "https://www.amazon.com/s?k=0.91+inch+128x32+OLED+I2C",
+      "substitution": "0.96″ 128 × 64 ($8.00) mounted sideways: two rows instead of one, edit PANEL_H",
+      "substitution_url": "https://www.amazon.com/s?k=0.96+inch+128x64+OLED+I2C",
+      "delta": "0"
+    },
+    {
+      "n": 2,
+      "part": "ESP32-C3 SuperMini",
+      "qty": 1,
+      "price": 4.0,
+      "arrives": "as above",
+      "search_url": "https://www.amazon.com/s?k=ESP32-C3+SuperMini+USB-C",
+      "substitution": "as above",
+      "substitution_url": "https://www.amazon.com/s?k=ESP32-S3-Zero",
+      "delta": "+1.00 to +2.00"
+    },
+    {
+      "n": 3,
+      "part": "30 mm arcade microswitch",
+      "qty": 1,
+      "price": 4.5,
+      "arrives": "30 mm body, 3.5 N, 4 mm throw, 2 leads + 2 for the lamp",
+      "search_url": "https://www.amazon.com/s?k=30mm+arcade+microswitch+snap+in",
+      "substitution": "any 30 mm snap-in microswitch; if it has a 12 V lamp, ignore the lamp leads",
+      "substitution_url": "https://www.amazon.com/s?k=30mm+snap+in+microswitch",
+      "delta": "−1.00"
+    },
+    {
+      "n": 4,
+      "part": "5 V active buzzer, 12 mm, 10-pack",
+      "qty": 1,
+      "price": 0.7,
+      "arrives": "as above",
+      "search_url": "https://www.amazon.com/s?k=3V+active+buzzer+12mm+10+pack",
+      "substitution": "3 V active, as above",
+      "substitution_url": "https://www.amazon.com/s?k=3V+active+buzzer+12mm",
+      "delta": "0"
+    },
+    {
+      "n": 5,
+      "part": "2 × AAA holder",
+      "qty": 1,
+      "price": 0.7,
+      "arrives": "as above",
+      "search_url": "https://www.amazon.com/s?k=2x+AAA+battery+holder+with+tabs",
+      "substitution": "as above; the desk node can also run from USB-C with no cells",
+      "substitution_url": "https://www.amazon.com/s?k=AAA+battery+PCB+clips",
+      "delta": "0"
+    },
+    {
+      "n": 6,
+      "part": "M3 heat-set inserts + screws",
+      "qty": 1,
+      "price": 0.24,
+      "arrives": "as above",
+      "search_url": "https://www.amazon.com/s?k=M3+heat+set+inserts+M3x8+screws+100",
+      "substitution": "as above",
+      "substitution_url": "https://www.amazon.com/s?k=M3x8+self+tapping+screws",
+      "delta": "0"
+    },
+    {
+      "n": 7,
+      "part": "PETG, 52 g",
+      "qty": 1,
+      "price": 0.8,
+      "arrives": "sand + loam",
+      "search_url": "https://www.amazon.com/s?k=PETG+filament+1.75mm",
+      "substitution": "as above",
+      "substitution_url": "https://www.amazon.com/s?k=PETG+HF+filament+1.75mm",
+      "delta": "0"
+    },
+    {
+      "n": 8,
+      "part": "Voice kit: MAX9814 + MAX98357A + 8 Ω speaker",
+      "qty": 1,
+      "price": 2.9,
+      "arrives": "as above",
+      "search_url": "https://www.amazon.com/s?k=MAX9814+MAX98357A+8+ohm+speaker+module",
+      "substitution": "as above",
+      "substitution_url": "https://www.amazon.com/s?k=MAX4466+PAM8302+microphone+amplifier",
+      "delta": "−0.50"
+    }
+  ]
+}

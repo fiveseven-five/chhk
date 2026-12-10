@@ -205,7 +205,7 @@ html.js .reveal.in{opacity:1;transform:none}
 .plan-copy p{margin:0 0 16px;max-width:46ch;font-size:17px;line-height:1.62;color:var(--muted)}
 .plan-copy p:last-child{margin-bottom:0}
 .plan-copy .plan-lede{max-width:40ch;color:var(--loam);font-size:19px;line-height:1.5}
-.plan-note{margin:0;max-width:32ch;font-size:15px;line-height:1.58;color:var(--muted)}
+.plan-note{margin:0;max-width:36ch;font-size:15px;line-height:1.58;color:var(--muted)}
 .plans-flywheel{
   margin:clamp(44px,5vw,72px) 0 0;max-width:52ch;
   font-size:clamp(21px,2.2vw,27px);line-height:1.32;letter-spacing:-.01em;color:var(--loam);
@@ -804,4 +804,25 @@ html.js .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){.copy-btn{transition:none}}
 
 /* secondary lede: same voice, one step down */
-.lede-sub{max-width:56ch;color:var(--muted);font-size:clamp(16px,1.3vw,18px)}
+
+
+/* ---- OS on the panel ---- */
+.s-os .os-stage{
+  margin-top:clamp(44px,5vw,64px);
+  background:var(--deep);
+  padding:clamp(18px,3vw,40px);
+}
+.os-boot{margin:0 0 clamp(18px,2.4vw,30px)}
+.os-boot img{display:block;width:min(552px,88%);height:auto;margin:0 auto;background:#0F0D0A}
+.os-boot figcaption{display:flex;justify-content:space-between;gap:16px;
+  margin-top:10px;color:var(--faint);font-size:13px}
+.os-screens{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.6vw,18px)}
+.os-screens figure{margin:0}
+.os-screens img{display:block;width:100%;height:auto;background:#0F0D0A}
+.os-screens figcaption{display:flex;justify-content:space-between;gap:10px;
+  margin-top:8px;color:var(--faint);font-size:12.5px}
+.os-note{margin:clamp(18px,2.4vw,30px) 0 0;color:var(--muted);font-size:14px;max-width:60ch}
+@media (max-width:760px){
+  .os-screens{grid-template-columns:repeat(2,1fr)}
+  .os-boot img{width:100%}
+}

@@ -1,0 +1,28 @@
+# chhk
+
+> A store-and-forward mesh mail protocol for when the internet degrades or disappears. Signed envelopes, neighbour relays, a small device you build at the kitchen table, and a post office on Ethereum L1.
+
+chhk is open hardware and open software: CERN-OHL-S hardware, GPL-3 firmware, CC-BY-SA cookbook. The site documents the protocol, three buildable devices (hail, T3, field), a 40-second voice-mail layer that rides the same signed envelopes, MCP tooling that lets an AI agent act as a first-class correspondent on the mesh, and a builder cohort for the people who will found the first meshnets.
+
+## Sections
+
+- [The stack](https://chhk.will-patterson.com/#stack): relay rules, envelope format, store-and-forward design
+- [The devices](https://chhk.will-patterson.com/#devices): hail (pocket), T3 (desk), field (wall): buildable from a parts sheet, 3D-printable shells
+- [Voice](https://chhk.will-patterson.com/#voice): forty-second voice notes carried as 150 signed 400-byte envelopes, reassembled at the far end
+- [Agents](https://chhk.will-patterson.com/#agents): the agent as correspondent: its own Ed25519 key, TOFU-pinned, contact-gated consent, never executable
+- [Specs](https://chhk.will-patterson.com/#specs): every line a claim the code has to keep: envelope v1.1, hop ceiling 8, 169 tests, 6,000+ fuzz cases
+- [The builder cohort](https://chhk.will-patterson.com/#reserve): the list for people building a node: cookbook updates, firmware drops, a handle at first boot. No preorder, no ship date.
+
+## Facts
+
+- Protocol: store-and-forward UDP mesh mail; envelopes signed with Ed25519, verified at every hop
+- Voice: 40 seconds = about 150 envelopes of 400 bytes, reassembled at the destination
+- Adversarial testing: 169 tests, 6,000+ property/fuzz cases, 8 documented red-team findings all fixed
+- Simulator: a 12-node mesh battle (`scripts/mesh_sim.py`) ships in the repo: 100 of 100 mail delivered, zero forgeries
+- Cost: the pocket device builds from $19.24 in parts; every line item is published
+- Licence: CERN-OHL-S (hardware), GPL-3 (firmware), CC-BY-SA (cookbook)
+
+## Repository
+
+https://github.com/fiveseven-five/chhk
+

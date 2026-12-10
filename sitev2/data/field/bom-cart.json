@@ -1,0 +1,144 @@
+{
+  "sku": "FIELD",
+  "name": "Field",
+  "slug": "field",
+  "currency": "USD",
+  "kit_total": 25.04,
+  "all_in_total": 26.4,
+  "parts_count": 11,
+  "difficulty": {
+    "level": 4,
+    "of": 5
+  },
+  "print_time": "2 h 30",
+  "print_mass_g": 36.0,
+  "bench_time": "4 h 05",
+  "source": "cookbook/ASSEMBLY.md §1.3",
+  "upgrade": {
+    "cart_url_template": "https://www.amazon.com/gp/aws/cart/add.html?ASIN.1={asin}&Quantity.1={qty}",
+    "note": "Search links now: they never rot. Once every line has a verified ASIN (one manual pass), swap search_url for the cart-url template and add an 'Add all parts' action that opens the cart URLs in sequence."
+  },
+  "lines": [
+    {
+      "n": 1,
+      "part": "128 × 64 0.96″ OLED",
+      "qty": 1,
+      "price": 8.0,
+      "arrives": "as above",
+      "search_url": "https://www.amazon.com/s?k=0.96+inch+128x64+OLED+I2C+SSD1306+4+pin",
+      "substitution": "as above",
+      "substitution_url": "https://www.amazon.com/s?k=1.3+inch+SH1106+128x64+OLED+I2C",
+      "delta": "0"
+    },
+    {
+      "n": 2,
+      "part": "ESP32-C3 SuperMini",
+      "qty": 1,
+      "price": 4.0,
+      "arrives": "as above",
+      "search_url": "https://www.amazon.com/s?k=ESP32-C3+SuperMini+USB-C",
+      "substitution": "as above",
+      "substitution_url": "https://www.amazon.com/s?k=ESP32-S3-Zero",
+      "delta": "0"
+    },
+    {
+      "n": 3,
+      "part": "30 mm arcade microswitch",
+      "qty": 1,
+      "price": 4.5,
+      "arrives": "as above",
+      "search_url": "https://www.amazon.com/s?k=30mm+arcade+microswitch+snap+in",
+      "substitution": "as above",
+      "substitution_url": "https://www.amazon.com/s?k=30mm+snap+in+microswitch",
+      "delta": "−1.00"
+    },
+    {
+      "n": 4,
+      "part": "5 V active buzzer",
+      "qty": 1,
+      "price": 0.7,
+      "arrives": "as above",
+      "search_url": "https://www.amazon.com/s?k=3V+active+buzzer+12mm+10+pack",
+      "substitution": "3 V active, as above",
+      "substitution_url": "https://www.amazon.com/s?k=3V+active+buzzer+12mm",
+      "delta": "0"
+    },
+    {
+      "n": 5,
+      "part": "2 × AAA holder",
+      "qty": 1,
+      "price": 0.7,
+      "arrives": "as above",
+      "search_url": "https://www.amazon.com/s?k=2x+AAA+battery+holder+with+tabs",
+      "substitution": "as above",
+      "substitution_url": "https://www.amazon.com/s?k=AAA+battery+PCB+clips",
+      "delta": "0"
+    },
+    {
+      "n": 6,
+      "part": "2 mm silicone O-ring cord",
+      "qty": 1,
+      "price": 1.6,
+      "arrives": "2 m of cord — five builds at 0.4 m",
+      "search_url": "https://www.amazon.com/s?k=2mm+silicone+O-ring+cord",
+      "substitution": "2 mm silicone cord by the metre ($4/m): one build costs $1.60, same",
+      "substitution_url": "https://www.amazon.com/s?k=2mm+silicone+cord+by+the+metre",
+      "delta": "0"
+    },
+    {
+      "n": 7,
+      "part": "M3 heat-set inserts + screws",
+      "qty": 1,
+      "price": 0.24,
+      "arrives": "as above",
+      "search_url": "https://www.amazon.com/s?k=M3+heat+set+inserts+M3x8+screws+100",
+      "substitution": "as above",
+      "substitution_url": "https://www.amazon.com/s?k=M3x8+self+tapping+screws",
+      "delta": "0"
+    },
+    {
+      "n": 8,
+      "part": "8 × 3 mm neodymium discs, 20-pack",
+      "qty": 1,
+      "price": 0.4,
+      "arrives": "20 magnets, 10 builds' worth",
+      "search_url": "https://www.amazon.com/s?k=8x3mm+neodymium+disc+magnets+20+pack",
+      "substitution": "8 × 2 mm: the pocket is 3.4 deep, so add a 1 mm printed shim",
+      "substitution_url": "https://www.amazon.com/s?k=8x2mm+neodymium+disc+magnets",
+      "delta": "−0.10"
+    },
+    {
+      "n": 9,
+      "part": "Matte safety-orange PETG",
+      "qty": 1,
+      "price": 0.8,
+      "arrives": "40 g",
+      "search_url": "https://www.amazon.com/s?k=orange+PETG+filament+1.75mm",
+      "substitution": "any orange PETG; do not substitute paint — the area law is measured on the part",
+      "substitution_url": "https://www.amazon.com/s?k=orange+PETG+HF+filament+1.75mm",
+      "delta": "0"
+    },
+    {
+      "n": 10,
+      "part": "2 mm paracord + cord lock",
+      "qty": 1,
+      "price": 1.2,
+      "arrives": "as above",
+      "search_url": "https://www.amazon.com/s?k=2mm+paracord+3m+cord+lock",
+      "substitution": "as above",
+      "substitution_url": "https://www.amazon.com/s?k=2mm+reflective+paracord",
+      "delta": "0"
+    },
+    {
+      "n": 11,
+      "part": "Voice kit: MAX9814 + MAX98357A + 8 Ω speaker",
+      "qty": 1,
+      "price": 2.9,
+      "arrives": "as above",
+      "search_url": "https://www.amazon.com/s?k=MAX9814+MAX98357A+8+ohm+speaker+module",
+      "substitution": "as above; pot the amp's screw terminal with silicone in a wet build",
+      "substitution_url": "https://www.amazon.com/s?k=MAX4466+PAM8302+microphone+amplifier",
+      "delta": "−0.50"
+    }
+  ]
+}
