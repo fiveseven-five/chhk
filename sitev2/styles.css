@@ -510,6 +510,7 @@ html.js .reveal.in{opacity:1;transform:none}
 
 /* ---------- 06 member of the mesh ---------- */
 .s-member{background:var(--deep)}
+.s-factory{background:var(--deep)}
 .member-head{display:grid;grid-template-columns:7fr 4fr;gap:40px;align-items:end}
 .member-head .lede{padding-bottom:8px}
 .pillars{
