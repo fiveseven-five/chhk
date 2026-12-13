@@ -1,6 +1,6 @@
 # CHHK — L5 red team report
 
-**Target:** `/Users/willpatterson/chhk` @ `1268f5c2` (fuzz wave + LAN battle build)
+**Target:** `~/chhk` @ `1268f5c2` (fuzz wave + LAN battle build)
 **Engagement:** fresh adversarial pass against the public claims, not a re-run of the defenders' tests.
 **Date:** 2026-12-08
 **Method:** hostile source review → exploit scripts written first (`tests/test_redteam_*.py`) → pre-fix runs captured → minimal fixes → full suite.

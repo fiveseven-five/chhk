@@ -1,0 +1,2372 @@
+{
+ "profile": "ocean",
+ "meta": {
+  "title": "TRANS-OCEAN HELLO",
+  "story": "A Denver node writes one hello to Vyper across an ocean. The mesh carries it to a gateway. The gateway posts the digest. One scaled block later the far side has the letter.",
+  "disclaimer": null,
+  "nodes": 6,
+  "chaos": 0.1,
+  "duration": 16.0,
+  "seed": 1
+ },
+ "frames": [
+  {
+   "t": 0.17,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 0,
+     "seen": 0,
+     "peers": 6,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 0,
+     "seen": 0,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 0,
+     "seen": 0,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 0,
+     "seen": 0,
+     "peers": 5,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 0,
+     "seen": 0,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 0,
+     "seen": 0,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    }
+   ],
+   "delivered": 0
+  },
+  {
+   "t": 0.72,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 1,
+     "seen": 1,
+     "peers": 6,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": [
+      "denver",
+      "vyper"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 1,
+     "seen": 1,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 1,
+     "seen": 1,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 1,
+     "seen": 1,
+     "peers": 5,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 1,
+     "seen": 1,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 1,
+     "seen": 1,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": []
+    }
+   ],
+   "delivered": 1
+  },
+  {
+   "t": 1.29,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 2,
+     "seen": 2,
+     "peers": 6,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": [
+      "denver",
+      "vyper"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 2,
+     "seen": 2,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 2,
+     "seen": 2,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 2,
+     "seen": 2,
+     "peers": 5,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 2,
+     "seen": 2,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 2,
+     "seen": 2,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": []
+    }
+   ],
+   "delivered": 2
+  },
+  {
+   "t": 1.81,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 3,
+     "seen": 3,
+     "peers": 6,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": [
+      "denver",
+      "vyper"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 3,
+     "seen": 3,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 3,
+     "seen": 3,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 3,
+     "seen": 3,
+     "peers": 5,
+     "verify_failures": 1,
+     "priority_queued": 1,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 3,
+     "seen": 3,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 3,
+     "seen": 3,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": []
+    }
+   ],
+   "delivered": 3
+  },
+  {
+   "t": 2.39,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 4,
+     "seen": 4,
+     "peers": 6,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": [
+      "denver",
+      "vyper"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 4,
+     "seen": 4,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 4,
+     "seen": 4,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 4,
+     "seen": 4,
+     "peers": 5,
+     "verify_failures": 1,
+     "priority_queued": 1,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 4,
+     "seen": 4,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 4,
+     "seen": 4,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": []
+    }
+   ],
+   "delivered": 4
+  },
+  {
+   "t": 2.94,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 5,
+     "seen": 5,
+     "peers": 6,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": [
+      "denver",
+      "vyper"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 5,
+     "seen": 5,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 5,
+     "seen": 5,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 5,
+     "seen": 5,
+     "peers": 5,
+     "verify_failures": 1,
+     "priority_queued": 1,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 5,
+     "seen": 5,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 5,
+     "seen": 5,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": []
+    }
+   ],
+   "delivered": 5
+  },
+  {
+   "t": 3.52,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 6,
+     "seen": 6,
+     "peers": 6,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": [
+      "denver",
+      "vyper"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 6,
+     "seen": 6,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 6,
+     "seen": 6,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 6,
+     "seen": 6,
+     "peers": 5,
+     "verify_failures": 1,
+     "priority_queued": 1,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 6,
+     "seen": 6,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 6,
+     "seen": 6,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": []
+    }
+   ],
+   "delivered": 6
+  },
+  {
+   "t": 4.1,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 7,
+     "seen": 7,
+     "peers": 6,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": [
+      "denver",
+      "vyper"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 7,
+     "seen": 7,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 7,
+     "seen": 7,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 7,
+     "seen": 7,
+     "peers": 5,
+     "verify_failures": 1,
+     "priority_queued": 1,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 7,
+     "seen": 7,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 7,
+     "seen": 7,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": []
+    }
+   ],
+   "delivered": 7
+  },
+  {
+   "t": 4.67,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 8,
+     "seen": 8,
+     "peers": 6,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": [
+      "denver",
+      "vyper"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 8,
+     "seen": 8,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 8,
+     "seen": 8,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 8,
+     "seen": 8,
+     "peers": 5,
+     "verify_failures": 1,
+     "priority_queued": 1,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 8,
+     "seen": 8,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 7,
+     "seen": 7,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": []
+    }
+   ],
+   "delivered": 7
+  },
+  {
+   "t": 5.22,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 9,
+     "seen": 9,
+     "peers": 6,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": [
+      "denver",
+      "vyper"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 9,
+     "seen": 9,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 9,
+     "seen": 9,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 9,
+     "seen": 9,
+     "peers": 5,
+     "verify_failures": 1,
+     "priority_queued": 1,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 8,
+     "seen": 8,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 7,
+     "seen": 7,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": []
+    }
+   ],
+   "delivered": 8
+  },
+  {
+   "t": 5.74,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 10,
+     "seen": 10,
+     "peers": 6,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": [
+      "denver",
+      "vyper"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 10,
+     "seen": 10,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 10,
+     "seen": 10,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 10,
+     "seen": 10,
+     "peers": 5,
+     "verify_failures": 1,
+     "priority_queued": 1,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 9,
+     "seen": 9,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 9,
+     "seen": 9,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": []
+    }
+   ],
+   "delivered": 9
+  },
+  {
+   "t": 6.25,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 10,
+     "seen": 10,
+     "peers": 6,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": [
+      "denver",
+      "vyper"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 10,
+     "seen": 10,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 10,
+     "seen": 10,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 10,
+     "seen": 10,
+     "peers": 5,
+     "verify_failures": 1,
+     "priority_queued": 1,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 10,
+     "seen": 10,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 10,
+     "seen": 10,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": []
+    }
+   ],
+   "delivered": 10
+  },
+  {
+   "t": 6.76,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 11,
+     "seen": 11,
+     "peers": 6,
+     "verify_failures": 0,
+     "priority_queued": 2,
+     "tags": [
+      "denver",
+      "vyper"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 11,
+     "seen": 11,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 11,
+     "seen": 11,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 11,
+     "seen": 11,
+     "peers": 5,
+     "verify_failures": 1,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 11,
+     "seen": 11,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 11,
+     "seen": 11,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 2,
+     "tags": []
+    }
+   ],
+   "delivered": 11
+  },
+  {
+   "t": 7.32,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 14,
+     "seen": 14,
+     "peers": 6,
+     "verify_failures": 0,
+     "priority_queued": 2,
+     "tags": [
+      "denver",
+      "vyper"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 13,
+     "seen": 13,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 11,
+     "seen": 11,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 11,
+     "seen": 11,
+     "peers": 5,
+     "verify_failures": 1,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 12,
+     "seen": 12,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 11,
+     "seen": 11,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 2,
+     "tags": []
+    }
+   ],
+   "delivered": 11
+  },
+  {
+   "t": 7.9,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 16,
+     "seen": 16,
+     "peers": 6,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": [
+      "denver",
+      "vyper"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 17,
+     "seen": 17,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 11,
+     "seen": 11,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 11,
+     "seen": 11,
+     "peers": 5,
+     "verify_failures": 1,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 12,
+     "seen": 12,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 11,
+     "seen": 11,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 2,
+     "tags": []
+    }
+   ],
+   "delivered": 11
+  },
+  {
+   "t": 8.43,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 19,
+     "seen": 19,
+     "peers": 6,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": [
+      "denver",
+      "vyper"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 20,
+     "seen": 20,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 19,
+     "seen": 19,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 19,
+     "seen": 19,
+     "peers": 5,
+     "verify_failures": 1,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 19,
+     "seen": 19,
+     "peers": 2,
+     "verify_failures": 1,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 18,
+     "seen": 18,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    }
+   ],
+   "delivered": 16
+  },
+  {
+   "t": 8.96,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 51,
+     "seen": 51,
+     "peers": 6,
+     "verify_failures": 1,
+     "priority_queued": 4,
+     "tags": [
+      "denver",
+      "vyper"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 46,
+     "seen": 46,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 51,
+     "seen": 51,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 44,
+     "seen": 44,
+     "peers": 5,
+     "verify_failures": 2,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 31,
+     "seen": 31,
+     "peers": 2,
+     "verify_failures": 1,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 21,
+     "seen": 21,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    }
+   ],
+   "delivered": 20
+  },
+  {
+   "t": 9.51,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 52,
+     "seen": 52,
+     "peers": 6,
+     "verify_failures": 1,
+     "priority_queued": 4,
+     "tags": [
+      "denver",
+      "vyper"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 51,
+     "seen": 51,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 52,
+     "seen": 52,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 52,
+     "seen": 52,
+     "peers": 5,
+     "verify_failures": 2,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 51,
+     "seen": 51,
+     "peers": 2,
+     "verify_failures": 1,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 51,
+     "seen": 51,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    }
+   ],
+   "delivered": 51
+  },
+  {
+   "t": 10.08,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 52,
+     "seen": 52,
+     "peers": 6,
+     "verify_failures": 2,
+     "priority_queued": 4,
+     "tags": [
+      "denver",
+      "vyper"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 52,
+     "seen": 52,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 52,
+     "seen": 52,
+     "peers": 4,
+     "verify_failures": 1,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 52,
+     "seen": 52,
+     "peers": 5,
+     "verify_failures": 3,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 52,
+     "seen": 52,
+     "peers": 2,
+     "verify_failures": 1,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 52,
+     "seen": 52,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    }
+   ],
+   "delivered": 52
+  },
+  {
+   "t": 10.65,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 57,
+     "seen": 57,
+     "peers": 6,
+     "verify_failures": 2,
+     "priority_queued": 4,
+     "tags": [
+      "denver",
+      "vyper"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 57,
+     "seen": 57,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 57,
+     "seen": 57,
+     "peers": 4,
+     "verify_failures": 2,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 57,
+     "seen": 57,
+     "peers": 5,
+     "verify_failures": 4,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 57,
+     "seen": 57,
+     "peers": 2,
+     "verify_failures": 1,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 57,
+     "seen": 57,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    }
+   ],
+   "delivered": 56
+  },
+  {
+   "t": 11.22,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 58,
+     "seen": 58,
+     "peers": 6,
+     "verify_failures": 2,
+     "priority_queued": 4,
+     "tags": [
+      "denver",
+      "vyper"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 58,
+     "seen": 58,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 58,
+     "seen": 58,
+     "peers": 4,
+     "verify_failures": 2,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 58,
+     "seen": 58,
+     "peers": 5,
+     "verify_failures": 5,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 58,
+     "seen": 58,
+     "peers": 2,
+     "verify_failures": 1,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 58,
+     "seen": 58,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    }
+   ],
+   "delivered": 57
+  },
+  {
+   "t": 11.73,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 59,
+     "seen": 59,
+     "peers": 6,
+     "verify_failures": 2,
+     "priority_queued": 4,
+     "tags": [
+      "denver",
+      "vyper"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 59,
+     "seen": 59,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 59,
+     "seen": 59,
+     "peers": 4,
+     "verify_failures": 2,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 59,
+     "seen": 59,
+     "peers": 5,
+     "verify_failures": 5,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 59,
+     "seen": 59,
+     "peers": 2,
+     "verify_failures": 1,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 59,
+     "seen": 59,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    }
+   ],
+   "delivered": 58
+  },
+  {
+   "t": 12.24,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 60,
+     "seen": 60,
+     "peers": 6,
+     "verify_failures": 3,
+     "priority_queued": 4,
+     "tags": [
+      "denver",
+      "vyper"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 60,
+     "seen": 60,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 60,
+     "seen": 60,
+     "peers": 4,
+     "verify_failures": 2,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 60,
+     "seen": 60,
+     "peers": 5,
+     "verify_failures": 5,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 60,
+     "seen": 60,
+     "peers": 2,
+     "verify_failures": 1,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 59,
+     "seen": 59,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    }
+   ],
+   "delivered": 59
+  },
+  {
+   "t": 12.79,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 61,
+     "seen": 61,
+     "peers": 6,
+     "verify_failures": 3,
+     "priority_queued": 5,
+     "tags": [
+      "denver",
+      "vyper"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 61,
+     "seen": 61,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 5,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 61,
+     "seen": 61,
+     "peers": 4,
+     "verify_failures": 2,
+     "priority_queued": 5,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 61,
+     "seen": 61,
+     "peers": 5,
+     "verify_failures": 5,
+     "priority_queued": 5,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 61,
+     "seen": 61,
+     "peers": 2,
+     "verify_failures": 1,
+     "priority_queued": 5,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 60,
+     "seen": 60,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    }
+   ],
+   "delivered": 61
+  },
+  {
+   "t": 13.36,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 62,
+     "seen": 62,
+     "peers": 6,
+     "verify_failures": 3,
+     "priority_queued": 5,
+     "tags": [
+      "denver",
+      "vyper"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 62,
+     "seen": 62,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 5,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 62,
+     "seen": 62,
+     "peers": 4,
+     "verify_failures": 2,
+     "priority_queued": 5,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 62,
+     "seen": 62,
+     "peers": 5,
+     "verify_failures": 5,
+     "priority_queued": 5,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 62,
+     "seen": 62,
+     "peers": 2,
+     "verify_failures": 1,
+     "priority_queued": 5,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 61,
+     "seen": 61,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 5,
+     "tags": []
+    }
+   ],
+   "delivered": 61
+  },
+  {
+   "t": 13.91,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 62,
+     "seen": 62,
+     "peers": 6,
+     "verify_failures": 3,
+     "priority_queued": 5,
+     "tags": [
+      "denver",
+      "vyper"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 62,
+     "seen": 62,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 5,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 62,
+     "seen": 62,
+     "peers": 4,
+     "verify_failures": 3,
+     "priority_queued": 5,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 63,
+     "seen": 63,
+     "peers": 5,
+     "verify_failures": 6,
+     "priority_queued": 5,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 62,
+     "seen": 62,
+     "peers": 2,
+     "verify_failures": 1,
+     "priority_queued": 5,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 63,
+     "seen": 63,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 5,
+     "tags": []
+    }
+   ],
+   "delivered": 62
+  },
+  {
+   "t": 14.48,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 64,
+     "seen": 64,
+     "peers": 6,
+     "verify_failures": 3,
+     "priority_queued": 5,
+     "tags": [
+      "denver",
+      "vyper"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 64,
+     "seen": 64,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 5,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 64,
+     "seen": 64,
+     "peers": 4,
+     "verify_failures": 3,
+     "priority_queued": 5,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 64,
+     "seen": 64,
+     "peers": 5,
+     "verify_failures": 6,
+     "priority_queued": 5,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 63,
+     "seen": 63,
+     "peers": 2,
+     "verify_failures": 1,
+     "priority_queued": 5,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 63,
+     "seen": 63,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 5,
+     "tags": []
+    }
+   ],
+   "delivered": 64
+  },
+  {
+   "t": 15.03,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 64,
+     "seen": 64,
+     "peers": 6,
+     "verify_failures": 4,
+     "priority_queued": 5,
+     "tags": [
+      "denver",
+      "vyper"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 64,
+     "seen": 64,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 5,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 64,
+     "seen": 64,
+     "peers": 4,
+     "verify_failures": 3,
+     "priority_queued": 5,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 64,
+     "seen": 64,
+     "peers": 5,
+     "verify_failures": 6,
+     "priority_queued": 5,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 64,
+     "seen": 64,
+     "peers": 2,
+     "verify_failures": 1,
+     "priority_queued": 5,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 64,
+     "seen": 64,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 5,
+     "tags": []
+    }
+   ],
+   "delivered": 64
+  },
+  {
+   "t": 15.57,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 64,
+     "seen": 64,
+     "peers": 6,
+     "verify_failures": 4,
+     "priority_queued": 5,
+     "tags": [
+      "denver",
+      "vyper"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 64,
+     "seen": 64,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 5,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 64,
+     "seen": 64,
+     "peers": 4,
+     "verify_failures": 5,
+     "priority_queued": 5,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 64,
+     "seen": 64,
+     "peers": 5,
+     "verify_failures": 6,
+     "priority_queued": 5,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 64,
+     "seen": 64,
+     "peers": 2,
+     "verify_failures": 1,
+     "priority_queued": 5,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 64,
+     "seen": 64,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 5,
+     "tags": []
+    }
+   ],
+   "delivered": 64
+  }
+ ],
+ "events": [
+  {
+   "kind": "tag_claim",
+   "t": 0.46,
+   "tag": "denver",
+   "node": 0,
+   "wave": "boot"
+  },
+  {
+   "kind": "tag_claim",
+   "t": 0.58,
+   "tag": "vyper",
+   "node": 5,
+   "wave": "boot"
+  },
+  {
+   "kind": "priority_probe",
+   "t": 8.01,
+   "ok": true,
+   "order": [
+    true,
+    true,
+    true,
+    true,
+    false
+   ]
+  },
+  {
+   "kind": "tier_post",
+   "t": 8.01,
+   "digest": "60bc29a237a1",
+   "gateway": 0,
+   "remote": 5
+  },
+  {
+   "kind": "tier_delivered",
+   "t": 10.08,
+   "ok": true,
+   "crossing_s": 2.07
+  }
+ ],
+ "report": {
+  "ok": true,
+  "seed": 1,
+  "nodes": 6,
+  "chaos": 0.1,
+  "duration": 16.0,
+  "topology": {
+   "relays": 6,
+   "daemons": 7,
+   "edges": 8,
+   "chaotic_edges": 3,
+   "pipes": 16,
+   "avg_degree": 2.67
+  },
+  "timeline": {
+   "send_window_s": 14.4,
+   "kill_at_s": 4.8,
+   "partition_at_s": 6.72,
+   "partition_s": 1.0,
+   "voice_at_s": 8.72,
+   "voice_seconds": 8,
+   "drain_s": 0.05
+  },
+  "traffic": {
+   "text_sent": 24,
+   "text_delivered": 24,
+   "text_in_flight": 0,
+   "text_lost": 0,
+   "envelopes_sent_total": 64,
+   "retransmissions": 5,
+   "duplicates_suppressed": 533
+  },
+  "deliveries": {
+   "total": 64,
+   "verified": 64,
+   "forged": 0,
+   "max_hop": 4
+  },
+  "voice": {
+   "chunks": 30,
+   "chunks_delivered": 30,
+   "complete": true,
+   "reassembled_bytes": 12000,
+   "expected_bytes": 12000,
+   "nack_missing": null,
+   "nack_delivered": false
+  },
+  "agent": {
+   "outbound_delivered": 3,
+   "inbound_delivered": 1,
+   "mcp_stdio": true,
+   "tools": [
+    "kb_search",
+    "my_key_id",
+    "seal",
+    "send",
+    "verify"
+   ]
+  },
+  "relays": {
+   "alive": 6,
+   "expected": 6,
+   "killed_and_restarted": [
+    5
+   ],
+   "unexpected_deaths": [],
+   "max_queue_seen": 64,
+   "end_max_queue": 64,
+   "verify_failures": 18,
+   "dropped_unpinned": 4,
+   "forward_overflows": 0,
+   "death_tails": {}
+  },
+  "chaos_stats": {
+   "in": 9836,
+   "forwarded": 9413,
+   "dropped": 428,
+   "duplicated": 36,
+   "corrupted": 11,
+   "truncated": 14,
+   "reordered": 43,
+   "jittered": 4280,
+   "blocked_drop": 423,
+   "foreign": 0
+  },
+  "profile": "ocean",
+  "social": {
+   "tags": {
+    "denver": {
+     "key_id": "3231a6cc",
+     "claimed_at": 1796796043.61
+    },
+    "vyper": {
+     "key_id": "df58015f",
+     "claimed_at": 1796796043.73
+    }
+   },
+   "tag_conflicts": 0,
+   "tag_claims_sent": 2,
+   "priority": {
+    "probe_ok": true,
+    "order": [
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false
+    ],
+    "priority_found": 2,
+    "standard_found": 3,
+    "queue_depth": 16
+   },
+   "churn": [],
+   "tier": {
+    "posted": true,
+    "delivered": true,
+    "block_s": 2.0,
+    "payload_onchain": false,
+    "crossing_s": 2.07,
+    "digest": "60bc29a237a1"
+   }
+  },
+  "checks": {
+   "text_no_silent_loss": true,
+   "no_forged_deliveries": true,
+   "all_deliveries_verified": true,
+   "relays_alive": true,
+   "no_unexpected_relay_deaths": true,
+   "queues_bounded": true,
+   "hop_limit": true,
+   "voice_complete_or_clean_nack": true,
+   "voice_no_corrupt_chunks": true,
+   "agent_participated": true,
+   "chaos_applied": true,
+   "partition_applied": true,
+   "corruption_rejected": true,
+   "tag_first_claim": true,
+   "priority_lane": true,
+   "tier_crossed": true
+  },
+  "failures": []
+ }
+}

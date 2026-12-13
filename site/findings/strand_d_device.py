@@ -136,7 +136,7 @@ svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewB
        f'<text x="44" y="792" font-family="ui-monospace,monospace" font-size="11" fill="{INK}" opacity="0.45">'
        f'CHHK / 62×36×16mm · yaw {YAW:.0f}° pitch {PITCH:.0f}° · 3 shell tones · 1 accent</text>'
        f'</svg>')
-base = "/Users/willpatterson/factory/projects/chhk-brand-sprint/study/"
+base = "~/factory/projects/chhk-brand-sprint/study/"
 open(base + "strand-d-device.svg", "w").write(svg)
 panel, rail = oled(8, 3)
 open(base + "strand-d-oled.svg", "w").write(panel)

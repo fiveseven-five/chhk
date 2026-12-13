@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>chhk dashboard: the mesh, tick by tick</title>
+<meta name="description" content="Replay of four simulated chhk mesh scenarios: outing, SAR, meetup, ocean. Relay queue depth, tags, churn and priority lane, frame by frame.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:'Geist Pixel Square';src:url('fonts/GeistPixel-Square.ttf') format('truetype');font-weight:normal;font-style:normal;font-display:swap}
+:root{
+  --loam:#211C16; --deep:#191510; --sand:#EFE3D0; --sand2:#E2D1B6;
+  --clay:#8E5232; --moss:#4E5A4E; --spark:#D8FF00; --amber:#FFB020;
+  --muted:rgba(239,227,208,.72); --faint:rgba(239,227,208,.5);
+  --line:rgba(239,227,208,.16); --line2:rgba(239,227,208,.08);
+  --sans:"Helvetica Neue",HelveticaNeue,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  --max:1320px; --pad:clamp(16px,3vw,48px);
+}
+*{box-sizing:border-box}
+html{background:var(--loam)}
+body{margin:0;background:var(--loam);color:var(--sand);font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;line-height:1.45}
+a{color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pix{font-family:'Geist Pixel Square',var(--mono);letter-spacing:.02em}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+/* top bar */
+.top{display:flex;align-items:center;gap:14px;height:64px;border-bottom:1px solid var(--line2)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.mark{width:10px;height:24px;background:var(--sand);clip-path:polygon(0 0,100% 10%,100% 90%,0 100%)}
+.bword{font-family:'Geist Pixel Square',var(--mono);font-size:19px;line-height:1}
+.crumb{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-left:4px}
+.top .back{margin-left:auto;font-size:13px;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+.top .back:hover{color:var(--spark);border-color:var(--spark)}
+/* head */
+.head{padding:34px 0 18px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
+h1{font-size:clamp(26px,3.2vw,40px);line-height:1.02;letter-spacing:-.02em;margin:0 0 8px;font-weight:600}
+.story{max-width:62ch;color:var(--muted);font-size:15px;margin:0}
+.knobs{font-family:var(--mono);font-size:11px;color:var(--faint);line-height:1.8;text-align:right;white-space:nowrap}
+.knobs b{color:var(--sand2);font-weight:500}
+/* tabs */
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:8px 0 0}
+.tabs a{padding:11px 16px 10px;text-decoration:none;font-family:'Geist Pixel Square',var(--mono);
+  font-size:12px;letter-spacing:.08em;color:var(--muted);border-bottom:2px solid transparent}
+.tabs a:hover{color:var(--sand)}
+.tabs a[aria-current="page"]{color:var(--loam);background:var(--spark);border-color:var(--spark)}
+/* sar banner */
+.sar{margin:16px 0 0;padding:12px 14px;border:1px solid var(--amber);color:var(--amber);
+  font-family:var(--mono);font-size:12px;letter-spacing:.06em;line-height:1.5}
+.sar b{font-weight:600}
+[hidden]{display:none !important}
+/* source line */
+.src{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:14px 0 0;font-family:var(--mono);
+  font-size:11px;color:var(--faint)}
+.badge{border:1px solid var(--line);padding:3px 7px;letter-spacing:.12em;color:var(--sand2)}
+.badge.live{border-color:var(--spark);color:var(--spark)}
+/* stat band */
+.band{display:grid;grid-template-columns:repeat(7,1fr);border:1px solid var(--line);margin:22px 0 0}
+.cell{padding:12px 12px 11px;border-right:1px solid var(--line2)}
+.cell:last-child{border-right:0}
+.k{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.v{font-family:var(--mono);font-size:22px;line-height:1.25;margin-top:5px;font-variant-numeric:tabular-nums}
+.v small{font-size:11px;color:var(--faint);margin-left:3px}
+.band-note{grid-column:1/-1;border-top:1px solid var(--line2);padding:6px 12px;font-family:var(--mono);
+  font-size:10px;color:var(--faint);letter-spacing:.06em}
+/* layout */
+.cols{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:26px;margin:26px 0 0}
+h2.sec{font-family:'Geist Pixel Square',var(--mono);font-size:12px;letter-spacing:.12em;
+  color:var(--sand2);margin:0 0 12px;display:flex;gap:10px;align-items:baseline}
+h2.sec span{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--faint)}
+/* node grid */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line2);border-left:1px solid var(--line2)}
+.node{border-right:1px solid var(--line2);border-bottom:1px solid var(--line2);padding:11px 11px 10px;min-height:92px;
+  background:linear-gradient(180deg,rgba(239,227,208,.02),transparent)}
+.node .id{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--spark);box-shadow:0 0 8px rgba(216,255,0,.45)}
+.node .qd{font-family:var(--mono);font-size:26px;line-height:1.1;margin:8px 0 2px;font-variant-numeric:tabular-nums}
+.node .qk{font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--faint)}
+.node .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;min-height:15px}
+.tag{font-family:var(--mono);font-size:10px;color:var(--spark);border:1px solid rgba(216,255,0,.35);padding:1px 4px}
+.node.dead{background:repeating-linear-gradient(135deg,rgba(142,82,50,.16) 0 6px,transparent 6px 12px)}
+.node.dead .dot{background:var(--clay);box-shadow:none}
+.node.dead .qd,.node.dead .qk{color:var(--clay)}
+.node.dead .id{color:var(--clay)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-family:var(--mono);font-size:10px;color:var(--faint)}
+.legend i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;vertical-align:1px}
+/* priority */
+.prio{margin-top:20px;border:1px solid var(--line);padding:12px 14px}
+.prio .order{display:flex;gap:4px;margin-top:8px}
+.prio .order b{font-family:var(--mono);font-size:13px;font-weight:500;padding:4px 8px;border:1px solid var(--line);color:var(--muted)}
+.prio .order b.p{border-color:var(--amber);color:var(--amber)}
+.prio .order b.s{color:var(--faint)}
+.prio p{font-family:var(--mono);font-size:11px;color:var(--faint);margin:8px 0 0;line-height:1.5}
+/* event rail */
+.rail{border-left:1px solid var(--line);max-height:520px;overflow:auto}
+.ev{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:8px 0 8px 12px;border-bottom:1px solid var(--line2);font-size:12.5px}
+.ev time{font-family:var(--mono);font-size:10.5px;color:var(--faint);padding-top:2px}
+.ev span{color:var(--muted)}
+.ev.k-churn_down span,.ev.k-partition span{color:var(--clay)}
+.ev.k-churn_up span{color:var(--spark)}
+.ev.k-tag_claim span,.ev.k-tag_conflict span{color:var(--sand)}
+.ev.k-tier_post span,.ev.k-tier_delivered span{color:var(--amber)}
+.ev em{font-style:normal;color:var(--faint);font-family:var(--mono);font-size:10px}
+/* controls */
+.ctl{display:flex;align-items:center;gap:14px;margin:22px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0}
+.ctl button{background:transparent;border:1px solid var(--line);color:var(--sand);font-family:var(--mono);
+  font-size:12px;padding:7px 12px;cursor:pointer;letter-spacing:.06em}
+.ctl button:hover{border-color:var(--spark);color:var(--spark)}
+.ctl button[aria-pressed="true"]{background:var(--spark);color:var(--loam);border-color:var(--spark)}
+.ctl input[type=range]{flex:1;accent-color:var(--spark);height:2px}
+.clock{font-family:var(--mono);font-size:12px;color:var(--muted);min-width:96px;text-align:right;font-variant-numeric:tabular-nums}
+/* states */
+.state{border:1px dashed var(--line);padding:22px;margin:20px 0;font-family:var(--mono);font-size:12.5px;color:var(--muted);line-height:1.7}
+.state b{color:var(--sand)}
+.state code{color:var(--spark);font-size:11.5px;display:block;white-space:pre-wrap;margin-top:8px}
+/* footer */
+footer{margin:48px 0 0;border-top:1px solid var(--line2);padding:18px 0 40px;font-family:var(--mono);
+  font-size:11px;color:var(--faint);line-height:1.8}
+footer b{color:var(--muted);font-weight:500}
+@media(max-width:980px){
+  .head{grid-template-columns:1fr}.knobs{text-align:left}
+  .band{grid-template-columns:repeat(3,1fr)}
+  .cols{grid-template-columns:1fr}
+  .rail{border-left:0;border-top:1px solid var(--line);max-height:none}
+}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,1fr)}.band{grid-template-columns:repeat(2,1fr)}
+  .tabs{overflow:auto}.tabs a{white-space:nowrap}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap" style="display:flex;align-items:center;gap:14px">
+    <a class="brand" href="index.html" aria-label="chhk home">
+      <span class="mark" aria-hidden="true"></span><span class="bword">chhk</span>
+    </a>
+    <span class="crumb">Dashboard</span>
+    <a class="back" href="index.html">Back to the site</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="head">
+    <div>
+      <h1 id="title">The mesh, tick by tick.</h1>
+      <p class="story" id="story">Loading the recording.</p>
+      <nav class="tabs" id="tabs" aria-label="Demo profiles">
+        <a href="?profile=outing" data-p="outing">OUTING</a>
+        <a href="?profile=sar" data-p="sar">SAR</a>
+        <a href="?profile=meetup" data-p="meetup">MEETUP</a>
+        <a href="?profile=ocean" data-p="ocean">OCEAN</a>
+      </nav>
+    </div>
+    <div class="knobs" id="knobs" aria-label="Simulator knobs"></div>
+  </div>
+
+  <p class="sar" id="sar" hidden><b>COMMS, NOT RESCUE.</b> This is a simulation of a mesh. It does not summon help.</p>
+
+  <div class="src" id="src"><span class="badge">REPLAY</span><span id="src-note">loading</span></div>
+
+  <section class="band" aria-label="Run totals">
+    <div class="cell"><div class="k">Alive</div><div class="v" id="s-alive">–</div></div>
+    <div class="cell"><div class="k">Delivered</div><div class="v" id="s-deliv">–<small>/0</small></div></div>
+    <div class="cell"><div class="k">Queue now</div><div class="v" id="s-queue">–</div></div>
+    <div class="cell"><div class="k">Priority queued</div><div class="v" id="s-prio">–</div></div>
+    <div class="cell"><div class="k">In flight</div><div class="v" id="s-flight">–</div></div>
+    <div class="cell"><div class="k">Lost</div><div class="v" id="s-lost">–</div></div>
+    <div class="cell"><div class="k">Max hop</div><div class="v" id="s-hop">–</div></div>
+    <div class="band-note" id="band-note">Sent, in flight, lost and max hop are reported at the end of the run. Alive, delivered, queue and priority are the selected frame.</div>
+  </section>
+
+  <div class="cols">
+    <section aria-labelledby="nodes-h">
+      <h2 class="sec" id="nodes-h">RELAY GRID <span id="nodes-sub">one cell per relay process</span></h2>
+      <div class="grid" id="grid"></div>
+      <div class="legend">
+        <span><i style="background:var(--spark)"></i>alive</span>
+        <span><i style="background:var(--clay)"></i>down</span>
+        <span>queue depth in the large field</span>
+        <span>tag chip = first claim on that relay</span>
+      </div>
+      <div class="prio" id="prio" hidden>
+        <div class="k">Priority lane probe <span id="prio-ok"></span></div>
+        <div class="order" id="prio-order"></div>
+        <p id="prio-note"></p>
+      </div>
+    </section>
+
+    <section aria-labelledby="ev-h">
+      <h2 class="sec" id="ev-h">EVENT RAIL <span>from the recording and the report</span></h2>
+      <div class="rail" id="rail"></div>
+    </section>
+  </div>
+
+  <div class="ctl" id="ctl">
+    <button id="play" aria-pressed="false">PLAY</button>
+    <input id="scrub" type="range" min="0" max="100" value="0" step="0.5" aria-label="Replay position">
+    <button id="speed" data-speed="1" title="Toggle replay speed">1×</button>
+    <span class="clock" id="clock">0.0 / 0.0 s</span>
+  </div>
+
+  <div class="state" id="err" hidden></div>
+
+  <footer>
+    <p><b>What this page is.</b> A replay of a simulation. Every frame was sampled from a relay status endpoint by <code style="display:inline;color:var(--sand2)">mesh_sim.py --record</code>. The page never invents a frame. No mode shows live hardware.</p>
+    <p><b>Live mode.</b> Serve this folder with <code style="display:inline;color:var(--sand2)">python chhk/scripts/dashboard_server.py --root website-v2 --ports 9001,9013</code>, then open <code style="display:inline;color:var(--sand2)">?live=1</code>. The server polls each relay's <code style="display:inline;color:var(--sand2)">/status</code> and hands the page one JSON frame per second. It is a lab tool, not a deployed service.</p>
+    <p><b>What it is not.</b> Not a field trial. Nodes are processes on loopback with a scaled clock. SAR is comms, not rescue.</p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  'use strict';
+  var KNOBS = {
+    outing:{nodes:8,chaos:.18,dur:12,msg:40,voice:12,kill:1,part:1.5,prio:0,churn:0,tier:0},
+    sar:{nodes:12,chaos:.34,dur:18,msg:60,voice:16,kill:2,part:3.0,prio:.35,churn:2,tier:0},
+    meetup:{nodes:10,chaos:.14,dur:14,msg:50,voice:10,kill:1,part:1.5,prio:.05,churn:0,tier:0},
+    ocean:{nodes:6,chaos:.10,dur:16,msg:24,voice:8,kill:1,part:1.0,prio:.10,churn:0,tier:1}
+  };
+  var q = new URLSearchParams(location.search);
+  var rawProfile = q.get('profile');
+  var profile = rawProfile || 'outing';
+  var unknownProfile = !!rawProfile && !KNOBS[rawProfile];
+  var live = q.get('live') === '1' || q.get('api');
+  var api = q.get('api') || (q.get('live') === '1' ? '' : null);
+  if (api !== null) api = api.replace(/\/$/, '');
+
+  var $ = function(id){ return document.getElementById(id); };
+  var S = {data:null, frames:[], t:0, end:0, playing:false, speed:1, raf:0, last:0, liveTimer:0};
+
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  /* The recorder stores true for priority, false for standard (older files
+     used 'p'/'s'). One normaliser, so a chip never lies about the lane. */
+  function pclass(x){
+    if (x === true || x === 'p' || x === 'priority' || x === 'P') return 'p';
+    return 's';
+  }
+
+  /* An unknown profile never falls back to another recording. It says so. */
+  if (unknownProfile){
+    $('knobs').innerHTML = '';
+    $('title').textContent = 'Unknown profile: ' + rawProfile;
+    $('story').textContent = 'No recording loaded.';
+    $('src-note').textContent = 'unknown profile: ' + rawProfile;
+    $('err').hidden = false;
+    $('err').innerHTML = '<b>No recording for ' + esc(rawProfile) + '.</b><br>' +
+      'Known profiles: OUTING, SAR, MEETUP, OCEAN. The page will not draw a frame ' +
+      'the simulator did not produce.<code>python3 scripts/mesh_sim.py --profile ' +
+      esc(rawProfile) + ' --record website-v2/data/dashboard-' + esc(rawProfile) + '.json</code>';
+    return;
+  }
+
+  /* tabs + knobs */
+  Array.prototype.forEach.call(document.querySelectorAll('#tabs a'), function(a){
+    if (a.getAttribute('data-p') === profile) a.setAttribute('aria-current','page');
+  });
+  var k = KNOBS[profile];
+  $('knobs').innerHTML =
+    '<b>' + k.nodes + '</b> relays · chaos <b>' + k.chaos.toFixed(2) + '</b><br>' +
+    '<b>' + k.dur + ' s</b> scaled · <b>' + k.msg + '</b> texts · <b>' + k.voice + ' s</b> voice<br>' +
+    '<b>' + k.kill + '</b> relay kill · <b>' + k.part.toFixed(1) + ' s</b> partition' +
+    (k.churn ? ' · <b>' + k.churn + '</b> churn waves' : '') +
+    (k.tier ? ' · <b>tier</b> crossing' : '') +
+    '<br><span style="color:var(--faint)">knobs: scripts/mesh_profiles.py</span>';
+  if (profile === 'sar') $('sar').hidden = false;
+
+  function fail(title, body){
+    $('err').hidden = false;
+    $('err').innerHTML = '<b>' + esc(title) + '</b><br>' + body;
+  }
+
+  /* ---------------- replay ---------------- */
+  function loadReplay(){
+    var url = 'data/dashboard-' + profile + '.json';
+    $('src-note').textContent = 'data/dashboard-' + profile + '.json';
+    fetch(url, {cache:'no-store'}).then(function(r){
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function(d){
+      if (!d || !d.frames || !d.frames.length || !d.profile){
+        throw new Error('file has no profile or frames');
+      }
+      setup(d);
+    }).catch(function(e){
+      $('story').textContent = 'No recording loaded.';
+      $('src-note').textContent = 'missing: ' + url + ' (' + e.message + ')';
+      fail('No recording for ' + profile.toUpperCase() + '.',
+        'The page will not draw a frame the simulator did not produce. Make one:<code>python3 scripts/mesh_sim.py --profile ' +
+        profile + ' --record website-v2/data/dashboard-' + profile + '.json</code>');
+    });
+  }
+
+  /* ---------------- live: poll a relay-status aggregator ---------------- */
+  function loadLive(){
+    var base = (api === '' ? '' : api) + '/frames';
+    $('src-note').textContent = 'polling ' + (base || '/frames');
+    var badge = document.querySelector('#src .badge');
+    badge.className = 'badge live'; badge.textContent = 'LIVE';
+    function once(){
+      fetch(base, {cache:'no-store'}).then(function(r){
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }).then(function(d){
+        if (!d.frames || !d.frames.length) return;
+        if (!S.data){
+          var synth = {profile: profile, meta:{title:(d.meta && d.meta.title) || 'LIVE RELAY STATUS',
+            story:'Polling relay status endpoints. Queue depth, peers, tags. No delivered count: status does not carry one.',
+            disclaimer: profile === 'sar' ? 'COMMS, NOT RESCUE. This is a simulation of a mesh. It does not summon help.' : null},
+            frames:[], events:d.events || [], report:d.report || null};
+          setup(synth, true);
+        }
+        S.data.frames = d.frames; S.data.events = d.events || S.data.events;
+        if (d.report) S.data.report = d.report;
+        S.frames = d.frames; S.end = d.frames[d.frames.length-1].t || 0;
+        S.t = S.end; draw(S.end);
+      }).catch(function(e){
+        if (!S.data) fail('No live frames.', 'The status aggregator at <code style="display:inline">' + esc(base || '/frames') +
+          '</code> did not answer (' + esc(e.message) + ').<code>python3 chhk/scripts/dashboard_server.py --root website-v2 --ports 9001,9013</code>');
+      });
+    }
+    once(); S.liveTimer = setInterval(once, 1000);
+  }
+
+  function setup(d, isLive){
+    S.data = d; S.frames = d.frames || []; S.end = S.frames.length ? (S.frames[S.frames.length-1].t || 0) : 0;
+    $('title').textContent = (d.meta && d.meta.title) || 'MESH RUN';
+    $('story').textContent = (d.meta && d.meta.story) || '';
+    if (profile === 'sar' && d.meta && d.meta.disclaimer) $('sar').innerHTML = '<b>COMMS, NOT RESCUE.</b> ' + esc(d.meta.disclaimer.replace(/^COMMS, NOT RESCUE\.\s*/, ''));
+    buildGrid(); buildStats(); buildRail();
+    $('scrub').max = S.end.toFixed(1); S.t = isLive ? S.end : 0;
+    $('scrub').value = S.t;
+    draw(S.t);
+    var seedT = parseFloat(q.get('t'));
+    if (!isNaN(seedT)){ S.t = Math.max(0, Math.min(S.end, seedT)); $('scrub').value = S.t; draw(S.t); }
+    if (isLive) $('ctl').hidden = true; else armControls();
+  }
+
+  function buildGrid(){
+    var g = $('grid'); g.innerHTML = '';
+    var n = (S.frames[0] && S.frames[0].nodes.length) || 0;
+    for (var i=0;i<n;i++){
+      var el = document.createElement('div');
+      el.className = 'node'; el.id = 'node-' + i;
+      el.innerHTML = '<div class="id"><span class="dot"></span><span>N' + String(i).padStart(2,'0') +
+        '</span></div><div class="qd">000</div><div class="qk">QUEUE</div><div class="tags"></div>';
+      g.appendChild(el);
+    }
+    $('nodes-sub').textContent = n + ' relay processes on loopback';
+  }
+
+  function buildStats(){
+    var r = (S.data && S.data.report) || {};
+    var tr = r.traffic || {};
+    $('s-deliv').innerHTML = '–<small>/' + (tr.text_sent || 0) + '</small>';
+    $('s-flight').textContent = tr.text_in_flight != null ? tr.text_in_flight : '–';
+    $('s-lost').textContent = tr.text_lost != null ? tr.text_lost : '–';
+    $('s-hop').textContent = (r.deliveries && r.deliveries.max_hop != null) ? r.deliveries.max_hop : '–';
+    if (!r.traffic) $('band-note').textContent = 'LIVE STATUS carries queue, peers and tags only. Sent, in flight, lost and max hop need the simulator report.';
+  }
+
+  function buildRail(){
+    var rail = $('rail'); rail.innerHTML = '';
+    var evs = (S.data.events || []).slice();
+    var r = (S.data.report || {});
+    var tl = r.timeline || {};
+    var has = function(kind){ return evs.some(function(e){ return e.kind === kind; }); };
+    if (tl.kill_at_s != null && r.relays && r.relays.killed_and_restarted && r.relays.killed_and_restarted.length && !has('kill')){
+      evs.push({kind:'kill', t:tl.kill_at_s, derived:true,
+        nodes:r.relays.killed_and_restarted});
+    }
+    if (tl.partition_at_s != null && !has('partition')){
+      evs.push({kind:'partition', t:tl.partition_at_s, derived:true,
+        until:tl.partition_at_s + (tl.partition_s || 0)});
+    }
+    if (r.social && r.social.tier && r.social.tier.posted && !has('tier_post')){
+      evs.push({kind:'tier_post', t:null, derived:true, digest:r.social.tier.digest});
+      if (r.social.tier.delivered) evs.push({kind:'tier_delivered', t:null, derived:true});
+    }
+    evs.sort(function(a,b){ return (a.t == null ? 1e9 : a.t) - (b.t == null ? 1e9 : b.t); });
+    var rows = evs.slice(0, 80).map(function(e){
+      var t = e.t == null ? '—' : Number(e.t).toFixed(1) + 's';
+      var text, cls = 'k-' + e.kind;
+      switch(e.kind){
+        case 'churn_down': text = 'relays ' + (e.nodes||[]).join(', ') + ' killed · down ' + e.down_s + ' s'; break;
+        case 'churn_up': text = 'relays ' + (e.nodes||[]).join(', ') + ' back' + (e.ok === false ? ' · FAILED' : ''); break;
+        case 'kill': text = 'relays ' + (e.nodes||[]).join(', ') + ' killed and restarted'; break;
+        case 'partition': text = 'partition on · ' + (e.until - e.t).toFixed(1) + ' s'; break;
+        case 'tag_claim': text = '@' + e.tag + ' claimed by node ' + e.node + (e.wave ? ' (' + e.wave + ')' : ''); break;
+        case 'tag_conflict': text = '@' + e.tag + ' already held · second claim refused'; break;
+        case 'tier_post': text = 'digest ' + (e.digest || '') + ' posted to the tier'; break;
+        case 'tier_delivered': text = 'letter crossed · delivered on the far side'; break;
+        case 'priority_probe': text = 'lane probe ' + (e.ok ? 'passed' : 'failed') + ' · ' +
+          (e.order||[]).map(function(x){ return pclass(x) === 'p' ? 'P' : 'S'; }).join(' '); break;
+        default: text = e.kind;
+      }
+      return '<div class="ev ' + cls + '"><time>' + t + '</time><span>' + esc(text) +
+        (e.derived ? ' <em>· from report</em>' : '') + '</span></div>';
+    });
+    rail.innerHTML = rows.join('') || '<div class="ev"><time>—</time><span>no events in this recording</span></div>';
+  }
+
+  function frameAt(t){
+    var f = S.frames, lo = 0, hi = f.length - 1;
+    if (!f.length) return null;
+    while (lo < hi){ var m = (lo + hi + 1) >> 1; if ((f[m].t||0) <= t) lo = m; else hi = m - 1; }
+    return f[lo];
+  }
+
+  function draw(t){
+    var fr = frameAt(t); if (!fr) return;
+    var alive = 0, queue = 0, prio = 0;
+    fr.nodes.forEach(function(n){
+      var el = $('node-' + n.idx); if (!el) return;
+      el.classList.toggle('dead', !n.alive);
+      var qd = el.querySelector('.qd');
+      qd.textContent = n.alive ? String(n.queue_depth || 0).padStart(3,'0') : '---';
+      el.querySelector('.qk').textContent = n.alive ? 'QUEUE' : 'DOWN';
+      var tags = el.querySelector('.tags');
+      var names = n.tags || [];
+      tags.innerHTML = names.map(function(x){ return '<span class="tag">@' + esc(x) + '</span>'; }).join('');
+      el.setAttribute('aria-label', 'relay ' + n.idx + (n.alive ? ', alive, queue ' + (n.queue_depth||0) : ', down') +
+        (names.length ? ', tags ' + names.join(', ') : ''));
+      if (n.alive){ alive++; queue += (n.queue_depth || 0); prio += (n.priority_queued || 0); }
+    });
+    $('s-alive').textContent = alive + '/' + fr.nodes.length;
+    $('s-deliv').innerHTML = (fr.delivered != null ? fr.delivered : '–') +
+      '<small>/' + ((S.data.report && S.data.report.traffic && S.data.report.traffic.text_sent) || 0) + '</small>';
+    $('s-queue').textContent = queue;
+    $('s-prio').textContent = prio;
+    $('clock').textContent = t.toFixed(1) + ' / ' + S.end.toFixed(1) + ' s';
+    S.t = t;
+
+    var pr = S.data.report && S.data.report.social && S.data.report.social.priority;
+    if (profile === 'sar' && pr && pr.probe_ok !== undefined){
+      $('prio').hidden = false;
+      $('prio-ok').textContent = pr.probe_ok ? '· passed' : '· failed';
+      $('prio-order').innerHTML = (pr.order || []).map(function(p){
+        var c = pclass(p);
+        return '<b class="' + c + '">' + (c === 'p' ? 'PRIORITY' : 'STANDARD') + '</b>';
+      }).join('');
+      $('prio-note').textContent = 'Queue head at probe time: ' + (pr.priority_found || 0) +
+        ' priority and ' + (pr.standard_found || 0) + ' standard envelopes found · depth ' +
+        (pr.queue_depth == null ? '—' : pr.queue_depth) + '. The lane is a queue position, not a delivery promise.';
+    } else if (profile === 'sar'){
+      $('prio').hidden = true;
+    }
+  }
+
+  /* ---------------- controls ---------------- */
+  function armControls(){
+    var play = $('play'), scrub = $('scrub'), speed = $('speed');
+    scrub.addEventListener('input', function(){ S.t = parseFloat(scrub.value); draw(S.t); });
+    play.addEventListener('click', function(){
+      S.playing = !S.playing;
+      play.setAttribute('aria-pressed', String(S.playing));
+      play.textContent = S.playing ? 'PAUSE' : 'PLAY';
+      if (S.playing){ if (S.t >= S.end) S.t = 0; S.last = performance.now(); S.raf = requestAnimationFrame(step); }
+      else cancelAnimationFrame(S.raf);
+    });
+    speed.addEventListener('click', function(){
+      S.speed = S.speed === 1 ? 4 : 1;
+      speed.textContent = S.speed + '×';
+      speed.setAttribute('data-speed', String(S.speed));
+    });
+    function step(now){
+      if (!S.playing) return;
+      var dt = Math.min(0.25, (now - S.last) / 1000);
+      S.last = now;
+      S.t += dt * S.speed;
+      if (S.t >= S.end){ S.t = S.end; S.playing = false; play.textContent = 'PLAY'; play.setAttribute('aria-pressed','false'); }
+      scrub.value = S.t; draw(S.t);
+      if (S.playing) S.raf = requestAnimationFrame(step);
+    }
+    document.addEventListener('keydown', function(e){
+      if (e.target.tagName === 'INPUT') return;
+      if (e.key === ' '){ e.preventDefault(); play.click(); }
+      if (e.key === 'ArrowRight'){ S.t = Math.min(S.end, S.t + 0.5); scrub.value = S.t; draw(S.t); }
+      if (e.key === 'ArrowLeft'){ S.t = Math.max(0, S.t - 0.5); scrub.value = S.t; draw(S.t); }
+    });
+  }
+
+  if (live) loadLive(); else loadReplay();
+})();
+</script>
+</body>
+</html>

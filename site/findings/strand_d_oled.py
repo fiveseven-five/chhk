@@ -34,6 +34,6 @@ def oled(px=8, count=3, seam=False):
 
 a, rail = oled(8, 3, False)
 b, _ = oled(8, 3, True)
-open("/Users/willpatterson/factory/projects/chhk-brand-sprint/study/strand-d-oled.svg", "w").write(a)
-open("/Users/willpatterson/factory/projects/chhk-brand-sprint/study/strand-d-oled-bicolour.svg", "w").write(b)
+open("~/factory/projects/chhk-brand-sprint/study/strand-d-oled.svg", "w").write(a)
+open("~/factory/projects/chhk-brand-sprint/study/strand-d-oled-bicolour.svg", "w").write(b)
 print("rail ends at", rail, "of 125 · slack", 125 - rail)

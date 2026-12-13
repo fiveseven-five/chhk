@@ -117,5 +117,5 @@ for i,line in enumerate([
 parts.append("</g>")
 parts += g
 parts.append("</svg>")
-open("/Users/willpatterson/chhk/site/findings/strand-d-device-v2.svg","w").write("".join(parts))
+open("~/chhk/site/findings/strand-d-device-v2.svg","w").write("".join(parts))
 print("v2 render written")

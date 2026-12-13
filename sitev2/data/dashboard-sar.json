@@ -1,0 +1,4815 @@
+{
+ "profile": "sar",
+ "meta": {
+  "title": "SAR / DEEP MOUNTAINS",
+  "story": "Twelve nodes, two waves of node loss, a three second partition, and a priority lane for the incident commander.",
+  "disclaimer": "COMMS, NOT RESCUE. This is a simulation of a mesh. It does not summon help.",
+  "nodes": 12,
+  "chaos": 0.34,
+  "duration": 18.0,
+  "seed": 1
+ },
+ "frames": [
+  {
+   "t": 0.23,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 0,
+     "seen": 0,
+     "peers": 6,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 0,
+     "seen": 0,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 0,
+     "seen": 0,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 0,
+     "seen": 0,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 0,
+     "seen": 0,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 0,
+     "seen": 0,
+     "peers": 5,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 0,
+     "seen": 0,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 0,
+     "seen": 0,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 0,
+     "seen": 0,
+     "peers": 5,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 0,
+     "seen": 0,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 10,
+     "port": 18220,
+     "alive": true,
+     "queue_depth": 0,
+     "seen": 0,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 11,
+     "port": 18222,
+     "alive": true,
+     "queue_depth": 0,
+     "seen": 0,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    }
+   ],
+   "delivered": 0
+  },
+  {
+   "t": 0.81,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 3,
+     "seen": 3,
+     "peers": 6,
+     "verify_failures": 0,
+     "priority_queued": 3,
+     "tags": [
+      "base",
+      "ic",
+      "sweep"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 3,
+     "seen": 3,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 3,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 3,
+     "seen": 3,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 3,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 3,
+     "seen": 3,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 3,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 2,
+     "seen": 2,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 3,
+     "seen": 3,
+     "peers": 5,
+     "verify_failures": 0,
+     "priority_queued": 3,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 3,
+     "seen": 3,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 3,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 3,
+     "seen": 3,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 3,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 3,
+     "seen": 3,
+     "peers": 5,
+     "verify_failures": 0,
+     "priority_queued": 3,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 2,
+     "seen": 2,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 10,
+     "port": 18220,
+     "alive": true,
+     "queue_depth": 3,
+     "seen": 3,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 3,
+     "tags": []
+    },
+    {
+     "idx": 11,
+     "port": 18222,
+     "alive": true,
+     "queue_depth": 3,
+     "seen": 3,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 3,
+     "tags": []
+    }
+   ],
+   "delivered": 2
+  },
+  {
+   "t": 1.44,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 4,
+     "seen": 4,
+     "peers": 6,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": [
+      "base",
+      "ic",
+      "sweep"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 5,
+     "seen": 5,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 5,
+     "seen": 5,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 5,
+     "seen": 5,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 2,
+     "seen": 2,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 5,
+     "seen": 5,
+     "peers": 5,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 5,
+     "seen": 5,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 4,
+     "seen": 4,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 4,
+     "seen": 4,
+     "peers": 5,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 4,
+     "seen": 4,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 10,
+     "port": 18220,
+     "alive": true,
+     "queue_depth": 4,
+     "seen": 4,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 11,
+     "port": 18222,
+     "alive": true,
+     "queue_depth": 4,
+     "seen": 4,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    }
+   ],
+   "delivered": 4
+  },
+  {
+   "t": 1.97,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 6,
+     "seen": 6,
+     "peers": 6,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": [
+      "base",
+      "ic",
+      "sweep"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 7,
+     "seen": 7,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 7,
+     "seen": 7,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 7,
+     "seen": 7,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 5,
+     "seen": 5,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 7,
+     "seen": 7,
+     "peers": 5,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 7,
+     "seen": 7,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 6,
+     "seen": 6,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 6,
+     "seen": 6,
+     "peers": 5,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 6,
+     "seen": 6,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 10,
+     "port": 18220,
+     "alive": true,
+     "queue_depth": 6,
+     "seen": 6,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 11,
+     "port": 18222,
+     "alive": true,
+     "queue_depth": 6,
+     "seen": 6,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    }
+   ],
+   "delivered": 5
+  },
+  {
+   "t": 2.54,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 9,
+     "seen": 9,
+     "peers": 6,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": [
+      "base",
+      "ic",
+      "sweep"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 9,
+     "seen": 9,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 9,
+     "seen": 9,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 9,
+     "seen": 9,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 7,
+     "seen": 7,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 9,
+     "seen": 9,
+     "peers": 5,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 9,
+     "seen": 9,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 9,
+     "seen": 9,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 8,
+     "seen": 8,
+     "peers": 5,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 8,
+     "seen": 8,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 10,
+     "port": 18220,
+     "alive": true,
+     "queue_depth": 8,
+     "seen": 8,
+     "peers": 4,
+     "verify_failures": 2,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 11,
+     "port": 18222,
+     "alive": true,
+     "queue_depth": 8,
+     "seen": 8,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    }
+   ],
+   "delivered": 8
+  },
+  {
+   "t": 3.08,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 11,
+     "seen": 11,
+     "peers": 6,
+     "verify_failures": 0,
+     "priority_queued": 5,
+     "tags": [
+      "base",
+      "ic",
+      "sweep"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 10,
+     "seen": 10,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 10,
+     "seen": 10,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 10,
+     "seen": 10,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 11,
+     "seen": 11,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 5,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 10,
+     "seen": 10,
+     "peers": 5,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 10,
+     "seen": 10,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 11,
+     "seen": 11,
+     "peers": 4,
+     "verify_failures": 1,
+     "priority_queued": 5,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 10,
+     "seen": 10,
+     "peers": 5,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 10,
+     "seen": 10,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 4,
+     "tags": []
+    },
+    {
+     "idx": 10,
+     "port": 18220,
+     "alive": true,
+     "queue_depth": 11,
+     "seen": 11,
+     "peers": 4,
+     "verify_failures": 3,
+     "priority_queued": 5,
+     "tags": []
+    },
+    {
+     "idx": 11,
+     "port": 18222,
+     "alive": true,
+     "queue_depth": 11,
+     "seen": 11,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 5,
+     "tags": []
+    }
+   ],
+   "delivered": 10
+  },
+  {
+   "t": 3.62,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 13,
+     "seen": 13,
+     "peers": 6,
+     "verify_failures": 0,
+     "priority_queued": 7,
+     "tags": [
+      "base",
+      "ic",
+      "sweep"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 13,
+     "seen": 13,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 7,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 13,
+     "seen": 13,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 7,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 13,
+     "seen": 13,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 7,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 13,
+     "seen": 13,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 7,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 13,
+     "seen": 13,
+     "peers": 5,
+     "verify_failures": 0,
+     "priority_queued": 7,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 13,
+     "seen": 13,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 7,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 13,
+     "seen": 13,
+     "peers": 4,
+     "verify_failures": 2,
+     "priority_queued": 7,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 14,
+     "seen": 14,
+     "peers": 5,
+     "verify_failures": 0,
+     "priority_queued": 8,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 14,
+     "seen": 14,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 8,
+     "tags": []
+    },
+    {
+     "idx": 10,
+     "port": 18220,
+     "alive": true,
+     "queue_depth": 13,
+     "seen": 13,
+     "peers": 4,
+     "verify_failures": 3,
+     "priority_queued": 7,
+     "tags": []
+    },
+    {
+     "idx": 11,
+     "port": 18222,
+     "alive": true,
+     "queue_depth": 13,
+     "seen": 13,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 7,
+     "tags": []
+    }
+   ],
+   "delivered": 12
+  },
+  {
+   "t": 4.19,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 16,
+     "seen": 16,
+     "peers": 6,
+     "verify_failures": 0,
+     "priority_queued": 8,
+     "tags": [
+      "base",
+      "ic",
+      "sweep"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 15,
+     "seen": 15,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 8,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 15,
+     "seen": 15,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 8,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 15,
+     "seen": 15,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 8,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 15,
+     "seen": 15,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 8,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 15,
+     "seen": 15,
+     "peers": 5,
+     "verify_failures": 0,
+     "priority_queued": 8,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 15,
+     "seen": 15,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 8,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 16,
+     "seen": 16,
+     "peers": 4,
+     "verify_failures": 2,
+     "priority_queued": 8,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 15,
+     "seen": 15,
+     "peers": 5,
+     "verify_failures": 0,
+     "priority_queued": 8,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 15,
+     "seen": 15,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 8,
+     "tags": []
+    },
+    {
+     "idx": 10,
+     "port": 18220,
+     "alive": true,
+     "queue_depth": 15,
+     "seen": 15,
+     "peers": 4,
+     "verify_failures": 3,
+     "priority_queued": 8,
+     "tags": []
+    },
+    {
+     "idx": 11,
+     "port": 18222,
+     "alive": true,
+     "queue_depth": 16,
+     "seen": 16,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 8,
+     "tags": []
+    }
+   ],
+   "delivered": 15
+  },
+  {
+   "t": 4.73,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 17,
+     "seen": 17,
+     "peers": 6,
+     "verify_failures": 0,
+     "priority_queued": 8,
+     "tags": [
+      "base",
+      "ic",
+      "sweep"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 18,
+     "seen": 18,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 8,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 18,
+     "seen": 18,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 8,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 17,
+     "seen": 17,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 8,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 16,
+     "seen": 16,
+     "peers": 2,
+     "verify_failures": 2,
+     "priority_queued": 8,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 17,
+     "seen": 17,
+     "peers": 5,
+     "verify_failures": 0,
+     "priority_queued": 8,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 17,
+     "seen": 17,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 8,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 17,
+     "seen": 17,
+     "peers": 4,
+     "verify_failures": 2,
+     "priority_queued": 8,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 16,
+     "seen": 16,
+     "peers": 5,
+     "verify_failures": 1,
+     "priority_queued": 8,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 16,
+     "seen": 16,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 8,
+     "tags": []
+    },
+    {
+     "idx": 10,
+     "port": 18220,
+     "alive": true,
+     "queue_depth": 17,
+     "seen": 17,
+     "peers": 4,
+     "verify_failures": 3,
+     "priority_queued": 8,
+     "tags": []
+    },
+    {
+     "idx": 11,
+     "port": 18222,
+     "alive": true,
+     "queue_depth": 16,
+     "seen": 16,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 8,
+     "tags": []
+    }
+   ],
+   "delivered": 16
+  },
+  {
+   "t": 5.24,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 19,
+     "seen": 19,
+     "peers": 6,
+     "verify_failures": 0,
+     "priority_queued": 8,
+     "tags": [
+      "base",
+      "ic",
+      "sweep"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 19,
+     "seen": 19,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 8,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 19,
+     "seen": 19,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 8,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 19,
+     "seen": 19,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 8,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 17,
+     "seen": 17,
+     "peers": 2,
+     "verify_failures": 2,
+     "priority_queued": 8,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 19,
+     "seen": 19,
+     "peers": 5,
+     "verify_failures": 0,
+     "priority_queued": 8,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 19,
+     "seen": 19,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 8,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 19,
+     "seen": 19,
+     "peers": 4,
+     "verify_failures": 2,
+     "priority_queued": 8,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 18,
+     "seen": 18,
+     "peers": 5,
+     "verify_failures": 1,
+     "priority_queued": 8,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 18,
+     "seen": 18,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 8,
+     "tags": []
+    },
+    {
+     "idx": 10,
+     "port": 18220,
+     "alive": true,
+     "queue_depth": 17,
+     "seen": 17,
+     "peers": 4,
+     "verify_failures": 3,
+     "priority_queued": 8,
+     "tags": []
+    },
+    {
+     "idx": 11,
+     "port": 18222,
+     "alive": true,
+     "queue_depth": 17,
+     "seen": 17,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 8,
+     "tags": []
+    }
+   ],
+   "delivered": 17
+  },
+  {
+   "t": 5.82,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 20,
+     "seen": 20,
+     "peers": 6,
+     "verify_failures": 0,
+     "priority_queued": 8,
+     "tags": [
+      "base",
+      "ic",
+      "sweep"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 21,
+     "seen": 21,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 9,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 21,
+     "seen": 21,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 9,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 21,
+     "seen": 21,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 9,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 20,
+     "seen": 20,
+     "peers": 2,
+     "verify_failures": 3,
+     "priority_queued": 8,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 21,
+     "seen": 21,
+     "peers": 5,
+     "verify_failures": 0,
+     "priority_queued": 9,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 2,
+     "seen": 2,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 20,
+     "seen": 20,
+     "peers": 4,
+     "verify_failures": 2,
+     "priority_queued": 8,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": false
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 19,
+     "seen": 19,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 8,
+     "tags": []
+    },
+    {
+     "idx": 10,
+     "port": 18220,
+     "alive": true,
+     "queue_depth": 20,
+     "seen": 20,
+     "peers": 4,
+     "verify_failures": 3,
+     "priority_queued": 8,
+     "tags": []
+    },
+    {
+     "idx": 11,
+     "port": 18222,
+     "alive": true,
+     "queue_depth": 20,
+     "seen": 20,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 8,
+     "tags": []
+    }
+   ],
+   "delivered": 19
+  },
+  {
+   "t": 6.37,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 22,
+     "seen": 22,
+     "peers": 6,
+     "verify_failures": 1,
+     "priority_queued": 10,
+     "tags": [
+      "base",
+      "ic",
+      "sweep"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 23,
+     "seen": 23,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 11,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 23,
+     "seen": 23,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 11,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": false
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 21,
+     "seen": 21,
+     "peers": 2,
+     "verify_failures": 5,
+     "priority_queued": 9,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 23,
+     "seen": 23,
+     "peers": 5,
+     "verify_failures": 0,
+     "priority_queued": 11,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 22,
+     "seen": 22,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 10,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": false
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 16,
+     "seen": 16,
+     "peers": 5,
+     "verify_failures": 0,
+     "priority_queued": 8,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 22,
+     "seen": 22,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 10,
+     "tags": []
+    },
+    {
+     "idx": 10,
+     "port": 18220,
+     "alive": true,
+     "queue_depth": 22,
+     "seen": 22,
+     "peers": 4,
+     "verify_failures": 4,
+     "priority_queued": 10,
+     "tags": []
+    },
+    {
+     "idx": 11,
+     "port": 18222,
+     "alive": true,
+     "queue_depth": 22,
+     "seen": 22,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 10,
+     "tags": []
+    }
+   ],
+   "delivered": 21
+  },
+  {
+   "t": 6.95,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 25,
+     "seen": 25,
+     "peers": 6,
+     "verify_failures": 1,
+     "priority_queued": 12,
+     "tags": [
+      "base",
+      "ic",
+      "sweep"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 24,
+     "seen": 24,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 11,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 24,
+     "seen": 24,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 11,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": false
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 23,
+     "seen": 23,
+     "peers": 2,
+     "verify_failures": 6,
+     "priority_queued": 11,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 24,
+     "seen": 24,
+     "peers": 5,
+     "verify_failures": 0,
+     "priority_queued": 11,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 24,
+     "seen": 24,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 11,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": false
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 24,
+     "seen": 24,
+     "peers": 5,
+     "verify_failures": 1,
+     "priority_queued": 12,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 24,
+     "seen": 24,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 12,
+     "tags": []
+    },
+    {
+     "idx": 10,
+     "port": 18220,
+     "alive": true,
+     "queue_depth": 24,
+     "seen": 24,
+     "peers": 4,
+     "verify_failures": 4,
+     "priority_queued": 12,
+     "tags": []
+    },
+    {
+     "idx": 11,
+     "port": 18222,
+     "alive": true,
+     "queue_depth": 25,
+     "seen": 25,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 12,
+     "tags": []
+    }
+   ],
+   "delivered": 22
+  },
+  {
+   "t": 7.51,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 26,
+     "seen": 26,
+     "peers": 6,
+     "verify_failures": 2,
+     "priority_queued": 12,
+     "tags": [
+      "base",
+      "ic",
+      "sweep"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 26,
+     "seen": 26,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 12,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 26,
+     "seen": 26,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 12,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": false
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 26,
+     "seen": 26,
+     "peers": 2,
+     "verify_failures": 8,
+     "priority_queued": 12,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 26,
+     "seen": 26,
+     "peers": 5,
+     "verify_failures": 0,
+     "priority_queued": 12,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 26,
+     "seen": 26,
+     "peers": 4,
+     "verify_failures": 1,
+     "priority_queued": 12,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": false
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 26,
+     "seen": 26,
+     "peers": 5,
+     "verify_failures": 1,
+     "priority_queued": 12,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 26,
+     "seen": 26,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 12,
+     "tags": []
+    },
+    {
+     "idx": 10,
+     "port": 18220,
+     "alive": true,
+     "queue_depth": 26,
+     "seen": 26,
+     "peers": 4,
+     "verify_failures": 6,
+     "priority_queued": 12,
+     "tags": []
+    },
+    {
+     "idx": 11,
+     "port": 18222,
+     "alive": true,
+     "queue_depth": 26,
+     "seen": 26,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 12,
+     "tags": []
+    }
+   ],
+   "delivered": 25
+  },
+  {
+   "t": 8.09,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 29,
+     "seen": 29,
+     "peers": 6,
+     "verify_failures": 2,
+     "priority_queued": 12,
+     "tags": [
+      "base",
+      "ic",
+      "sweep"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 28,
+     "seen": 28,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 12,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 26,
+     "seen": 26,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 12,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": false
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 27,
+     "seen": 27,
+     "peers": 2,
+     "verify_failures": 8,
+     "priority_queued": 12,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 26,
+     "seen": 26,
+     "peers": 5,
+     "verify_failures": 0,
+     "priority_queued": 12,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 27,
+     "seen": 27,
+     "peers": 4,
+     "verify_failures": 1,
+     "priority_queued": 12,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": false
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 26,
+     "seen": 26,
+     "peers": 5,
+     "verify_failures": 1,
+     "priority_queued": 12,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 27,
+     "seen": 27,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 12,
+     "tags": []
+    },
+    {
+     "idx": 10,
+     "port": 18220,
+     "alive": true,
+     "queue_depth": 27,
+     "seen": 27,
+     "peers": 4,
+     "verify_failures": 6,
+     "priority_queued": 12,
+     "tags": []
+    },
+    {
+     "idx": 11,
+     "port": 18222,
+     "alive": true,
+     "queue_depth": 26,
+     "seen": 26,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 12,
+     "tags": []
+    }
+   ],
+   "delivered": 26
+  },
+  {
+   "t": 8.67,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 31,
+     "seen": 31,
+     "peers": 6,
+     "verify_failures": 2,
+     "priority_queued": 14,
+     "tags": [
+      "base",
+      "ic",
+      "sweep"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 31,
+     "seen": 31,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 14,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 27,
+     "seen": 27,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 13,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 0,
+     "seen": 0,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 27,
+     "seen": 27,
+     "peers": 2,
+     "verify_failures": 8,
+     "priority_queued": 12,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 26,
+     "seen": 26,
+     "peers": 5,
+     "verify_failures": 0,
+     "priority_queued": 12,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 27,
+     "seen": 27,
+     "peers": 4,
+     "verify_failures": 1,
+     "priority_queued": 12,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 0,
+     "seen": 0,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 27,
+     "seen": 27,
+     "peers": 5,
+     "verify_failures": 1,
+     "priority_queued": 13,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 27,
+     "seen": 27,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 12,
+     "tags": []
+    },
+    {
+     "idx": 10,
+     "port": 18220,
+     "alive": true,
+     "queue_depth": 27,
+     "seen": 27,
+     "peers": 4,
+     "verify_failures": 6,
+     "priority_queued": 12,
+     "tags": []
+    },
+    {
+     "idx": 11,
+     "port": 18222,
+     "alive": true,
+     "queue_depth": 26,
+     "seen": 26,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 12,
+     "tags": []
+    }
+   ],
+   "delivered": 26
+  },
+  {
+   "t": 9.25,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 32,
+     "seen": 32,
+     "peers": 6,
+     "verify_failures": 2,
+     "priority_queued": 15,
+     "tags": [
+      "base",
+      "ic",
+      "sweep"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 31,
+     "seen": 31,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 14,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 27,
+     "seen": 27,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 13,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 0,
+     "seen": 0,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 27,
+     "seen": 27,
+     "peers": 2,
+     "verify_failures": 8,
+     "priority_queued": 12,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 26,
+     "seen": 26,
+     "peers": 5,
+     "verify_failures": 0,
+     "priority_queued": 12,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 27,
+     "seen": 27,
+     "peers": 4,
+     "verify_failures": 1,
+     "priority_queued": 12,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 0,
+     "seen": 0,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 28,
+     "seen": 28,
+     "peers": 5,
+     "verify_failures": 1,
+     "priority_queued": 14,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 27,
+     "seen": 27,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 12,
+     "tags": []
+    },
+    {
+     "idx": 10,
+     "port": 18220,
+     "alive": true,
+     "queue_depth": 27,
+     "seen": 27,
+     "peers": 4,
+     "verify_failures": 6,
+     "priority_queued": 12,
+     "tags": []
+    },
+    {
+     "idx": 11,
+     "port": 18222,
+     "alive": true,
+     "queue_depth": 26,
+     "seen": 26,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 12,
+     "tags": []
+    }
+   ],
+   "delivered": 26
+  },
+  {
+   "t": 9.77,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 32,
+     "seen": 32,
+     "peers": 6,
+     "verify_failures": 2,
+     "priority_queued": 15,
+     "tags": [
+      "base",
+      "ic",
+      "sweep"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 31,
+     "seen": 31,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 14,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 27,
+     "seen": 27,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 13,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 1,
+     "seen": 1,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 27,
+     "seen": 27,
+     "peers": 2,
+     "verify_failures": 8,
+     "priority_queued": 12,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 26,
+     "seen": 26,
+     "peers": 5,
+     "verify_failures": 0,
+     "priority_queued": 12,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 27,
+     "seen": 27,
+     "peers": 4,
+     "verify_failures": 1,
+     "priority_queued": 12,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 1,
+     "seen": 1,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 29,
+     "seen": 29,
+     "peers": 5,
+     "verify_failures": 1,
+     "priority_queued": 14,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 27,
+     "seen": 27,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 12,
+     "tags": []
+    },
+    {
+     "idx": 10,
+     "port": 18220,
+     "alive": true,
+     "queue_depth": 27,
+     "seen": 27,
+     "peers": 4,
+     "verify_failures": 6,
+     "priority_queued": 12,
+     "tags": []
+    },
+    {
+     "idx": 11,
+     "port": 18222,
+     "alive": true,
+     "queue_depth": 26,
+     "seen": 26,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 12,
+     "tags": []
+    }
+   ],
+   "delivered": 26
+  },
+  {
+   "t": 10.35,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 32,
+     "seen": 32,
+     "peers": 6,
+     "verify_failures": 2,
+     "priority_queued": 15,
+     "tags": [
+      "base",
+      "ic",
+      "sweep"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 31,
+     "seen": 31,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 14,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 27,
+     "seen": 27,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 13,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 1,
+     "seen": 1,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 27,
+     "seen": 27,
+     "peers": 2,
+     "verify_failures": 8,
+     "priority_queued": 12,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 26,
+     "seen": 26,
+     "peers": 5,
+     "verify_failures": 0,
+     "priority_queued": 12,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 27,
+     "seen": 27,
+     "peers": 4,
+     "verify_failures": 1,
+     "priority_queued": 12,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 2,
+     "seen": 2,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 29,
+     "seen": 29,
+     "peers": 5,
+     "verify_failures": 1,
+     "priority_queued": 14,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 28,
+     "seen": 28,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 12,
+     "tags": []
+    },
+    {
+     "idx": 10,
+     "port": 18220,
+     "alive": true,
+     "queue_depth": 27,
+     "seen": 27,
+     "peers": 4,
+     "verify_failures": 6,
+     "priority_queued": 12,
+     "tags": []
+    },
+    {
+     "idx": 11,
+     "port": 18222,
+     "alive": true,
+     "queue_depth": 26,
+     "seen": 26,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 12,
+     "tags": []
+    }
+   ],
+   "delivered": 26
+  },
+  {
+   "t": 10.88,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 39,
+     "seen": 39,
+     "peers": 6,
+     "verify_failures": 3,
+     "priority_queued": 15,
+     "tags": [
+      "base",
+      "ic",
+      "sweep"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": false
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 27,
+     "seen": 27,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 13,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 31,
+     "seen": 31,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 12,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 29,
+     "seen": 29,
+     "peers": 2,
+     "verify_failures": 9,
+     "priority_queued": 12,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 31,
+     "seen": 31,
+     "peers": 5,
+     "verify_failures": 1,
+     "priority_queued": 12,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 31,
+     "seen": 31,
+     "peers": 4,
+     "verify_failures": 1,
+     "priority_queued": 12,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 25,
+     "seen": 25,
+     "peers": 4,
+     "verify_failures": 2,
+     "priority_queued": 7,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 33,
+     "seen": 33,
+     "peers": 5,
+     "verify_failures": 1,
+     "priority_queued": 14,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": false
+    },
+    {
+     "idx": 10,
+     "port": 18220,
+     "alive": true,
+     "queue_depth": 33,
+     "seen": 33,
+     "peers": 4,
+     "verify_failures": 6,
+     "priority_queued": 12,
+     "tags": []
+    },
+    {
+     "idx": 11,
+     "port": 18222,
+     "alive": true,
+     "queue_depth": 31,
+     "seen": 31,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 12,
+     "tags": []
+    }
+   ],
+   "delivered": 27
+  },
+  {
+   "t": 11.42,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 46,
+     "seen": 46,
+     "peers": 6,
+     "verify_failures": 3,
+     "priority_queued": 18,
+     "tags": [
+      "base",
+      "ic",
+      "sweep"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": false
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 29,
+     "seen": 29,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 14,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 46,
+     "seen": 46,
+     "peers": 4,
+     "verify_failures": 2,
+     "priority_queued": 18,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 44,
+     "seen": 44,
+     "peers": 2,
+     "verify_failures": 9,
+     "priority_queued": 16,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 46,
+     "seen": 46,
+     "peers": 5,
+     "verify_failures": 1,
+     "priority_queued": 18,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 46,
+     "seen": 46,
+     "peers": 4,
+     "verify_failures": 4,
+     "priority_queued": 18,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 46,
+     "seen": 46,
+     "peers": 4,
+     "verify_failures": 2,
+     "priority_queued": 18,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 46,
+     "seen": 46,
+     "peers": 5,
+     "verify_failures": 1,
+     "priority_queued": 18,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": false
+    },
+    {
+     "idx": 10,
+     "port": 18220,
+     "alive": true,
+     "queue_depth": 46,
+     "seen": 46,
+     "peers": 4,
+     "verify_failures": 6,
+     "priority_queued": 18,
+     "tags": []
+    },
+    {
+     "idx": 11,
+     "port": 18222,
+     "alive": true,
+     "queue_depth": 46,
+     "seen": 46,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 18,
+     "tags": []
+    }
+   ],
+   "delivered": 35
+  },
+  {
+   "t": 11.98,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 48,
+     "seen": 48,
+     "peers": 6,
+     "verify_failures": 4,
+     "priority_queued": 20,
+     "tags": [
+      "base",
+      "ic",
+      "sweep"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": false
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 29,
+     "seen": 29,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 14,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 49,
+     "seen": 49,
+     "peers": 4,
+     "verify_failures": 4,
+     "priority_queued": 21,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 46,
+     "seen": 46,
+     "peers": 2,
+     "verify_failures": 10,
+     "priority_queued": 18,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 49,
+     "seen": 49,
+     "peers": 5,
+     "verify_failures": 2,
+     "priority_queued": 21,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 49,
+     "seen": 49,
+     "peers": 4,
+     "verify_failures": 4,
+     "priority_queued": 21,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 48,
+     "seen": 48,
+     "peers": 4,
+     "verify_failures": 3,
+     "priority_queued": 20,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 48,
+     "seen": 48,
+     "peers": 5,
+     "verify_failures": 1,
+     "priority_queued": 20,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": false
+    },
+    {
+     "idx": 10,
+     "port": 18220,
+     "alive": true,
+     "queue_depth": 48,
+     "seen": 48,
+     "peers": 4,
+     "verify_failures": 7,
+     "priority_queued": 20,
+     "tags": []
+    },
+    {
+     "idx": 11,
+     "port": 18222,
+     "alive": true,
+     "queue_depth": 48,
+     "seen": 48,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 20,
+     "tags": []
+    }
+   ],
+   "delivered": 39
+  },
+  {
+   "t": 12.49,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 50,
+     "seen": 50,
+     "peers": 6,
+     "verify_failures": 4,
+     "priority_queued": 21,
+     "tags": [
+      "base",
+      "ic",
+      "sweep"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": false
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 29,
+     "seen": 29,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 14,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 50,
+     "seen": 50,
+     "peers": 4,
+     "verify_failures": 4,
+     "priority_queued": 21,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 49,
+     "seen": 49,
+     "peers": 2,
+     "verify_failures": 10,
+     "priority_queued": 20,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 50,
+     "seen": 50,
+     "peers": 5,
+     "verify_failures": 2,
+     "priority_queued": 21,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 50,
+     "seen": 50,
+     "peers": 4,
+     "verify_failures": 5,
+     "priority_queued": 21,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 50,
+     "seen": 50,
+     "peers": 4,
+     "verify_failures": 3,
+     "priority_queued": 21,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 50,
+     "seen": 50,
+     "peers": 5,
+     "verify_failures": 1,
+     "priority_queued": 21,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": false
+    },
+    {
+     "idx": 10,
+     "port": 18220,
+     "alive": true,
+     "queue_depth": 50,
+     "seen": 50,
+     "peers": 4,
+     "verify_failures": 7,
+     "priority_queued": 21,
+     "tags": []
+    },
+    {
+     "idx": 11,
+     "port": 18222,
+     "alive": true,
+     "queue_depth": 50,
+     "seen": 50,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 21,
+     "tags": []
+    }
+   ],
+   "delivered": 41
+  },
+  {
+   "t": 13.06,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 51,
+     "seen": 51,
+     "peers": 6,
+     "verify_failures": 6,
+     "priority_queued": 21,
+     "tags": [
+      "base",
+      "ic",
+      "sweep"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": false
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 30,
+     "seen": 30,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 14,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 52,
+     "seen": 52,
+     "peers": 4,
+     "verify_failures": 4,
+     "priority_queued": 21,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 51,
+     "seen": 51,
+     "peers": 2,
+     "verify_failures": 11,
+     "priority_queued": 21,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 52,
+     "seen": 52,
+     "peers": 5,
+     "verify_failures": 4,
+     "priority_queued": 21,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 52,
+     "seen": 52,
+     "peers": 4,
+     "verify_failures": 5,
+     "priority_queued": 21,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 51,
+     "seen": 51,
+     "peers": 4,
+     "verify_failures": 4,
+     "priority_queued": 21,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 51,
+     "seen": 51,
+     "peers": 5,
+     "verify_failures": 1,
+     "priority_queued": 21,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": false
+    },
+    {
+     "idx": 10,
+     "port": 18220,
+     "alive": true,
+     "queue_depth": 51,
+     "seen": 51,
+     "peers": 4,
+     "verify_failures": 7,
+     "priority_queued": 21,
+     "tags": []
+    },
+    {
+     "idx": 11,
+     "port": 18222,
+     "alive": true,
+     "queue_depth": 51,
+     "seen": 51,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 21,
+     "tags": []
+    }
+   ],
+   "delivered": 42
+  },
+  {
+   "t": 13.58,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 53,
+     "seen": 53,
+     "peers": 6,
+     "verify_failures": 6,
+     "priority_queued": 21,
+     "tags": [
+      "base",
+      "ic",
+      "sweep"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 7,
+     "seen": 7,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 37,
+     "seen": 37,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 16,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 53,
+     "seen": 53,
+     "peers": 4,
+     "verify_failures": 4,
+     "priority_queued": 21,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 52,
+     "seen": 52,
+     "peers": 2,
+     "verify_failures": 11,
+     "priority_queued": 21,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 54,
+     "seen": 54,
+     "peers": 5,
+     "verify_failures": 4,
+     "priority_queued": 21,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 53,
+     "seen": 53,
+     "peers": 4,
+     "verify_failures": 5,
+     "priority_queued": 21,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 53,
+     "seen": 53,
+     "peers": 4,
+     "verify_failures": 4,
+     "priority_queued": 21,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 52,
+     "seen": 52,
+     "peers": 5,
+     "verify_failures": 1,
+     "priority_queued": 21,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 0,
+     "seen": 0,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 10,
+     "port": 18220,
+     "alive": true,
+     "queue_depth": 53,
+     "seen": 53,
+     "peers": 4,
+     "verify_failures": 10,
+     "priority_queued": 21,
+     "tags": []
+    },
+    {
+     "idx": 11,
+     "port": 18222,
+     "alive": true,
+     "queue_depth": 53,
+     "seen": 53,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 21,
+     "tags": []
+    }
+   ],
+   "delivered": 46
+  },
+  {
+   "t": 14.1,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 59,
+     "seen": 59,
+     "peers": 6,
+     "verify_failures": 6,
+     "priority_queued": 24,
+     "tags": [
+      "base",
+      "ic",
+      "sweep"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 108,
+     "seen": 108,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 23,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 108,
+     "seen": 108,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 23,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 91,
+     "seen": 91,
+     "peers": 4,
+     "verify_failures": 4,
+     "priority_queued": 23,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 55,
+     "seen": 55,
+     "peers": 2,
+     "verify_failures": 11,
+     "priority_queued": 21,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 104,
+     "seen": 104,
+     "peers": 5,
+     "verify_failures": 6,
+     "priority_queued": 23,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 77,
+     "seen": 77,
+     "peers": 4,
+     "verify_failures": 6,
+     "priority_queued": 23,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 60,
+     "seen": 60,
+     "peers": 4,
+     "verify_failures": 4,
+     "priority_queued": 24,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 57,
+     "seen": 57,
+     "peers": 5,
+     "verify_failures": 1,
+     "priority_queued": 23,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 43,
+     "seen": 43,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 23,
+     "tags": []
+    },
+    {
+     "idx": 10,
+     "port": 18220,
+     "alive": true,
+     "queue_depth": 57,
+     "seen": 57,
+     "peers": 4,
+     "verify_failures": 11,
+     "priority_queued": 23,
+     "tags": []
+    },
+    {
+     "idx": 11,
+     "port": 18222,
+     "alive": true,
+     "queue_depth": 56,
+     "seen": 56,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 23,
+     "tags": []
+    }
+   ],
+   "delivered": 54
+  },
+  {
+   "t": 14.68,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 119,
+     "seen": 119,
+     "peers": 6,
+     "verify_failures": 8,
+     "priority_queued": 25,
+     "tags": [
+      "base",
+      "ic",
+      "sweep"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 121,
+     "seen": 121,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 24,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 121,
+     "seen": 121,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 24,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 121,
+     "seen": 121,
+     "peers": 4,
+     "verify_failures": 4,
+     "priority_queued": 25,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 104,
+     "seen": 104,
+     "peers": 2,
+     "verify_failures": 12,
+     "priority_queued": 23,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 122,
+     "seen": 122,
+     "peers": 5,
+     "verify_failures": 13,
+     "priority_queued": 25,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 120,
+     "seen": 120,
+     "peers": 4,
+     "verify_failures": 11,
+     "priority_queued": 25,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 119,
+     "seen": 119,
+     "peers": 4,
+     "verify_failures": 5,
+     "priority_queued": 25,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 120,
+     "seen": 120,
+     "peers": 5,
+     "verify_failures": 4,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 117,
+     "seen": 117,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 25,
+     "tags": []
+    },
+    {
+     "idx": 10,
+     "port": 18220,
+     "alive": true,
+     "queue_depth": 118,
+     "seen": 118,
+     "peers": 4,
+     "verify_failures": 16,
+     "priority_queued": 25,
+     "tags": []
+    },
+    {
+     "idx": 11,
+     "port": 18222,
+     "alive": true,
+     "queue_depth": 118,
+     "seen": 118,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 24,
+     "tags": []
+    }
+   ],
+   "delivered": 89
+  },
+  {
+   "t": 15.26,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 123,
+     "seen": 123,
+     "peers": 6,
+     "verify_failures": 10,
+     "priority_queued": 26,
+     "tags": [
+      "base",
+      "ic",
+      "sweep"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 124,
+     "seen": 124,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 25,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 124,
+     "seen": 124,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 25,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 123,
+     "seen": 123,
+     "peers": 4,
+     "verify_failures": 5,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 119,
+     "seen": 119,
+     "peers": 2,
+     "verify_failures": 13,
+     "priority_queued": 25,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 125,
+     "seen": 125,
+     "peers": 5,
+     "verify_failures": 14,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 123,
+     "seen": 123,
+     "peers": 4,
+     "verify_failures": 12,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 123,
+     "seen": 123,
+     "peers": 4,
+     "verify_failures": 6,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 123,
+     "seen": 123,
+     "peers": 5,
+     "verify_failures": 4,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 122,
+     "seen": 122,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 10,
+     "port": 18220,
+     "alive": true,
+     "queue_depth": 123,
+     "seen": 123,
+     "peers": 4,
+     "verify_failures": 18,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 11,
+     "port": 18222,
+     "alive": true,
+     "queue_depth": 123,
+     "seen": 123,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 26,
+     "tags": []
+    }
+   ],
+   "delivered": 121
+  },
+  {
+   "t": 15.8,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 126,
+     "seen": 126,
+     "peers": 6,
+     "verify_failures": 11,
+     "priority_queued": 26,
+     "tags": [
+      "base",
+      "ic",
+      "sweep"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 127,
+     "seen": 127,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 127,
+     "seen": 127,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 126,
+     "seen": 126,
+     "peers": 4,
+     "verify_failures": 6,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 122,
+     "seen": 122,
+     "peers": 2,
+     "verify_failures": 15,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 127,
+     "seen": 127,
+     "peers": 5,
+     "verify_failures": 14,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 126,
+     "seen": 126,
+     "peers": 4,
+     "verify_failures": 17,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 126,
+     "seen": 126,
+     "peers": 4,
+     "verify_failures": 8,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 125,
+     "seen": 125,
+     "peers": 5,
+     "verify_failures": 4,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 124,
+     "seen": 124,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 10,
+     "port": 18220,
+     "alive": true,
+     "queue_depth": 125,
+     "seen": 125,
+     "peers": 4,
+     "verify_failures": 19,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 11,
+     "port": 18222,
+     "alive": true,
+     "queue_depth": 125,
+     "seen": 125,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 26,
+     "tags": []
+    }
+   ],
+   "delivered": 125
+  },
+  {
+   "t": 16.32,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 129,
+     "seen": 129,
+     "peers": 6,
+     "verify_failures": 14,
+     "priority_queued": 26,
+     "tags": [
+      "base",
+      "ic",
+      "sweep"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 128,
+     "seen": 128,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 128,
+     "seen": 128,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 128,
+     "seen": 128,
+     "peers": 4,
+     "verify_failures": 6,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 127,
+     "seen": 127,
+     "peers": 2,
+     "verify_failures": 15,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 128,
+     "seen": 128,
+     "peers": 5,
+     "verify_failures": 17,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 128,
+     "seen": 128,
+     "peers": 4,
+     "verify_failures": 17,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 129,
+     "seen": 129,
+     "peers": 4,
+     "verify_failures": 10,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 128,
+     "seen": 128,
+     "peers": 5,
+     "verify_failures": 7,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 128,
+     "seen": 128,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 10,
+     "port": 18220,
+     "alive": true,
+     "queue_depth": 129,
+     "seen": 129,
+     "peers": 4,
+     "verify_failures": 19,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 11,
+     "port": 18222,
+     "alive": true,
+     "queue_depth": 128,
+     "seen": 128,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 26,
+     "tags": []
+    }
+   ],
+   "delivered": 127
+  },
+  {
+   "t": 16.89,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 129,
+     "seen": 129,
+     "peers": 6,
+     "verify_failures": 14,
+     "priority_queued": 26,
+     "tags": [
+      "base",
+      "ic",
+      "sweep"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 129,
+     "seen": 129,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 129,
+     "seen": 129,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 129,
+     "seen": 129,
+     "peers": 4,
+     "verify_failures": 6,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 128,
+     "seen": 128,
+     "peers": 2,
+     "verify_failures": 15,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 129,
+     "seen": 129,
+     "peers": 5,
+     "verify_failures": 18,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 129,
+     "seen": 129,
+     "peers": 4,
+     "verify_failures": 22,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 129,
+     "seen": 129,
+     "peers": 4,
+     "verify_failures": 12,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 129,
+     "seen": 129,
+     "peers": 5,
+     "verify_failures": 8,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 129,
+     "seen": 129,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 10,
+     "port": 18220,
+     "alive": true,
+     "queue_depth": 129,
+     "seen": 129,
+     "peers": 4,
+     "verify_failures": 20,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 11,
+     "port": 18222,
+     "alive": true,
+     "queue_depth": 129,
+     "seen": 129,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 26,
+     "tags": []
+    }
+   ],
+   "delivered": 129
+  },
+  {
+   "t": 17.44,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 129,
+     "seen": 129,
+     "peers": 6,
+     "verify_failures": 14,
+     "priority_queued": 26,
+     "tags": [
+      "base",
+      "ic",
+      "sweep"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 129,
+     "seen": 129,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 129,
+     "seen": 129,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 129,
+     "seen": 129,
+     "peers": 4,
+     "verify_failures": 7,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 128,
+     "seen": 128,
+     "peers": 2,
+     "verify_failures": 15,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 129,
+     "seen": 129,
+     "peers": 5,
+     "verify_failures": 20,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 129,
+     "seen": 129,
+     "peers": 4,
+     "verify_failures": 22,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 129,
+     "seen": 129,
+     "peers": 4,
+     "verify_failures": 14,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 129,
+     "seen": 129,
+     "peers": 5,
+     "verify_failures": 10,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 129,
+     "seen": 129,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 10,
+     "port": 18220,
+     "alive": true,
+     "queue_depth": 129,
+     "seen": 129,
+     "peers": 4,
+     "verify_failures": 22,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 11,
+     "port": 18222,
+     "alive": true,
+     "queue_depth": 129,
+     "seen": 129,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 26,
+     "tags": []
+    }
+   ],
+   "delivered": 129
+  },
+  {
+   "t": 17.97,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 129,
+     "seen": 129,
+     "peers": 6,
+     "verify_failures": 14,
+     "priority_queued": 26,
+     "tags": [
+      "base",
+      "ic",
+      "sweep"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 129,
+     "seen": 129,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 129,
+     "seen": 129,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 129,
+     "seen": 129,
+     "peers": 4,
+     "verify_failures": 7,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 128,
+     "seen": 128,
+     "peers": 2,
+     "verify_failures": 16,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 129,
+     "seen": 129,
+     "peers": 5,
+     "verify_failures": 21,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 129,
+     "seen": 129,
+     "peers": 4,
+     "verify_failures": 22,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 129,
+     "seen": 129,
+     "peers": 4,
+     "verify_failures": 14,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 129,
+     "seen": 129,
+     "peers": 5,
+     "verify_failures": 10,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 129,
+     "seen": 129,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 10,
+     "port": 18220,
+     "alive": true,
+     "queue_depth": 129,
+     "seen": 129,
+     "peers": 4,
+     "verify_failures": 23,
+     "priority_queued": 26,
+     "tags": []
+    },
+    {
+     "idx": 11,
+     "port": 18222,
+     "alive": true,
+     "queue_depth": 129,
+     "seen": 129,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 26,
+     "tags": []
+    }
+   ],
+   "delivered": 129
+  }
+ ],
+ "events": [
+  {
+   "kind": "tag_claim",
+   "t": 0.42,
+   "tag": "ic",
+   "node": 0,
+   "wave": "boot"
+  },
+  {
+   "kind": "tag_claim",
+   "t": 0.5,
+   "tag": "sweep",
+   "node": 1,
+   "wave": "boot"
+  },
+  {
+   "kind": "tag_claim",
+   "t": 0.62,
+   "tag": "base",
+   "node": 2,
+   "wave": "boot"
+  },
+  {
+   "kind": "churn_down",
+   "t": 6.07,
+   "nodes": [
+    3,
+    7
+   ],
+   "down_s": 2.0
+  },
+  {
+   "kind": "priority_probe",
+   "t": 8.78,
+   "ok": true,
+   "order": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "kind": "churn_up",
+   "t": 8.83,
+   "nodes": [
+    3,
+    7
+   ],
+   "ok": true
+  },
+  {
+   "kind": "churn_down",
+   "t": 10.58,
+   "nodes": [
+    1,
+    9
+   ],
+   "down_s": 2.5
+  },
+  {
+   "kind": "churn_up",
+   "t": 13.74,
+   "nodes": [
+    1,
+    9
+   ],
+   "ok": true
+  }
+ ],
+ "report": {
+  "ok": true,
+  "seed": 1,
+  "nodes": 12,
+  "chaos": 0.34,
+  "duration": 18.0,
+  "topology": {
+   "relays": 12,
+   "daemons": 13,
+   "edges": 16,
+   "chaotic_edges": 6,
+   "pipes": 32,
+   "avg_degree": 2.67
+  },
+  "timeline": {
+   "send_window_s": 16.2,
+   "kill_at_s": 5.4,
+   "partition_at_s": 7.56,
+   "partition_s": 3.0,
+   "voice_at_s": 11.56,
+   "voice_seconds": 16,
+   "drain_s": 0.02
+  },
+  "traffic": {
+   "text_sent": 60,
+   "text_delivered": 60,
+   "text_in_flight": 0,
+   "text_lost": 0,
+   "envelopes_sent_total": 129,
+   "retransmissions": 194,
+   "duplicates_suppressed": 689
+  },
+  "deliveries": {
+   "total": 129,
+   "verified": 129,
+   "forged": 0,
+   "max_hop": 7
+  },
+  "voice": {
+   "chunks": 60,
+   "chunks_delivered": 60,
+   "complete": true,
+   "reassembled_bytes": 24000,
+   "expected_bytes": 24000,
+   "nack_missing": null,
+   "nack_delivered": false
+  },
+  "agent": {
+   "outbound_delivered": 3,
+   "inbound_delivered": 1,
+   "mcp_stdio": true,
+   "tools": [
+    "kb_search",
+    "my_key_id",
+    "seal",
+    "send",
+    "verify"
+   ]
+  },
+  "relays": {
+   "alive": 12,
+   "expected": 12,
+   "killed_and_restarted": [
+    6,
+    8
+   ],
+   "unexpected_deaths": [],
+   "max_queue_seen": 129,
+   "end_max_queue": 129,
+   "verify_failures": 127,
+   "dropped_unpinned": 30,
+   "forward_overflows": 2,
+   "death_tails": {}
+  },
+  "chaos_stats": {
+   "in": 27041,
+   "forwarded": 23457,
+   "dropped": 2539,
+   "duplicated": 312,
+   "corrupted": 124,
+   "truncated": 127,
+   "reordered": 270,
+   "jittered": 6447,
+   "blocked_drop": 3584,
+   "foreign": 0
+  },
+  "profile": "sar",
+  "social": {
+   "tags": {
+    "ic": {
+     "key_id": "e9b0608f",
+     "claimed_at": 1796796010.01
+    },
+    "sweep": {
+     "key_id": "e67fdf00",
+     "claimed_at": 1796796010.09
+    },
+    "base": {
+     "key_id": "92ab0b81",
+     "claimed_at": 1796796010.21
+    }
+   },
+   "tag_conflicts": 0,
+   "tag_claims_sent": 3,
+   "priority": {
+    "probe_ok": true,
+    "order": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "priority_found": 2,
+    "standard_found": 3,
+    "queue_depth": 31
+   },
+   "churn": [
+    {
+     "at": 6.0,
+     "nodes": [
+      3,
+      7
+     ],
+     "down_s": 2.0,
+     "recovered": true
+    },
+    {
+     "at": 10.5,
+     "nodes": [
+      1,
+      9
+     ],
+     "down_s": 2.5,
+     "recovered": true
+    }
+   ],
+   "tier": {}
+  },
+  "checks": {
+   "text_no_silent_loss": true,
+   "no_forged_deliveries": true,
+   "all_deliveries_verified": true,
+   "relays_alive": true,
+   "no_unexpected_relay_deaths": true,
+   "queues_bounded": true,
+   "hop_limit": true,
+   "voice_complete_or_clean_nack": true,
+   "voice_no_corrupt_chunks": true,
+   "agent_participated": true,
+   "chaos_applied": true,
+   "partition_applied": true,
+   "corruption_rejected": true,
+   "tag_first_claim": true,
+   "priority_lane": true,
+   "churn_survived": true
+  },
+  "failures": []
+ }
+}

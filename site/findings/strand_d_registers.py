@@ -131,5 +131,5 @@ svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="600" viewB
        f'<rect width="1360" height="600" fill="{PAPER}"/>{"".join(panels)}'
        f'<text x="26" y="582" font-family="ui-monospace,monospace" font-size="10.5" fill="{INK}" opacity="0.42">'
        f'CHHK 62×36×16mm · one geometry, three registers · face tones ΔL* 14/18 · one gradient per face · no textures · strand D</text></svg>')
-open("/Users/willpatterson/factory/projects/chhk-brand-sprint/study/strand-d-registers.svg", "w").write(svg)
+open("~/factory/projects/chhk-brand-sprint/study/strand-d-registers.svg", "w").write(svg)
 print("ok")

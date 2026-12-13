@@ -1,0 +1,3521 @@
+{
+ "profile": "meetup",
+ "meta": {
+  "title": "REGIONAL MAKER MEETUP",
+  "story": "Ten nodes in one hall. Everyone boots at once. Twenty four handle claims in two waves, five of them collisions.",
+  "disclaimer": null,
+  "nodes": 10,
+  "chaos": 0.14,
+  "duration": 14.0,
+  "seed": 1
+ },
+ "frames": [
+  {
+   "t": 0.19,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 0,
+     "seen": 0,
+     "peers": 5,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 0,
+     "seen": 0,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 0,
+     "seen": 0,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 0,
+     "seen": 0,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 0,
+     "seen": 0,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 0,
+     "seen": 0,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 0,
+     "seen": 0,
+     "peers": 5,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 0,
+     "seen": 0,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 0,
+     "seen": 0,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 0,
+     "seen": 0,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    }
+   ],
+   "delivered": 0
+  },
+  {
+   "t": 0.72,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 3,
+     "seen": 3,
+     "peers": 5,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 3,
+     "seen": 3,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 2,
+     "seen": 2,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 2,
+     "seen": 2,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 2,
+     "seen": 2,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 3,
+     "seen": 3,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 3,
+     "seen": 3,
+     "peers": 5,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 2,
+     "seen": 2,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 2,
+     "seen": 2,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 3,
+     "seen": 3,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    }
+   ],
+   "delivered": 1
+  },
+  {
+   "t": 1.26,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 5,
+     "seen": 5,
+     "peers": 5,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 4,
+     "seen": 4,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 4,
+     "seen": 4,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 5,
+     "seen": 5,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 5,
+     "seen": 5,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 5,
+     "seen": 5,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 4,
+     "seen": 4,
+     "peers": 5,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 5,
+     "seen": 5,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 4,
+     "seen": 4,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 4,
+     "seen": 4,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    }
+   ],
+   "delivered": 4
+  },
+  {
+   "t": 1.83,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 7,
+     "seen": 7,
+     "peers": 5,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 7,
+     "seen": 7,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 7,
+     "seen": 7,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 7,
+     "seen": 7,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 7,
+     "seen": 7,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 7,
+     "seen": 7,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 7,
+     "seen": 7,
+     "peers": 5,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 7,
+     "seen": 7,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 6,
+     "seen": 6,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 7,
+     "seen": 7,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    }
+   ],
+   "delivered": 6
+  },
+  {
+   "t": 2.35,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 9,
+     "seen": 9,
+     "peers": 5,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 9,
+     "seen": 9,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 9,
+     "seen": 9,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 9,
+     "seen": 9,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 9,
+     "seen": 9,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 9,
+     "seen": 9,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 9,
+     "seen": 9,
+     "peers": 5,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 9,
+     "seen": 9,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 9,
+     "seen": 9,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 9,
+     "seen": 9,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    }
+   ],
+   "delivered": 8
+  },
+  {
+   "t": 2.87,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 11,
+     "seen": 11,
+     "peers": 5,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 11,
+     "seen": 11,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 11,
+     "seen": 11,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 11,
+     "seen": 11,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 11,
+     "seen": 11,
+     "peers": 4,
+     "verify_failures": 1,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 11,
+     "seen": 11,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 11,
+     "seen": 11,
+     "peers": 5,
+     "verify_failures": 1,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 11,
+     "seen": 11,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 11,
+     "seen": 11,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 11,
+     "seen": 11,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    }
+   ],
+   "delivered": 10
+  },
+  {
+   "t": 3.45,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 13,
+     "seen": 13,
+     "peers": 5,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 14,
+     "seen": 14,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 13,
+     "seen": 13,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 13,
+     "seen": 13,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 13,
+     "seen": 13,
+     "peers": 4,
+     "verify_failures": 1,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 13,
+     "seen": 13,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 14,
+     "seen": 14,
+     "peers": 5,
+     "verify_failures": 1,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 13,
+     "seen": 13,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 13,
+     "seen": 13,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 13,
+     "seen": 13,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    }
+   ],
+   "delivered": 13
+  },
+  {
+   "t": 4.02,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 15,
+     "seen": 15,
+     "peers": 5,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 15,
+     "seen": 15,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 16,
+     "seen": 16,
+     "peers": 2,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 15,
+     "seen": 15,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 16,
+     "seen": 16,
+     "peers": 4,
+     "verify_failures": 1,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 15,
+     "seen": 15,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 15,
+     "seen": 15,
+     "peers": 5,
+     "verify_failures": 1,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 15,
+     "seen": 15,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 15,
+     "seen": 15,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 15,
+     "seen": 15,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    }
+   ],
+   "delivered": 14
+  },
+  {
+   "t": 4.55,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 18,
+     "seen": 18,
+     "peers": 5,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 18,
+     "seen": 18,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 16,
+     "seen": 16,
+     "peers": 2,
+     "verify_failures": 2,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 17,
+     "seen": 17,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 17,
+     "seen": 17,
+     "peers": 4,
+     "verify_failures": 2,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 1,
+     "seen": 1,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 18,
+     "seen": 18,
+     "peers": 5,
+     "verify_failures": 1,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 17,
+     "seen": 17,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 17,
+     "seen": 17,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 18,
+     "seen": 18,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    }
+   ],
+   "delivered": 16
+  },
+  {
+   "t": 5.07,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 20,
+     "seen": 20,
+     "peers": 5,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": [
+      "dax",
+      "ember",
+      "kite",
+      "moss",
+      "wren"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 20,
+     "seen": 20,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 20,
+     "seen": 20,
+     "peers": 2,
+     "verify_failures": 2,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 19,
+     "seen": 19,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 20,
+     "seen": 20,
+     "peers": 4,
+     "verify_failures": 2,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 20,
+     "seen": 20,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 20,
+     "seen": 20,
+     "peers": 5,
+     "verify_failures": 1,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 20,
+     "seen": 20,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 20,
+     "seen": 20,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 20,
+     "seen": 20,
+     "peers": 4,
+     "verify_failures": 1,
+     "priority_queued": 0,
+     "tags": []
+    }
+   ],
+   "delivered": 19
+  },
+  {
+   "t": 5.57,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 22,
+     "seen": 22,
+     "peers": 5,
+     "verify_failures": 1,
+     "priority_queued": 0,
+     "tags": [
+      "dax",
+      "ember",
+      "kite",
+      "moss",
+      "wren"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 22,
+     "seen": 22,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 21,
+     "seen": 21,
+     "peers": 2,
+     "verify_failures": 2,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 22,
+     "seen": 22,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 22,
+     "seen": 22,
+     "peers": 4,
+     "verify_failures": 3,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 22,
+     "seen": 22,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 22,
+     "seen": 22,
+     "peers": 5,
+     "verify_failures": 3,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 22,
+     "seen": 22,
+     "peers": 4,
+     "verify_failures": 1,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 22,
+     "seen": 22,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 21,
+     "seen": 21,
+     "peers": 4,
+     "verify_failures": 1,
+     "priority_queued": 0,
+     "tags": []
+    }
+   ],
+   "delivered": 20
+  },
+  {
+   "t": 6.16,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 24,
+     "seen": 24,
+     "peers": 5,
+     "verify_failures": 1,
+     "priority_queued": 0,
+     "tags": [
+      "dax",
+      "ember",
+      "juno",
+      "kite",
+      "moss",
+      "wren"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 24,
+     "seen": 24,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 23,
+     "seen": 23,
+     "peers": 2,
+     "verify_failures": 2,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 23,
+     "seen": 23,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 23,
+     "seen": 23,
+     "peers": 4,
+     "verify_failures": 5,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 24,
+     "seen": 24,
+     "peers": 4,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 24,
+     "seen": 24,
+     "peers": 5,
+     "verify_failures": 3,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 24,
+     "seen": 24,
+     "peers": 4,
+     "verify_failures": 1,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 24,
+     "seen": 24,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 24,
+     "seen": 24,
+     "peers": 4,
+     "verify_failures": 1,
+     "priority_queued": 0,
+     "tags": []
+    }
+   ],
+   "delivered": 24
+  },
+  {
+   "t": 6.73,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 25,
+     "seen": 25,
+     "peers": 5,
+     "verify_failures": 1,
+     "priority_queued": 0,
+     "tags": [
+      "dax",
+      "ember",
+      "juno",
+      "kite",
+      "moss",
+      "wren"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 25,
+     "seen": 25,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 26,
+     "seen": 26,
+     "peers": 2,
+     "verify_failures": 2,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 26,
+     "seen": 26,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 26,
+     "seen": 26,
+     "peers": 4,
+     "verify_failures": 5,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 25,
+     "seen": 25,
+     "peers": 4,
+     "verify_failures": 1,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 25,
+     "seen": 25,
+     "peers": 5,
+     "verify_failures": 3,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 25,
+     "seen": 25,
+     "peers": 4,
+     "verify_failures": 1,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 25,
+     "seen": 25,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 25,
+     "seen": 25,
+     "peers": 4,
+     "verify_failures": 1,
+     "priority_queued": 0,
+     "tags": []
+    }
+   ],
+   "delivered": 24
+  },
+  {
+   "t": 7.25,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 28,
+     "seen": 28,
+     "peers": 5,
+     "verify_failures": 1,
+     "priority_queued": 0,
+     "tags": [
+      "dax",
+      "ember",
+      "juno",
+      "kite",
+      "moss",
+      "wren"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 28,
+     "seen": 28,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 27,
+     "seen": 27,
+     "peers": 2,
+     "verify_failures": 2,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 28,
+     "seen": 28,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 28,
+     "seen": 28,
+     "peers": 4,
+     "verify_failures": 6,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 28,
+     "seen": 28,
+     "peers": 4,
+     "verify_failures": 1,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 28,
+     "seen": 28,
+     "peers": 5,
+     "verify_failures": 3,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 28,
+     "seen": 28,
+     "peers": 4,
+     "verify_failures": 1,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 28,
+     "seen": 28,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 28,
+     "seen": 28,
+     "peers": 4,
+     "verify_failures": 1,
+     "priority_queued": 0,
+     "tags": []
+    }
+   ],
+   "delivered": 26
+  },
+  {
+   "t": 7.83,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 29,
+     "seen": 29,
+     "peers": 5,
+     "verify_failures": 1,
+     "priority_queued": 0,
+     "tags": [
+      "dax",
+      "ember",
+      "juno",
+      "kite",
+      "moss",
+      "wren"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 30,
+     "seen": 30,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 30,
+     "seen": 30,
+     "peers": 2,
+     "verify_failures": 2,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 29,
+     "seen": 29,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 29,
+     "seen": 29,
+     "peers": 4,
+     "verify_failures": 7,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 29,
+     "seen": 29,
+     "peers": 4,
+     "verify_failures": 1,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 30,
+     "seen": 30,
+     "peers": 5,
+     "verify_failures": 3,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 30,
+     "seen": 30,
+     "peers": 4,
+     "verify_failures": 2,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 30,
+     "seen": 30,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 29,
+     "seen": 29,
+     "peers": 4,
+     "verify_failures": 1,
+     "priority_queued": 0,
+     "tags": []
+    }
+   ],
+   "delivered": 29
+  },
+  {
+   "t": 8.41,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 33,
+     "seen": 33,
+     "peers": 5,
+     "verify_failures": 2,
+     "priority_queued": 0,
+     "tags": [
+      "dax",
+      "ember",
+      "juno",
+      "kite",
+      "moss",
+      "wren"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 33,
+     "seen": 33,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 32,
+     "seen": 32,
+     "peers": 2,
+     "verify_failures": 2,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 33,
+     "seen": 33,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 33,
+     "seen": 33,
+     "peers": 4,
+     "verify_failures": 7,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 33,
+     "seen": 33,
+     "peers": 4,
+     "verify_failures": 1,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 33,
+     "seen": 33,
+     "peers": 5,
+     "verify_failures": 3,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 37,
+     "seen": 37,
+     "peers": 4,
+     "verify_failures": 3,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 33,
+     "seen": 33,
+     "peers": 3,
+     "verify_failures": 1,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 33,
+     "seen": 33,
+     "peers": 4,
+     "verify_failures": 1,
+     "priority_queued": 0,
+     "tags": []
+    }
+   ],
+   "delivered": 31
+  },
+  {
+   "t": 8.99,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 73,
+     "seen": 73,
+     "peers": 5,
+     "verify_failures": 3,
+     "priority_queued": 0,
+     "tags": [
+      "dax",
+      "ember",
+      "juno",
+      "kite",
+      "moss",
+      "wren"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 73,
+     "seen": 73,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 72,
+     "seen": 72,
+     "peers": 2,
+     "verify_failures": 2,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 73,
+     "seen": 73,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 73,
+     "seen": 73,
+     "peers": 4,
+     "verify_failures": 8,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 73,
+     "seen": 73,
+     "peers": 4,
+     "verify_failures": 2,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 73,
+     "seen": 73,
+     "peers": 5,
+     "verify_failures": 3,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 73,
+     "seen": 73,
+     "peers": 4,
+     "verify_failures": 3,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 73,
+     "seen": 73,
+     "peers": 3,
+     "verify_failures": 1,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 73,
+     "seen": 73,
+     "peers": 4,
+     "verify_failures": 2,
+     "priority_queued": 0,
+     "tags": []
+    }
+   ],
+   "delivered": 71
+  },
+  {
+   "t": 9.5,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 75,
+     "seen": 75,
+     "peers": 5,
+     "verify_failures": 6,
+     "priority_queued": 0,
+     "tags": [
+      "dax",
+      "ember",
+      "flint",
+      "juno",
+      "kite",
+      "moss",
+      "rook",
+      "sable",
+      "wren"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 74,
+     "seen": 74,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 72,
+     "seen": 72,
+     "peers": 2,
+     "verify_failures": 2,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 75,
+     "seen": 75,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 75,
+     "seen": 75,
+     "peers": 4,
+     "verify_failures": 8,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 75,
+     "seen": 75,
+     "peers": 4,
+     "verify_failures": 2,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 74,
+     "seen": 74,
+     "peers": 5,
+     "verify_failures": 4,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 75,
+     "seen": 75,
+     "peers": 4,
+     "verify_failures": 4,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 75,
+     "seen": 75,
+     "peers": 3,
+     "verify_failures": 3,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 74,
+     "seen": 74,
+     "peers": 4,
+     "verify_failures": 3,
+     "priority_queued": 0,
+     "tags": []
+    }
+   ],
+   "delivered": 74
+  },
+  {
+   "t": 10.05,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 81,
+     "seen": 81,
+     "peers": 5,
+     "verify_failures": 6,
+     "priority_queued": 2,
+     "tags": [
+      "dax",
+      "ember",
+      "flint",
+      "juno",
+      "kite",
+      "moss",
+      "rook",
+      "sable",
+      "wren"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 80,
+     "seen": 80,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 1,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 72,
+     "seen": 72,
+     "peers": 2,
+     "verify_failures": 2,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 75,
+     "seen": 75,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 75,
+     "seen": 75,
+     "peers": 4,
+     "verify_failures": 8,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 76,
+     "seen": 76,
+     "peers": 4,
+     "verify_failures": 2,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 77,
+     "seen": 77,
+     "peers": 5,
+     "verify_failures": 4,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 76,
+     "seen": 76,
+     "peers": 4,
+     "verify_failures": 4,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 76,
+     "seen": 76,
+     "peers": 3,
+     "verify_failures": 3,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 75,
+     "seen": 75,
+     "peers": 4,
+     "verify_failures": 3,
+     "priority_queued": 0,
+     "tags": []
+    }
+   ],
+   "delivered": 76
+  },
+  {
+   "t": 10.63,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 81,
+     "seen": 81,
+     "peers": 5,
+     "verify_failures": 6,
+     "priority_queued": 2,
+     "tags": [
+      "dax",
+      "ember",
+      "flint",
+      "juno",
+      "kite",
+      "moss",
+      "rook",
+      "sable",
+      "wren"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 81,
+     "seen": 81,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 73,
+     "seen": 73,
+     "peers": 2,
+     "verify_failures": 2,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 77,
+     "seen": 77,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 77,
+     "seen": 77,
+     "peers": 4,
+     "verify_failures": 8,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 78,
+     "seen": 78,
+     "peers": 4,
+     "verify_failures": 2,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 78,
+     "seen": 78,
+     "peers": 5,
+     "verify_failures": 4,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 76,
+     "seen": 76,
+     "peers": 4,
+     "verify_failures": 5,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 77,
+     "seen": 77,
+     "peers": 3,
+     "verify_failures": 3,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 76,
+     "seen": 76,
+     "peers": 4,
+     "verify_failures": 3,
+     "priority_queued": 0,
+     "tags": []
+    }
+   ],
+   "delivered": 76
+  },
+  {
+   "t": 11.15,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 90,
+     "seen": 90,
+     "peers": 5,
+     "verify_failures": 6,
+     "priority_queued": 2,
+     "tags": [
+      "dax",
+      "ember",
+      "flint",
+      "juno",
+      "kite",
+      "moss",
+      "rook",
+      "sable",
+      "wren"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 90,
+     "seen": 90,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 81,
+     "seen": 81,
+     "peers": 2,
+     "verify_failures": 2,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 84,
+     "seen": 84,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 84,
+     "seen": 84,
+     "peers": 4,
+     "verify_failures": 8,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 90,
+     "seen": 90,
+     "peers": 4,
+     "verify_failures": 2,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 90,
+     "seen": 90,
+     "peers": 5,
+     "verify_failures": 4,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 90,
+     "seen": 90,
+     "peers": 4,
+     "verify_failures": 5,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 84,
+     "seen": 84,
+     "peers": 3,
+     "verify_failures": 3,
+     "priority_queued": 0,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 89,
+     "seen": 89,
+     "peers": 4,
+     "verify_failures": 3,
+     "priority_queued": 2,
+     "tags": []
+    }
+   ],
+   "delivered": 83
+  },
+  {
+   "t": 11.69,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 93,
+     "seen": 93,
+     "peers": 5,
+     "verify_failures": 6,
+     "priority_queued": 2,
+     "tags": [
+      "dax",
+      "ember",
+      "flint",
+      "juno",
+      "kite",
+      "moss",
+      "rook",
+      "sable",
+      "wren"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 93,
+     "seen": 93,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 92,
+     "seen": 92,
+     "peers": 2,
+     "verify_failures": 2,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 92,
+     "seen": 92,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 92,
+     "seen": 92,
+     "peers": 4,
+     "verify_failures": 8,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 93,
+     "seen": 93,
+     "peers": 4,
+     "verify_failures": 3,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 93,
+     "seen": 93,
+     "peers": 5,
+     "verify_failures": 4,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 92,
+     "seen": 92,
+     "peers": 4,
+     "verify_failures": 5,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 92,
+     "seen": 92,
+     "peers": 3,
+     "verify_failures": 4,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 93,
+     "seen": 93,
+     "peers": 4,
+     "verify_failures": 5,
+     "priority_queued": 2,
+     "tags": []
+    }
+   ],
+   "delivered": 91
+  },
+  {
+   "t": 12.21,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 95,
+     "seen": 95,
+     "peers": 5,
+     "verify_failures": 6,
+     "priority_queued": 2,
+     "tags": [
+      "dax",
+      "ember",
+      "flint",
+      "juno",
+      "kite",
+      "moss",
+      "rook",
+      "sable",
+      "wren"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 94,
+     "seen": 94,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 94,
+     "seen": 94,
+     "peers": 2,
+     "verify_failures": 2,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 94,
+     "seen": 94,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 94,
+     "seen": 94,
+     "peers": 4,
+     "verify_failures": 8,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 95,
+     "seen": 95,
+     "peers": 4,
+     "verify_failures": 3,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 94,
+     "seen": 94,
+     "peers": 5,
+     "verify_failures": 5,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 94,
+     "seen": 94,
+     "peers": 4,
+     "verify_failures": 5,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 94,
+     "seen": 94,
+     "peers": 3,
+     "verify_failures": 5,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 94,
+     "seen": 94,
+     "peers": 4,
+     "verify_failures": 5,
+     "priority_queued": 2,
+     "tags": []
+    }
+   ],
+   "delivered": 93
+  },
+  {
+   "t": 12.75,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 97,
+     "seen": 97,
+     "peers": 5,
+     "verify_failures": 6,
+     "priority_queued": 2,
+     "tags": [
+      "dax",
+      "ember",
+      "flint",
+      "juno",
+      "kite",
+      "moss",
+      "rook",
+      "sable",
+      "wren"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 97,
+     "seen": 97,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 97,
+     "seen": 97,
+     "peers": 2,
+     "verify_failures": 3,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 96,
+     "seen": 96,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 97,
+     "seen": 97,
+     "peers": 4,
+     "verify_failures": 8,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 97,
+     "seen": 97,
+     "peers": 4,
+     "verify_failures": 4,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 97,
+     "seen": 97,
+     "peers": 5,
+     "verify_failures": 5,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 96,
+     "seen": 96,
+     "peers": 4,
+     "verify_failures": 5,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 96,
+     "seen": 96,
+     "peers": 3,
+     "verify_failures": 6,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 97,
+     "seen": 97,
+     "peers": 4,
+     "verify_failures": 5,
+     "priority_queued": 2,
+     "tags": []
+    }
+   ],
+   "delivered": 95
+  },
+  {
+   "t": 13.3,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 97,
+     "seen": 97,
+     "peers": 5,
+     "verify_failures": 6,
+     "priority_queued": 2,
+     "tags": [
+      "dax",
+      "ember",
+      "flint",
+      "juno",
+      "kite",
+      "moss",
+      "rook",
+      "sable",
+      "wren"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 97,
+     "seen": 97,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 97,
+     "seen": 97,
+     "peers": 2,
+     "verify_failures": 3,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 97,
+     "seen": 97,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 97,
+     "seen": 97,
+     "peers": 4,
+     "verify_failures": 8,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 97,
+     "seen": 97,
+     "peers": 4,
+     "verify_failures": 4,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 97,
+     "seen": 97,
+     "peers": 5,
+     "verify_failures": 6,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 97,
+     "seen": 97,
+     "peers": 4,
+     "verify_failures": 6,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 97,
+     "seen": 97,
+     "peers": 3,
+     "verify_failures": 6,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 97,
+     "seen": 97,
+     "peers": 4,
+     "verify_failures": 6,
+     "priority_queued": 2,
+     "tags": []
+    }
+   ],
+   "delivered": 97
+  },
+  {
+   "t": 13.86,
+   "nodes": [
+    {
+     "idx": 0,
+     "port": 18200,
+     "alive": true,
+     "queue_depth": 97,
+     "seen": 97,
+     "peers": 5,
+     "verify_failures": 6,
+     "priority_queued": 2,
+     "tags": [
+      "dax",
+      "ember",
+      "flint",
+      "juno",
+      "kite",
+      "moss",
+      "rook",
+      "sable",
+      "wren"
+     ]
+    },
+    {
+     "idx": 1,
+     "port": 18202,
+     "alive": true,
+     "queue_depth": 97,
+     "seen": 97,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 2,
+     "port": 18204,
+     "alive": true,
+     "queue_depth": 97,
+     "seen": 97,
+     "peers": 2,
+     "verify_failures": 3,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 3,
+     "port": 18206,
+     "alive": true,
+     "queue_depth": 97,
+     "seen": 97,
+     "peers": 3,
+     "verify_failures": 0,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 4,
+     "port": 18208,
+     "alive": true,
+     "queue_depth": 97,
+     "seen": 97,
+     "peers": 4,
+     "verify_failures": 8,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 5,
+     "port": 18210,
+     "alive": true,
+     "queue_depth": 97,
+     "seen": 97,
+     "peers": 4,
+     "verify_failures": 6,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 6,
+     "port": 18212,
+     "alive": true,
+     "queue_depth": 97,
+     "seen": 97,
+     "peers": 5,
+     "verify_failures": 9,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 7,
+     "port": 18214,
+     "alive": true,
+     "queue_depth": 97,
+     "seen": 97,
+     "peers": 4,
+     "verify_failures": 6,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 8,
+     "port": 18216,
+     "alive": true,
+     "queue_depth": 97,
+     "seen": 97,
+     "peers": 3,
+     "verify_failures": 6,
+     "priority_queued": 2,
+     "tags": []
+    },
+    {
+     "idx": 9,
+     "port": 18218,
+     "alive": true,
+     "queue_depth": 97,
+     "seen": 97,
+     "peers": 4,
+     "verify_failures": 6,
+     "priority_queued": 2,
+     "tags": []
+    }
+   ],
+   "delivered": 97
+  }
+ ],
+ "events": [
+  {
+   "kind": "tag_claim",
+   "t": 4.81,
+   "tag": "wren",
+   "node": 0,
+   "wave": "wave1"
+  },
+  {
+   "kind": "tag_claim",
+   "t": 4.89,
+   "tag": "dax",
+   "node": 1,
+   "wave": "wave1"
+  },
+  {
+   "kind": "tag_claim",
+   "t": 4.95,
+   "tag": "moss",
+   "node": 2,
+   "wave": "wave1"
+  },
+  {
+   "kind": "tag_claim",
+   "t": 5.0,
+   "tag": "kite",
+   "node": 3,
+   "wave": "wave1"
+  },
+  {
+   "kind": "tag_claim",
+   "t": 5.06,
+   "tag": "ember",
+   "node": 4,
+   "wave": "wave1"
+  },
+  {
+   "kind": "tag_claim",
+   "t": 5.17,
+   "tag": "wren",
+   "node": 5,
+   "wave": "wave1"
+  },
+  {
+   "kind": "tag_claim",
+   "t": 5.29,
+   "tag": "dax",
+   "node": 6,
+   "wave": "wave1"
+  },
+  {
+   "kind": "tag_claim",
+   "t": 5.35,
+   "tag": "moss",
+   "node": 7,
+   "wave": "wave1"
+  },
+  {
+   "kind": "tag_claim",
+   "t": 5.45,
+   "tag": "kite",
+   "node": 8,
+   "wave": "wave1"
+  },
+  {
+   "kind": "tag_claim",
+   "t": 5.57,
+   "tag": "juno",
+   "node": 9,
+   "wave": "wave1"
+  },
+  {
+   "kind": "tag_claim",
+   "t": 5.69,
+   "tag": "ember",
+   "node": 0,
+   "wave": "wave1"
+  },
+  {
+   "kind": "tag_claim",
+   "t": 5.77,
+   "tag": "juno",
+   "node": 1,
+   "wave": "wave1"
+  },
+  {
+   "kind": "tag_claim",
+   "t": 8.42,
+   "tag": "wren",
+   "node": 2,
+   "wave": "wave2"
+  },
+  {
+   "kind": "tag_claim",
+   "t": 8.53,
+   "tag": "dax",
+   "node": 3,
+   "wave": "wave2"
+  },
+  {
+   "kind": "tag_claim",
+   "t": 8.59,
+   "tag": "moss",
+   "node": 4,
+   "wave": "wave2"
+  },
+  {
+   "kind": "tag_claim",
+   "t": 8.71,
+   "tag": "kite",
+   "node": 5,
+   "wave": "wave2"
+  },
+  {
+   "kind": "tag_claim",
+   "t": 8.83,
+   "tag": "ember",
+   "node": 6,
+   "wave": "wave2"
+  },
+  {
+   "kind": "tag_claim",
+   "t": 8.91,
+   "tag": "juno",
+   "node": 7,
+   "wave": "wave2"
+  },
+  {
+   "kind": "tag_claim",
+   "t": 9.04,
+   "tag": "rook",
+   "node": 8,
+   "wave": "wave2"
+  },
+  {
+   "kind": "tag_claim",
+   "t": 9.1,
+   "tag": "sable",
+   "node": 9,
+   "wave": "wave2"
+  },
+  {
+   "kind": "tag_claim",
+   "t": 9.21,
+   "tag": "rook",
+   "node": 0,
+   "wave": "wave2"
+  },
+  {
+   "kind": "tag_claim",
+   "t": 9.27,
+   "tag": "sable",
+   "node": 1,
+   "wave": "wave2"
+  },
+  {
+   "kind": "tag_claim",
+   "t": 9.33,
+   "tag": "flint",
+   "node": 2,
+   "wave": "wave2"
+  },
+  {
+   "kind": "tag_claim",
+   "t": 9.42,
+   "tag": "flint",
+   "node": 3,
+   "wave": "wave2"
+  },
+  {
+   "kind": "priority_probe",
+   "t": 10.56,
+   "ok": true,
+   "order": [
+    true,
+    true,
+    false,
+    false,
+    false
+   ]
+  }
+ ],
+ "report": {
+  "ok": true,
+  "seed": 1,
+  "nodes": 10,
+  "chaos": 0.14,
+  "duration": 14.0,
+  "topology": {
+   "relays": 10,
+   "daemons": 11,
+   "edges": 13,
+   "chaotic_edges": 5,
+   "pipes": 26,
+   "avg_degree": 2.6
+  },
+  "timeline": {
+   "send_window_s": 12.6,
+   "kill_at_s": 4.2,
+   "partition_at_s": 5.88,
+   "partition_s": 1.5,
+   "voice_at_s": 8.38,
+   "voice_seconds": 10,
+   "drain_s": 0.01
+  },
+  "traffic": {
+   "text_sent": 50,
+   "text_delivered": 50,
+   "text_in_flight": 0,
+   "text_lost": 0,
+   "envelopes_sent_total": 97,
+   "retransmissions": 10,
+   "duplicates_suppressed": 556
+  },
+  "deliveries": {
+   "total": 97,
+   "verified": 97,
+   "forged": 0,
+   "max_hop": 6
+  },
+  "voice": {
+   "chunks": 38,
+   "chunks_delivered": 38,
+   "complete": true,
+   "reassembled_bytes": 15000,
+   "expected_bytes": 15000,
+   "nack_missing": null,
+   "nack_delivered": false
+  },
+  "agent": {
+   "outbound_delivered": 3,
+   "inbound_delivered": 1,
+   "mcp_stdio": true,
+   "tools": [
+    "kb_search",
+    "my_key_id",
+    "seal",
+    "send",
+    "verify"
+   ]
+  },
+  "relays": {
+   "alive": 10,
+   "expected": 10,
+   "killed_and_restarted": [
+    5
+   ],
+   "unexpected_deaths": [],
+   "max_queue_seen": 97,
+   "end_max_queue": 97,
+   "verify_failures": 50,
+   "dropped_unpinned": 9,
+   "forward_overflows": 0,
+   "death_tails": {}
+  },
+  "chaos_stats": {
+   "in": 16940,
+   "forwarded": 14935,
+   "dropped": 693,
+   "duplicated": 111,
+   "corrupted": 50,
+   "truncated": 31,
+   "reordered": 74,
+   "jittered": 5060,
+   "blocked_drop": 2005,
+   "foreign": 0
+  },
+  "profile": "meetup",
+  "social": {
+   "tags": {
+    "wren": {
+     "key_id": "c01b7812",
+     "claimed_at": 1796796033.17
+    },
+    "dax": {
+     "key_id": "77d0d1d3",
+     "claimed_at": 1796796033.26
+    },
+    "moss": {
+     "key_id": "f31607f3",
+     "claimed_at": 1796796033.31
+    },
+    "kite": {
+     "key_id": "cc83f5b5",
+     "claimed_at": 1796796033.37
+    },
+    "ember": {
+     "key_id": "16962c63",
+     "claimed_at": 1796796033.42
+    },
+    "juno": {
+     "key_id": "2819c8eb",
+     "claimed_at": 1796796033.93
+    },
+    "rook": {
+     "key_id": "e92d4de4",
+     "claimed_at": 1796796037.4
+    },
+    "sable": {
+     "key_id": "2819c8eb",
+     "claimed_at": 1796796037.46
+    },
+    "flint": {
+     "key_id": "f31607f3",
+     "claimed_at": 1796796037.7
+    }
+   },
+   "tag_conflicts": 15,
+   "tag_claims_sent": 24,
+   "priority": {
+    "probe_ok": true,
+    "order": [
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "priority_found": 2,
+    "standard_found": 0,
+    "queue_depth": 81
+   },
+   "churn": [],
+   "tier": {}
+  },
+  "checks": {
+   "text_no_silent_loss": true,
+   "no_forged_deliveries": true,
+   "all_deliveries_verified": true,
+   "relays_alive": true,
+   "no_unexpected_relay_deaths": true,
+   "queues_bounded": true,
+   "hop_limit": true,
+   "voice_complete_or_clean_nack": true,
+   "voice_no_corrupt_chunks": true,
+   "agent_participated": true,
+   "chaos_applied": true,
+   "partition_applied": true,
+   "corruption_rejected": true,
+   "tag_first_claim": true,
+   "priority_lane": true
+  },
+  "failures": []
+ }
+}
