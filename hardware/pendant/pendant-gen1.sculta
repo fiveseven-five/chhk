@@ -1,0 +1,20 @@
+units("mm")
+body = box(18, 22, 6) | shell(1.2) | bevel(all, 0.8)
+
+button = cyl(r=4, h=1.5) | bevel(all, 0.5) | on(body) | align(z, max, 1.0) | move(0, 3, 0)
+body = body | add(button, at=(0, 3, 3))
+
+strip = box(12, 3, 2) | on(body) | align(z, max, 3) | align(x, center, 0)
+body = body | cut(strip)
+
+groove = box(0.6, 18, 0.4) | on(body) | align(x, min, 0.3) | align(z, center, -1.2)
+row = groove | array(n=5, step=(1.4, 0, 0))
+body = body | cut(row)
+
+clip = box(10, 2, 1.2) | on(body) | align(y, min, 0.8) | align(z, min, 0.6)
+body = body | cut(clip)
+
+keepout = box(16, 4, 3.2) | on(body) | align(y, max, -0.5)
+body = body | cut(keepout)
+
+body
