@@ -1,0 +1,31 @@
+units("mm")
+
+
+
+plate = box(40, 48, 4) | bevel(all, 1.2)
+
+gz = cyl(r=3, h=5, segs=24) | on(plate) | align(z, max, 1) | move(16, 20, 0)
+plate = plate | cut(gz)
+
+
+slot1 = box(26, 4, 5) | on(plate) | align(z, max, 1) | align(y, center, 12.7)
+plate = plate | cut(slot1)
+slot2 = box(26, 4, 5) | on(plate) | align(z, max, 1) | align(y, center, -12.7)
+plate = plate | cut(slot2)
+
+
+m1 = cyl(r=5, h=2.2, segs=24) | on(plate) | align(z, min, -0.6) | move(14, 18, 0)
+plate = plate | cut(m1)
+m2 = cyl(r=5, h=2.2, segs=24) | on(plate) | align(z, min, -0.6) | move(14, -18, 0)
+plate = plate | cut(m2)
+
+belt = box(36, 4, 4.5) | on(plate) | align(z, min, 0.5) | align(y, min, 2)
+plate = plate | cut(belt)
+
+
+lug1 = box(6, 4, 2) | on(plate) | align(z, max, 1) | move(-12, 14, 0)
+plate = plate | add(lug1)
+lug2 = box(6, 4, 2) | on(plate) | align(z, max, 1) | move(-12, -14, 0)
+plate = plate | add(lug2)
+
+plate
