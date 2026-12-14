@@ -1,0 +1,15 @@
+units("mm")
+
+core = box(18, 22, 7) | bevel(all, 2.5) | shell(1.4)
+dome = sphere(r=12) | scale(0.85, 1.05, 0.25) | on(core) | align(z, min, -2.8)
+bail = torus(R=3.2, r=1.2) | rot(0, 90, 0) | on(core) | align(y, max, 1) | align(z, max, 2)
+btn = cyl(r=4, h=2.5) | bevel(all, 0.8) | on(core) | align(z, max, 2.5) | move(0, 3, 0)
+bezel = torus(R=4.4, r=0.9) | on(core) | align(z, max, 2.2) | move(0, 3, 0)
+strip = box(12, 3, 2.5) | on(core) | align(z, max, 2.5) | align(x, center, 0)
+groove = box(0.8, 16, 0.8) | on(core) | align(x, min, 0.4) | align(z, center, -1)
+row = groove | array(n=5, step=(1.6, 0, 0))
+
+body = core | cut(strip) | cut(row)
+body = body | add(dome) | add(btn) | add(bezel) | add(bail)
+
+body
