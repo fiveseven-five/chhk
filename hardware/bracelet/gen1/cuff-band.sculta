@@ -1,0 +1,15 @@
+units("mm")
+
+
+ring_o = extrude2d([(32.25, 0), (16, 22.6), (-32.25, 0), (-16, -22.6)], 0, 8)
+
+ring_i = extrude2d([(30.25, 0), (15, 21.4), (-30.25, 0), (-15, -21.4)], 0, 8)
+
+band = ring_o | cut(ring_i)
+
+gap = box(30, 28, 9) | on(band) | align(x, min, -14)
+band = band | cut(gap)
+
+band = band | bevel(all, 0.8)
+
+band
