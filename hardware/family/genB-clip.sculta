@@ -1,0 +1,12 @@
+units("mm")
+body = box(26, 32, 5) | smooth(35) | shell(1.2)
+clip = box(20, 2, 3) | on(body) | align(y, max, 0.8) | align(z, max, 1.2)
+body = body | cut(clip)
+strip = box(18, 4, 1.5) | on(body) | align(z, max, 2) | align(y, max, 6)
+body = body | cut(strip)
+btn = cyl(r=3.5, h=1.8) | smooth(35) | on(body) | align(z, max, 1.5) | move(0, -6, 0)
+body = body | add(btn)
+groove = box(0.8, 24, 0.8) | on(body) | align(x, max, 0.4) | align(z, center, -0.8)
+row = groove | array(n=4, step=(1.6, 0, 0))
+body = body | cut(row)
+body
